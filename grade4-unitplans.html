@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 4 Unit Plans</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+  :root{
+    --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+    --ink:#23252C; --ink-soft:#565A64; --ink-faint:#8B8E97;
+    --line:#E4DFD3; --line-soft:#EEEAE0;
+    --brand:#8A4A2F; --on-brand:#FFFFFF;
+    --q1:#46579E; --q2:#A9761F; --q3:#BC5A38; --q4:#57843A;
+    --shadow:0 1px 2px rgba(35,37,44,.04), 0 6px 20px rgba(35,37,44,.05);
+    --maxw:1000px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+      --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+      --line:#3A392F; --line-soft:#312F27;
+      --brand:#E0A183; --on-brand:#2A1509;
+      --q1:#8C9AD8; --q2:#D6A94F; --q3:#E38A65; --q4:#8FBE6E;
+      --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#E0A183; --on-brand:#2A1509;
+    --q1:#8C9AD8; --q2:#D6A94F; --q3:#E38A65; --q4:#8FBE6E;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.4rem,4vw,3.2rem) clamp(1.1rem,4vw,2rem) 4rem;}
+  h1,h2,h3{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance; margin:0;}
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline; text-underline-offset:3px;}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:4px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+  .mast{border-bottom:1px solid var(--line); padding-bottom:1.4rem; margin-bottom:1.8rem;}
+  .mast .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;}
+  .mast .kicker .dot{width:6px; height:6px; border-radius:50%; background:var(--brand);}
+  .mast h1{font-size:clamp(2.2rem,6vw,3.5rem); line-height:1.02; margin:.45rem 0 .25rem; letter-spacing:-.01em;}
+  .mast .sub{font-size:1.02rem; color:var(--ink-soft); max-width:64ch;}
+  .mast .meta{display:flex; flex-wrap:wrap; gap:.5rem .9rem; margin-top:1rem; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-faint);}
+  .mast .meta b{color:var(--ink-soft); font-weight:500;}
+
+  .qsec{margin-bottom:2rem;}
+  .qhead{display:flex; align-items:baseline; gap:.8rem; flex-wrap:wrap; padding:.55rem .9rem; border-radius:10px 10px 0 0; background:color-mix(in srgb,var(--qc) 12%,var(--surface)); border:1px solid color-mix(in srgb,var(--qc) 28%,transparent); border-bottom:none;}
+  .qhead .qn{font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--qc); font-weight:500;}
+  .qhead .qd{font-size:12.5px; color:var(--ink-soft);}
+  .q1{--qc:var(--q1)} .q2{--qc:var(--q2)} .q3{--qc:var(--q3)} .q4{--qc:var(--q4)}
+
+  .mlist{background:var(--surface); border:1px solid var(--line); border-radius:0 0 12px 12px; padding:.2rem 1rem;}
+  .mitem{display:flex; gap:.85rem; padding:.9rem 0; border-bottom:1px solid var(--line-soft);}
+  .mitem:last-child{border-bottom:none;}
+  .mitem .mk{flex:none; width:2rem; height:2rem; margin-top:.1rem; border-radius:8px; display:grid; place-items:center; font-family:"IBM Plex Mono",monospace; font-size:12.5px; font-weight:500; color:var(--qc); background:color-mix(in srgb,var(--qc) 13%,var(--surface)); border:1px solid color-mix(in srgb,var(--qc) 26%,transparent);}
+  .mitem .mx{flex:1; min-width:0; display:flex; flex-direction:column; gap:.3rem;}
+  .mitem .mt{font-size:1rem; color:var(--ink); font-weight:500;}
+  .mitem .md{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--ink-faint); font-variant-numeric:tabular-nums;}
+  .mitem .mr{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.2rem;}
+  .res{font-family:"IBM Plex Mono",monospace; font-size:11px; padding:.24rem .6rem; border-radius:7px; background:var(--surface-2); border:1px solid var(--line); color:var(--brand);}
+  .res:hover{text-decoration:underline;}
+  .res.missing{color:var(--ink-faint); background:none; border-style:dashed;}
+
+  .folder{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.3rem; margin-top:2.2rem; box-shadow:var(--shadow);}
+  .folder h3{font-size:1.05rem; margin-bottom:.7rem;}
+  .fl{display:flex; flex-direction:column;}
+  .fl a{display:flex; align-items:baseline; gap:.5rem; padding:.55rem .2rem; border-bottom:1px solid var(--line-soft); font-size:.9rem;}
+  .fl a:last-child{border-bottom:none;}
+  .fl a .arw{color:var(--ink-faint); font-family:"IBM Plex Mono",monospace; font-size:11px;}
+
+  .foot{border-top:1px solid var(--line); margin-top:1.8rem; padding-top:1.3rem; font-size:.82rem; color:var(--ink-faint); line-height:1.6; max-width:78ch;}
+  .foot b{color:var(--ink-soft); font-weight:500;}
+
+  @media (max-width:700px){
+    .mitem{flex-direction:column;}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .mast{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;}
+    @keyframes rise{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  }
+  </style>
+<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<script>
+(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
+    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
+    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{color:var(--ink,#23221e);}
+  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{font-size:14px; line-height:1;}
+  @media print{.hq-theme{display:none;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
+  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  var cur=saved(), b=document.createElement('button');
+  b.type='button'; b.className='hq-theme';
+  function show(){
+    var nx=MODES[(MODES.indexOf(cur)+1)%3];
+    b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[cur]+'</span>'+NAME[cur];
+    b.setAttribute('aria-label', 'Color theme: '+NAME[cur]+(cur==='auto'?' (follows your computer)':'')+'. Click for '+NAME[nx]+'.');
+    b.title=b.getAttribute('aria-label');
+  }
+  b.addEventListener('click', function(){
+    cur=MODES[(MODES.indexOf(cur)+1)%3];
+    try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
+    apply(cur); show();
+  });
+  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
+  show(); document.body.appendChild(b);
+});
+</script>
+<!-- hq-theme-switch:end -->
+</head>
+<body>
+<div class="wrap">
+  <h2 class="sr-only">Every Grade 4 math unit plan from the district curriculum warehouse, organized by quarter and mapped onto this year's module order.</h2>
+
+  <header class="mast">
+    <div class="kicker"><span class="dot"></span> Bridgeport Public Schools · Mathematics</div>
+    <h1>Unit Plans</h1>
+    <p class="sub">Every Grade 4 math unit plan in the district warehouse — all four quarters linked, mapped onto this year's module order.</p>
+    <div class="meta">
+      <span><b>Coverage</b> 16 of 17 modules</span>
+      <span><b>Source</b> Curriculum Warehouse, read Aug 24, 2026</span>
+    </div>
+  </header>
+
+  <!-- Q1 -->
+  <div class="qsec">
+    <div class="qhead q1"><span class="qn">Quarter 1</span><span class="qd">Sep 1 – Nov 4 · whole-number operations</span></div>
+    <div class="mlist">
+<div class="mitem q1" style="--qc:var(--q1)">
+        <div class="mk">1</div>
+        <div class="mx">
+          <div class="mt">Place Value and Whole-Number Operations</div>
+          <div class="md">Sep 1–14 · 10 days · 4.NBT.A · FIAB: Place Value</div>
+          <div class="mr">
+            <a class="res" href="https://bridgeportedunet.sharepoint.com/:w:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%201/Grade%204/2.%20Unit%20Plans/2024-2025%204th%20Module%201%20UNIT%20PLAN.docx?d=wd0f816735f2b4c4596b768885368b4d1&csf=1&web=1">Unit plan</a>
+            <a class="res" href="https://drive.google.com/file/d/1pzDM844z59bRiSaf82q7NQdNRsprSYXm/view#page=1" target="_blank" rel="noopener">Student Edition</a>
+            <a class="res" href="https://bridgeportedunet.sharepoint.com/:p:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%201/Grade%204/3.%20Slide%20Deck/GRADE%204%20Module%201%20Lesson%201..pptx?d=w6dd6b9a7d1fb4148bad54b8d8f12690b&csf=1&web=1">Slides 1.1</a>
+            <a class="res" href="https://bridgeportedunet.sharepoint.com/:p:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%201/Grade%204/3.%20Slide%20Deck/GRADE%204%20Module%201%20Lesson%202.pptx?d=w9f019d58c25a4350ba3c4674a2e42fa5&csf=1&web=1">Slides 1.2</a>
+            <a class="res" href="https://bridgeportedunet.sharepoint.com/:p:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%201/Grade%204/3.%20Slide%20Deck/GRADE%204%20Module%201%20Lesson%203.pptx?d=w13451029ae1e4c34b87020116c0275ae&csf=1&web=1">Slides 1.3</a>
+            <a class="res" href="https://bridgeportedunet.sharepoint.com/:w:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%201/Grade%204/4.%20Intellectual%20Prep/Grade%204%20Lesson%201.docx?d=w3f2007c47ca14d14b476d9414f95686b&csf=1&web=1">Prep 1</a>
+            <a class="res" href="https://bridgeportedunet.sharepoint.com/:w:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%201/Grade%204/4.%20Intellectual%20Prep/Grade%204%20Lesson%202.docx?d=w616816a10b474386ae07b3190b1c7b9e&csf=1&web=1">Prep 2</a>
+            <a class="res" href="https://bridgeportedunet.sharepoint.com/:w:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%201/Grade%204/4.%20Intellectual%20Prep/Grade%204%20Lesson%203.docx?d=w71237df7a6cf437e80f05b816b210ae8&csf=1&web=1">Prep 3</a>
+            <a class="res" style="border-color:color-mix(in srgb,var(--q1) 45%,transparent); color:var(--q1);" href="grade4-lessons.html">★ 5 lessons + HMH links</a>
+          </div>
+        </div>
+      </div>
+      <div class="mitem q1" style="--qc:var(--q1)">
+        <div class="mk">2</div>
+        <div class="mx">
+          <div class="mt">Addition and Subtraction of Whole Numbers</div>
+          <div class="md">Sep 15–23 · 6 days · 4.NBT.B, 4.MD.A</div>
+          <div class="mr"><a class="res" href="https://bridgeportedunet.sharepoint.com/:w:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%201/Grade%204/2.%20Unit%20Plans/2024-2025%204th%20Module%202%20UNIT%20PLAN.docx?d=wce748c77a4e044f88907f0223a18235f&csf=1&web=1">Unit plan</a>
+            <a class="res" href="https://drive.google.com/file/d/1pzDM844z59bRiSaf82q7NQdNRsprSYXm/view#page=29" target="_blank" rel="noopener">Student Edition · p.29</a><span class="res missing">no slides posted</span></div>
+        </div>
+      </div>
+      <div class="mitem q1" style="--qc:var(--q1)">
+        <div class="mk">3</div>
+        <div class="mx">
+          <div class="mt">Interpret and Solve Problem Situations</div>
+          <div class="md">Sep 24–Oct 5 · 8 days · 4.OA.A</div>
+          <div class="mr"><a class="res" href="https://bridgeportedunet.sharepoint.com/:w:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%201/Grade%204/2.%20Unit%20Plans/2024-2025%204th%20Module%203%20UNIT%20PLAN.docx?d=w51900210770e44a5a7dc86b12727b180&csf=1&web=1">Unit plan</a>
+            <a class="res" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=1" target="_blank" rel="noopener">Student Edition</a><span class="res missing">no slides posted</span></div>
+        </div>
+      </div>
+      <div class="mitem q1" style="--qc:var(--q1)">
+        <div class="mk">4</div>
+        <div class="mx">
+          <div class="mt">Mental Math and Estimation Strategies</div>
+          <div class="md">Oct 6–16 · 8 days · 4.NBT.B</div>
+          <div class="mr"><a class="res" href="https://bridgeportedunet.sharepoint.com/:w:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%201/Grade%204/2.%20Unit%20Plans/2024-2025%204th%20Module%204%20UNIT%20PLAN.docx?d=wd4cad03e34994cea97fd6069c9d705d9&csf=1&web=1">Unit plan</a>
+            <a class="res" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=27" target="_blank" rel="noopener">Student Edition · p.27</a><span class="res missing">no slides posted</span></div>
+        </div>
+      </div>
+      <div class="mitem q1" style="--qc:var(--q1)">
+        <div class="mk">5</div>
+        <div class="mx">
+          <div class="mt">Multiply 1-digit Numbers</div>
+          <div class="md">Oct 20–Nov 4 · 11 days · 4.NBT.B</div>
+          <div class="mr"><a class="res" href="https://bridgeportedunet.sharepoint.com/:w:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%202/Grade%204/2.%20Unit%20Plans/2024-2025%20Module%205%20UNIT%20PLAN%20-%20Grade%204%20-%20QUARTER%202%20%20.docx?d=w7516fb0e699c4770b13f469fb06b0fde&csf=1&web=1">Unit plan</a>
+            <a class="res" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=51" target="_blank" rel="noopener">Student Edition · p.51</a><span class="res missing">filed under Q2</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="qsec">
+    <div class="qhead q2"><span class="qn">Quarter 2</span><span class="qd">Nov 10 – Jan 23 · Modules 8, 6, 7, 10</span></div>
+    <div class="mlist">
+      <div class="mitem" style="--qc:var(--q2)"><div class="mk">8</div><div class="mx"><div class="mt">Multiply by 2-Digit Numbers</div><div class="md">Nov 5–24 · 14 days · IAB: Base Ten</div><div class="mr"><a class="res" href="https://bridgeportedunet.sharepoint.com/:w:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%202/Grade%204/2.%20Unit%20Plans/2024-2025%20Module%208%20UNIT%20PLAN%20-%20Grade%204%20-%20QUARTER%202%20.docx?d=w2139bb25f67541bfb355d1fe9971c3cc&csf=1&web=1">Unit plan</a>
+            <a class="res" href="https://drive.google.com/file/d/1qWGaC2RpJR6zto5xB6o6xL_2YXy_ruTM/view#page=1" target="_blank" rel="noopener">Student Edition</a></div></div></div>
+      <div class="mitem" style="--qc:var(--q2)"><div class="mk">6</div><div class="mx"><div class="mt">Understanding Division by 1-Digit Numbers</div><div class="md">Dec 1–23 · 13 days · 4.NBT.B</div><div class="mr"><a class="res" href="https://bridgeportedunet.sharepoint.com/:w:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%202/Grade%204/2.%20Unit%20Plans/2024-2025%20Module%206%20UNIT%20PLAN%20-%20Grade%204%20-%20QUARTER%202%20%20%20.docx?d=w60e520389b7941678ec58b59e6716c7d&csf=1&web=1">Unit plan</a>
+            <a class="res" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=83" target="_blank" rel="noopener">Student Edition · p.83</a></div></div></div>
+      <div class="mitem" style="--qc:var(--q2)"><div class="mk">7</div><div class="mx"><div class="mt">Divide by 1-Digit Numbers</div><div class="md">Jan 4–14 · 8 days · 4.NBT.B, 4.OA.A</div><div class="mr"><a class="res" href="https://bridgeportedunet.sharepoint.com/:w:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%202/Grade%204/2.%20Unit%20Plans/2024-2025%20Module%207%20UNIT%20PLAN%20-%20Grade%204%20-%20QUARTER%202%20.docx?d=w020c40ab13054bc4bc18b6feffa91cf9&csf=1&web=1">Unit plan</a>
+            <a class="res" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=111" target="_blank" rel="noopener">Student Edition · p.111</a></div></div></div>
+      <div class="mitem" style="--qc:var(--q2)"><div class="mk">10</div><div class="mx"><div class="mt">Algebraic Thinking: Number Theory</div><div class="md">Jan 15–26 · 8 days · IAB: Algebraic Thinking</div><div class="mr"><span class="res missing">no unit plan posted</span>
+            <a class="res" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=1" target="_blank" rel="noopener">Student Edition</a></div></div></div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="qsec">
+    <div class="qhead q3"><span class="qn">Quarter 3</span><span class="qd">Jan 26 – Apr 2 · the fraction run</span></div>
+    <div class="mlist">
+      <div class="mitem" style="--qc:var(--q3)"><div class="mk">11</div><div class="mx"><div class="mt">Fraction Equivalence and Comparison</div><div class="md">Jan 27–Feb 10 · 10 days · 4.NF.A</div><div class="mr"><a class="res" href="https://bridgeportedunet-my.sharepoint.com/:w:/g/personal/cmcmillan_bridgeportedu_net/EfJ6L6ulNENDttCiA8R1logB4uMypgDC835s23V5YIDw6A?e=UnxJg6">Unit plan</a>
+            <a class="res" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=29" target="_blank" rel="noopener">Student Edition · p.29</a></div></div></div>
+      <div class="mitem" style="--qc:var(--q3)"><div class="mk">12</div><div class="mx"><div class="mt">Relate Fractions and Decimals</div><div class="md">Feb 16–26 · 9 days · FIAB: Fractions &amp; Decimals</div><div class="mr"><a class="res" href="https://bridgeportedunet-my.sharepoint.com/:w:/g/personal/cmcmillan_bridgeportedu_net/EUaE1hbEaVBLluLkutqG3dABsTF3Bu27INV2g4V9VS8wYg?e=0dRGOZ">Unit plan</a>
+            <a class="res" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=61" target="_blank" rel="noopener">Student Edition · p.61</a></div></div></div>
+      <div class="mitem" style="--qc:var(--q3)"><div class="mk">14</div><div class="mx"><div class="mt">Understand Add &amp; Subtract Fractions, Like Denominators</div><div class="md">Mar 1–12 · 9 days · 4.NF.B, 4.NF.C</div><div class="mr"><a class="res" href="https://bridgeportedunet-my.sharepoint.com/:w:/g/personal/cmcmillan_bridgeportedu_net/ERixHugsx9dNh9xNt33QQrUBnlIBkII9l4iH8LMxqIOikw?e=JJ2wEY">Unit plan</a>
+            <a class="res" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=1" target="_blank" rel="noopener">Student Edition</a></div></div></div>
+      <div class="mitem" style="--qc:var(--q3)"><div class="mk">15</div><div class="mx"><div class="mt">Add &amp; Subtract Fractions and Mixed Numbers</div><div class="md">Mar 15–25 · 9 days · 4.NF.B</div><div class="mr"><a class="res" href="https://bridgeportedunet.sharepoint.com/:w:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%204/Grade%204/2.%20Unit%20Plans/4th%20grade%20Module%2015%20Unit%20Plan%20%20%20.docx?d=wf934e8ae129a45689dbc5567c579d447&csf=1&web=1">Unit plan</a>
+            <a class="res" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=31" target="_blank" rel="noopener">Student Edition · p.31</a></div></div></div>
+      <div class="mitem" style="--qc:var(--q3)"><div class="mk">16</div><div class="mx"><div class="mt">Multiply Fractions by Whole Numbers</div><div class="md">Mar 29–Apr 9 · 10 days · IAB: Fractions</div><div class="mr"><a class="res" href="https://bridgeportedunet.sharepoint.com/:w:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%204/Grade%204/2.%20Unit%20Plans/4th%20grade%20Module%2016%20Unit%20Plan%20%20.docx?d=w0758e45e80234ae1888815223a0add23&csf=1&web=1">Unit plan</a>
+            <a class="res" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=61" target="_blank" rel="noopener">Student Edition · p.61</a></div></div></div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="qsec">
+    <div class="qhead q4"><span class="qn">Quarter 4</span><span class="qd">Apr 13 – Jun 17 · geometry &amp; area</span></div>
+    <div class="mlist">
+      <div class="mitem" style="--qc:var(--q4)"><div class="mk">13</div><div class="mx"><div class="mt">Use Fractions to Understand Angles</div><div class="md">Apr 20–30 · 10 days · 4.MD.A, 4.G.A</div><div class="mr"><a class="res" href="https://bridgeportedunet-my.sharepoint.com/:w:/g/personal/cmcmillan_bridgeportedu_net/ERNwal9kh1lOlddOB8nM_lkBH54Udr4P0xOmoNu8XJdIhw?e=kcFFfn">Unit plan</a>
+            <a class="res" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=89" target="_blank" rel="noopener">Student Edition · p.89</a></div></div></div>
+      <div class="mitem" style="--qc:var(--q4)"><div class="mk">18</div><div class="mx"><div class="mt">Symmetry and Patterns</div><div class="md">May 3–14 · 10 days · 4.G.A, 4.OA.C</div><div class="mr"><a class="res" href="https://bridgeportedunet.sharepoint.com/:w:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%204/Grade%204/2.%20Unit%20Plans/4th%20grade%20Module%2018%20Unit%20Plan%20%20.docx?d=w1d323fa601684afa9e71ac08d53c8a1f&csf=1&web=1">Unit plan</a>
+            <a class="res" href="https://drive.google.com/file/d/1OviDo5QDxy5AfGXnThc-PTfC8jzcN-Dz/view#page=27" target="_blank" rel="noopener">Student Edition · p.27</a></div></div></div>
+      <div class="mitem" style="--qc:var(--q4)"><div class="mk">9</div><div class="mx"><div class="mt">Apply Multiplication to Area</div><div class="md">May 17–Jun 2 · 12 days · 4.MD.A</div><div class="mr"><a class="res" href="https://bridgeportedunet.sharepoint.com/:w:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%202/Grade%204/2.%20Unit%20Plans/2024-2025%20Module%209%20UNIT%20PLAN%20-%20Grade%204%20-%20QUARTER%202%20%20.docx?d=wd0106e4886114530b8082fd7b31bc122&csf=1&web=1">Unit plan</a>
+            <a class="res" href="https://drive.google.com/file/d/1qWGaC2RpJR6zto5xB6o6xL_2YXy_ruTM/view#page=37" target="_blank" rel="noopener">Student Edition · p.37</a></div></div></div>
+    </div>
+  </div>
+
+  <div class="folder">
+    <h3>Grade 4 folders in the warehouse</h3>
+    <div class="fl">
+      <a href="https://bridgeportedunet.sharepoint.com/:w:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%201/Grade%204/1.%20SS%20%26%20PC/2024-2025%20Math%20Gr.%204%20%20Scope%20%20Sequence%20Template%20Quarter%201%20-%20Final.docx?d=wb6be3c92ffaa48b29e89f38b218befbe&csf=1&web=1"><span class="arw">→</span> Q1 Scope &amp; Sequence</a>
+      <a href="https://bridgeportedunet.sharepoint.com/:w:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%201/Grade%204/1.%20SS%20%26%20PC/PACING%20GUIDE%20GRADE%204%20-%2025-26.docx?d=wd47e547d300a428cbc28c6292a88fa1a&csf=1&web=1"><span class="arw">→</span> Grade 4 pacing guide (25–26)</a>
+      <a href="https://bridgeportedunet.sharepoint.com/sites/CurriculumWarehouse/SitePages/Bridgeport-Mathematics-Warehouse.aspx"><span class="arw">→</span> Mathematics Warehouse — all quarters</a>
+      <a href="https://bridgeportedunet.sharepoint.com/sites/CurriculumWarehouse/Curriculum/Forms/AllItems.aspx"><span class="arw">→</span> Curriculum document library</a>
+    </div>
+  </div>
+
+  <p class="foot"><b>Coverage.</b> All four quarters harvested from the warehouse's Grade 4 rows on Aug 24, 2026 — every module has a unit plan except Module 10, which the district has not posted. Several plans live in a different quarter's folder than the module is taught in (Modules 5, 9, 15, 16); the links go to the real file regardless. Slide decks and intellectual-prep documents exist only for Module 1 lessons 1–3 in Q1 and a scattering of single lessons in Q2. Module titles, dates, day counts, and standards come from the 2026–27 pacing calendar. <b>Literacy unit plans</b> are not in this index — the literacy warehouse organizes by Wonders unit rather than posting separate plan docs; that's a separate pull.</p>
+</div>
+</body>
+</html>

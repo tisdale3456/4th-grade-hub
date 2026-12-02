@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 4 Math — Every Lesson, Every Module</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+  :root{
+    --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+    --ink:#23252C; --ink-soft:#565A64; --ink-faint:#8B8E97;
+    --line:#E4DFD3; --line-soft:#EEEAE0;
+    --brand:#46579E; --on-brand:#FFFFFF;
+    --can:#46579E; --lang:#57843A; --vocab:#A9761F; --diff:#BC5A38;
+    --shadow:0 1px 2px rgba(35,37,44,.04), 0 6px 20px rgba(35,37,44,.05);
+    --maxw:1000px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+      --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+      --line:#3A392F; --line-soft:#312F27;
+      --brand:#8C9AD8; --on-brand:#0E1630;
+      --can:#8C9AD8; --lang:#8FBE6E; --vocab:#D6A94F; --diff:#E38A65;
+      --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#8C9AD8; --on-brand:#0E1630;
+    --can:#8C9AD8; --lang:#8FBE6E; --vocab:#D6A94F; --diff:#E38A65;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.4rem,4vw,3.2rem) clamp(1.1rem,4vw,2rem) 4rem;}
+  h1,h2,h3{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance; margin:0;}
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline; text-underline-offset:3px;}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:4px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+  
+  .mast{border-bottom:1px solid var(--line); padding-bottom:1.4rem; margin-bottom:1.5rem;}
+  .mast .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;}
+  .mast .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--brand);}
+  .mast h1{font-size:clamp(2.2rem,6vw,3.4rem); line-height:1.03; margin:.4rem 0 .25rem; letter-spacing:-.01em;}
+  .mast .sub{font-size:1.02rem; color:var(--ink-soft); max-width:62ch;}
+  .mast .meta{display:flex; flex-wrap:wrap; gap:.4rem .9rem; margin-top:1rem; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-faint);}
+  .mast .meta b{color:var(--ink-soft); font-weight:500;}
+  
+  .howto{background:color-mix(in srgb,var(--vocab) 10%,var(--surface)); border:1px solid color-mix(in srgb,var(--vocab) 35%,transparent); border-left:4px solid var(--vocab); border-radius:0 12px 12px 0; padding:.95rem 1.2rem; margin-bottom:1.4rem;}
+  .howto .sh{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--vocab); font-weight:500; margin-bottom:.4rem;}
+  .howto ol{margin:0; padding-left:1.2rem; font-size:.9rem; color:var(--ink-soft); line-height:1.65;}
+  .howto ol b{color:var(--ink); font-weight:500;}
+  .howto .why{margin:.6rem 0 0; font-size:.82rem; color:var(--ink-faint); line-height:1.5;}
+  .copybtn{flex:none; font-family:"IBM Plex Mono",monospace; font-size:11px; padding:.28rem .6rem; border-radius:7px; border:1px solid color-mix(in srgb,var(--brand) 35%,transparent); color:var(--brand); background:var(--surface-2); cursor:pointer; white-space:nowrap;}
+  .copybtn:hover{background:color-mix(in srgb,var(--brand) 10%,var(--surface-2));}
+  .copybtn.done{color:var(--lang); border-color:color-mix(in srgb,var(--lang) 45%,transparent);}
+  .urlrow{grid-column:1 / -1; display:flex; gap:.5rem; align-items:center; margin-top:.2rem;}
+  .urlrow input{flex:1; min-width:0; font-family:"IBM Plex Mono",monospace; font-size:10.5px; padding:.35rem .5rem; border-radius:7px; border:1px solid var(--line); background:var(--surface-2); color:var(--ink-faint);}
+  .urlrow input:focus{color:var(--ink); border-color:var(--brand); outline:none;}
+  .strip{display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:2rem;}
+  .strip a{font-family:"IBM Plex Mono",monospace; font-size:11.5px; padding:.3rem .7rem; border-radius:20px; border:1px solid var(--line); background:var(--surface); color:var(--ink-soft);}
+  .strip a:hover{border-color:var(--brand); color:var(--brand); text-decoration:none;}
+  
+  .lesson{background:var(--surface); border:1px solid var(--line); border-radius:14px; margin-bottom:1.1rem; overflow:hidden; box-shadow:var(--shadow);}
+  a.lhead{display:flex; gap:.9rem; align-items:flex-start; padding:1rem 1.2rem; border-bottom:1px solid var(--line-soft); border-left:4px solid var(--brand); color:inherit; text-decoration:none; cursor:pointer; transition:background .12s ease;}
+  a.lhead:hover{background:color-mix(in srgb,var(--brand) 6%,var(--surface)); text-decoration:none;}
+  a.lhead:hover .lopen{background:color-mix(in srgb,var(--brand) 14%,var(--surface)); border-color:var(--brand);}
+  .lnum{flex:none; width:2.3rem; height:2.3rem; border-radius:9px; display:grid; place-items:center; font-family:"Fraunces",serif; font-size:1.15rem; color:var(--brand); background:color-mix(in srgb,var(--brand) 13%,var(--surface)); border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);}
+  .lt{flex:1;}
+  .lt h3{font-size:1.2rem; line-height:1.25; color:var(--ink);}
+  .lt .lmeta{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink-faint); margin-top:.2rem;}
+  .lopen{display:inline-block; margin-top:.5rem; font-family:"IBM Plex Mono",monospace; font-size:11px; padding:.28rem .6rem; border-radius:7px; border:1px solid color-mix(in srgb,var(--brand) 35%,transparent); color:var(--brand); white-space:nowrap;}
+  a.anchorlink{display:block; font-family:"IBM Plex Mono",monospace; font-size:11px; padding:.4rem 1.2rem; color:var(--diff); background:color-mix(in srgb,var(--diff) 7%,var(--surface)); border-bottom:1px solid var(--line-soft); text-decoration:none;}
+  a.anchorlink:hover{background:color-mix(in srgb,var(--diff) 14%,var(--surface)); text-decoration:none;}
+  a.anchorlink::before{content:"▤ "; opacity:.7;}
+
+  .lbody{padding:.9rem 1.2rem 1.1rem; display:grid; grid-template-columns:1fr 1fr; gap:.9rem;}
+  .obj{border-radius:10px; padding:.7rem .85rem; background:var(--surface-2); border:1px solid var(--line-soft); border-top:2px solid var(--oc);}
+  .obj .oh{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--oc); font-weight:500; margin-bottom:.25rem;}
+  .obj .ov{font-size:.9rem; color:var(--ink); line-height:1.45;}
+  .obj.can{--oc:var(--can)} .obj.learn{--oc:var(--ink-faint)} .obj.lang{--oc:var(--lang)} .obj.vocab{--oc:var(--vocab)}
+  .obj.wide{grid-column:1 / -1;}
+  .vw b{color:var(--vocab); font-weight:500;}
+  .vw .new{color:var(--ink); font-weight:500;}
+  
+  .anat{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.3rem; margin-bottom:2rem; box-shadow:var(--shadow);}
+  .anat h3{font-size:1.12rem; margin-bottom:.15rem;}
+  .anat .ac{font-size:.88rem; color:var(--ink-soft); margin-bottom:.9rem;}
+  .flow{display:flex; flex-wrap:wrap; gap:.4rem; align-items:center;}
+  .step{font-family:"IBM Plex Mono",monospace; font-size:11px; padding:.25rem .6rem; border-radius:7px; background:var(--surface-2); border:1px solid var(--line); color:var(--ink-soft);}
+  .step.hi{color:var(--diff); border-color:color-mix(in srgb,var(--diff) 40%,transparent);}
+  .arw{color:var(--ink-faint); font-size:11px;}
+  
+  .foot{border-top:1px solid var(--line); margin-top:2rem; padding-top:1.3rem; font-size:.82rem; color:var(--ink-faint); line-height:1.6; max-width:78ch;}
+  .foot b{color:var(--ink-soft); font-weight:500;}
+  
+  @media (max-width:700px){
+    .lbody{grid-template-columns:1fr;}
+    a.lhead{flex-wrap:wrap;}
+  }
+  
+  .modnav{display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:2.2rem; padding:.6rem; background:var(--surface); border:1px solid var(--line); border-radius:14px;}
+  .modnav a{font-family:"IBM Plex Mono",monospace; font-size:11.5px; padding:.32rem .55rem; border-radius:8px; color:var(--ink-soft); border:1px solid transparent;}
+  .modnav a:hover{background:var(--surface-2); border-color:var(--line); text-decoration:none; color:var(--ink);}
+  .modsec{margin-bottom:3rem; scroll-margin-top:1rem;}
+  .mhead{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.6rem; padding-bottom:.7rem; margin-bottom:1.1rem; border-bottom:2px solid var(--brand);}
+  .mh-t{display:flex; align-items:baseline; gap:.7rem;}
+  .mnum{font-family:"Fraunces",serif; font-size:1.6rem; color:var(--brand); line-height:1;}
+  .mhead h2{font-size:1.5rem;}
+  .mh-meta{display:flex; gap:.7rem; font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--ink-faint);}
+  </style>
+<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<script>
+(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
+    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
+    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{color:var(--ink,#23221e);}
+  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{font-size:14px; line-height:1;}
+  @media print{.hq-theme{display:none;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
+  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  var cur=saved(), b=document.createElement('button');
+  b.type='button'; b.className='hq-theme';
+  function show(){
+    var nx=MODES[(MODES.indexOf(cur)+1)%3];
+    b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[cur]+'</span>'+NAME[cur];
+    b.setAttribute('aria-label', 'Color theme: '+NAME[cur]+(cur==='auto'?' (follows your computer)':'')+'. Click for '+NAME[nx]+'.');
+    b.title=b.getAttribute('aria-label');
+  }
+  b.addEventListener('click', function(){
+    cur=MODES[(MODES.indexOf(cur)+1)%3];
+    try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
+    apply(cur); show();
+  });
+  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
+  show(); document.body.appendChild(b);
+});
+</script>
+<!-- hq-theme-switch:end -->
+</head>
+<body>
+<div class="wrap">
+  <h2 class="sr-only">Grade 4 math Module 1 lesson guide, with objectives, vocabulary, and links into HMH Ed for each of the five lessons.</h2>
+
+  <header class="mast">
+    <div class="kicker"><span class="dot"></span> Grade 4 Math · All 16 Modules</div>
+    <h1>Every Lesson, Every Module</h1>
+    <p class="sub">All 91 lessons across all 16 HMH Into Math modules, with the I Can, learning and language objectives — and vocabulary — that HMH sets for each.</p>
+    <div class="meta">
+      <span><b>Program</b> HMH Into Math, Grade 4</span>
+      <span><b>Coverage</b> 91 lessons across 16 modules</span>
+      <span><b>Source</b> HMH Ed, read Aug 24–25, 2026</span>
+    </div>
+  </header>
+
+  <div class="howto">
+    <div class="sh">Finding these in Ed</div>
+    <p style="margin:0;font-size:.9rem;color:var(--ink-soft);line-height:1.55;">Open Ed from ClassLink's <b>HMH - ED Teachers</b> tile, then follow the table of contents:<br>
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink);">Into Math: Grade 4 → Module [N]: [title] → Lesson 1–[last]</span></p>
+  </div>
+
+  <div class="strip">
+    <a href="https://myapps.classlink.com/home">ClassLink (SSO) · click the HMH - ED Teachers tile</a>
+    <a href="https://bridgeportedunet.sharepoint.com/:w:/r/sites/CurriculumWarehouse/Curriculum/Math/SY2024-2025/Quarter%201/Grade%204/2.%20Unit%20Plans/2024-2025%204th%20Module%201%20UNIT%20PLAN.docx?d=wd0f816735f2b4c4596b768885368b4d1&csf=1&web=1">District unit plan</a>
+    <a href="grade4-unitplans.html">All unit plans</a>
+    <a href="grade4-math.html">Math year view</a>
+  </div>
+
+
+  <nav class="modnav" aria-label="Jump to a module">
+    <a href="#mod1">M1</a><a href="#mod2">M2</a><a href="#mod3">M3</a><a href="#mod4">M4</a><a href="#mod5">M5</a>
+    <a href="#mod6">M6</a><a href="#mod7">M7</a><a href="#mod8">M8</a><a href="#mod9">M9</a><a href="#mod10">M10</a>
+    <a href="#mod11">M11</a><a href="#mod12">M12</a><a href="#mod13">M13</a><a href="#mod14">M14</a><a href="#mod15">M15</a>
+    <a href="#mod16">M16</a><a href="#mod18">M18</a>
+  </nav>
+  <div class="anat">
+    <h3>How every lesson is built</h3>
+    <p class="ac">Every lesson in HMH Ed carries roughly 30–40 resources, in this order.</p>
+    <div class="flow">
+      <span class="step">Planning · eBook, Teacher Edition, editable plan</span><span class="arw">→</span>
+      <span class="step">Warm-up · Problem of the Day</span><span class="arw">→</span>
+      <span class="step">Instruction</span><span class="arw">→</span>
+      <span class="step hi">Formative · Quick Check</span><span class="arw">→</span>
+      <span class="step hi">Differentiation · 3 Reteach + Challenge</span><span class="arw">→</span>
+      <span class="step">Independent · Practice &amp; Homework Journal</span>
+    </div>
+  </div>
+
+    <section id="mod1" class="modsec">
+    <div class="mhead">
+      <div class="mh-t"><span class="mnum">1</span><h2>Place Value of Whole Numbers</h2></div>
+      <div class="mh-meta"><span>Sep 1–14</span><span>4.NBT.A</span><span>5 lessons</span></div>
+    </div>
+    <div class="lesson" id="mod1-l1">
+      <a class="lhead" href="https://drive.google.com/file/d/16y-9vhNYU__fI1BvT55Gcl9bzJ7VUCFM/view" target="_blank" rel="noopener">
+        <div class="lnum">1</div>
+        <div class="lt">
+          <h3>Understand Place Value Relationships</h3>
+        <div class="lmeta">39 resources</div>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1j8JmRELEBT3j89KvFNF1Eo39H-HoukRz/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1pzDM844z59bRiSaf82q7NQdNRsprSYXm/view#page=5" target="_blank" rel="noopener">Student Edition PDF · p.5</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1zrSsWxfc1yDrsn6LXcP91wFSuf41eZVb/view#page=8" target="_blank" rel="noopener">Teacher Edition PDF · p.8</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">Use a place-value chart to compare the values of different digits and justify the comparisons.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Describe the value of a digit.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Work in pairs to explain different ways to describe the value of a digit.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw"><b>Review:</b> place value · <span class="new">New:</span> period</div></div></div>
+    </div>
+    <div class="lesson" id="mod1-l2">
+      <a class="lhead" href="https://drive.google.com/file/d/1ny4_NUwol_t8P-iZcZm54QfhlNzxXcFZ/view" target="_blank" rel="noopener">
+        <div class="lnum">2</div>
+        <div class="lt">
+          <h3>Read and Write Numbers</h3>
+        <div class="lmeta">39 resources</div>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1j8JmRELEBT3j89KvFNF1Eo39H-HoukRz/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1pzDM844z59bRiSaf82q7NQdNRsprSYXm/view#page=11" target="_blank" rel="noopener">Student Edition PDF · p.11</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1zrSsWxfc1yDrsn6LXcP91wFSuf41eZVb/view#page=20" target="_blank" rel="noopener">Teacher Edition PDF · p.20</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">Read and write 6-digit numbers in standard form, word form, and expanded form.</div></div><div class="obj learn wide"><div class="oh">Learning objective</div><div class="ov">Use place-value relationships to read and write multi-digit whole numbers to 1,000,000 in different forms.</div></div></div>
+    </div>
+    <div class="lesson" id="mod1-l3">
+      <a class="lhead" href="https://drive.google.com/file/d/1yNEPHiieniSxmig7xxt7CZcvmyF0yCVm/view" target="_blank" rel="noopener">
+        <div class="lnum">3</div>
+        <div class="lt">
+          <h3>Regroup and Rename Numbers</h3>
+        <div class="lmeta">34 resources</div>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1j8JmRELEBT3j89KvFNF1Eo39H-HoukRz/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1pzDM844z59bRiSaf82q7NQdNRsprSYXm/view#page=15" target="_blank" rel="noopener">Student Edition PDF · p.15</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1zrSsWxfc1yDrsn6LXcP91wFSuf41eZVb/view#page=30" target="_blank" rel="noopener">Teacher Edition PDF · p.30</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">Regroup and rename multi-digit whole numbers.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Group multi-digit whole numbers in different ways to 1,000,000.</div></div><div class="obj lang wide"><div class="oh">Language objective</div><div class="ov">Explain different ways to group multi-digit whole numbers to 1,000,000.</div></div></div>
+    </div>
+    <div class="lesson" id="mod1-l4">
+      <a class="lhead" href="https://drive.google.com/file/d/17sb3-CinkQ-T-XXejb4xgVatbjGk36Qd/view" target="_blank" rel="noopener">
+        <div class="lnum">4</div>
+        <div class="lt">
+          <h3>Compare and Order Numbers</h3>
+        <div class="lmeta">35 resources</div>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1j8JmRELEBT3j89KvFNF1Eo39H-HoukRz/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1pzDM844z59bRiSaf82q7NQdNRsprSYXm/view#page=19" target="_blank" rel="noopener">Student Edition PDF · p.19</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1zrSsWxfc1yDrsn6LXcP91wFSuf41eZVb/view#page=40" target="_blank" rel="noopener">Teacher Edition PDF · p.40</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">Compare and order three numbers to the hundred thousands place. I can record and justify the comparisons.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Compare and order whole numbers through 1,000,000.</div></div><div class="obj lang wide"><div class="oh">Language objective</div><div class="ov">Explain to a partner the ways to compare and order numbers.</div></div></div>
+    </div>
+    <div class="lesson" id="mod1-l5">
+      <a class="lhead" href="https://drive.google.com/file/d/17uMkNiBo8ouSanzjAcgMrtwu1P3lz6bG/view" target="_blank" rel="noopener">
+        <div class="lnum">5</div>
+        <div class="lt">
+          <h3>Use Place Value Understanding to Round Numbers</h3>
+        <div class="lmeta">38 resources</div>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1j8JmRELEBT3j89KvFNF1Eo39H-HoukRz/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1pzDM844z59bRiSaf82q7NQdNRsprSYXm/view#page=23" target="_blank" rel="noopener">Student Edition PDF · p.23</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1zrSsWxfc1yDrsn6LXcP91wFSuf41eZVb/view#page=50" target="_blank" rel="noopener">Teacher Edition PDF · p.50</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">Use place-value understanding to round whole numbers through 1,000,000 and estimate.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Round whole numbers through 1,000,000.</div></div></div>
+    </div>
+  </section>
+
+  <section id="mod2" class="modsec">
+    <div class="mhead">
+      <div class="mh-t"><span class="mnum">2</span><h2>Addition and Subtraction of Whole Numbers</h2></div>
+      <div class="mh-meta"><span>Sep 15–23</span><span>4.NBT.B, 4.MD.A</span><span>4 lessons</span></div>
+    </div>
+    <div class="lesson" id="mod2-l1">
+      <a class="lhead" href="https://drive.google.com/file/d/1x-PfJBkIg89Sl6jg8ts6fIffDPBeYip5/view" target="_blank" rel="noopener">
+        <div class="lnum">1</div>
+        <div class="lt">
+          <h3>Add Whole Numbers and Assess Reasonableness</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/17nQgdzr70KGtjzgIsGgs6hSYSrXHPULA/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1pzDM844z59bRiSaf82q7NQdNRsprSYXm/view#page=31" target="_blank" rel="noopener">Student Edition PDF · p.31</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1zrSsWxfc1yDrsn6LXcP91wFSuf41eZVb/view#page=68" target="_blank" rel="noopener">Teacher Edition PDF · p.68</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can add whole numbers greater than 1,000 using place value and a grid with regrouping.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use the standard algorithm to add whole numbers and assess reasonableness using mental math and estimates.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Demonstrate understanding of using place value to add whole numbers by writing an explanation of the process.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">Review: addend, estimate</div></div></div>
+    </div>
+    <div class="lesson" id="mod2-l2">
+      <a class="lhead" href="https://drive.google.com/file/d/1OOwaJ92bLBxj1aTNmpLcG1qS_g8-jPd_/view" target="_blank" rel="noopener">
+        <div class="lnum">2</div>
+        <div class="lt">
+          <h3>Subtract Whole Numbers and Assess Reasonableness</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/17nQgdzr70KGtjzgIsGgs6hSYSrXHPULA/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1pzDM844z59bRiSaf82q7NQdNRsprSYXm/view#page=35" target="_blank" rel="noopener">Student Edition PDF · p.35</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1zrSsWxfc1yDrsn6LXcP91wFSuf41eZVb/view#page=78" target="_blank" rel="noopener">Teacher Edition PDF · p.78</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can subtract whole numbers greater than 1,000 using place value and a grid with regrouping.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use the standard algorithm to find the difference between two whole numbers and assess the reasonableness using mental math and estimates.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Write an explanation of the steps used to subtract multi-digit whole numbers.</div></div></div>
+    </div>
+    <div class="lesson" id="mod2-l3">
+      <a class="lhead" href="https://drive.google.com/file/d/1Qh0YBZWgt9HmvUDO-DZ7RP5NKyl3ifNy/view" target="_blank" rel="noopener">
+        <div class="lnum">3</div>
+        <div class="lt">
+          <h3>Use Addition and Subtraction to Solve Comparison Problems</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/17nQgdzr70KGtjzgIsGgs6hSYSrXHPULA/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1pzDM844z59bRiSaf82q7NQdNRsprSYXm/view#page=39" target="_blank" rel="noopener">Student Edition PDF · p.39</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1zrSsWxfc1yDrsn6LXcP91wFSuf41eZVb/view#page=88" target="_blank" rel="noopener">Teacher Edition PDF · p.88</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can draw a bar model for a comparison problem. I can write an equation and use addition or subtraction to find the unknown number in the bar model.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Interpret and solve comparison problems using addition and subtraction by drawing bar models.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Work in groups to explain how to use bar models to solve comparison problems involving addition and subtraction.</div></div></div>
+    </div>
+    <div class="lesson" id="mod2-l4">
+      <a class="lhead" href="https://drive.google.com/file/d/1BZpSdViIZYgivBi-pQgdxQohjhnUhSOz/view" target="_blank" rel="noopener">
+        <div class="lnum">4</div>
+        <div class="lt">
+          <h3>Apply the Perimeter Formula for Rectangles</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/17nQgdzr70KGtjzgIsGgs6hSYSrXHPULA/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1pzDM844z59bRiSaf82q7NQdNRsprSYXm/view#page=43" target="_blank" rel="noopener">Student Edition PDF · p.43</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1zrSsWxfc1yDrsn6LXcP91wFSuf41eZVb/view#page=98" target="_blank" rel="noopener">Teacher Edition PDF · p.98</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can apply the perimeter formula to find the perimeter of a rectangle.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use a formula to find the perimeter of a rectangle or to find an unknown side given the perimeter and one side of the rectangle.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Write an explanation for a partner about how to use a formula to find the perimeter or given the perimeter, find an unknown side of a rectangle.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: formula</div></div></div>
+    </div>
+  </section>
+
+  <section id="mod3" class="modsec">
+    <div class="mhead">
+      <div class="mh-t"><span class="mnum">3</span><h2>Interpret and Solve Problem Situations</h2></div>
+      <div class="mh-meta"><span>Sep 24–Oct 5</span><span>4.OA.A</span><span>5 lessons</span></div>
+    </div>
+    <div class="lesson" id="mod3-l1">
+      <a class="lhead" href="https://drive.google.com/file/d/1AQuRPyGGzKfvruKuidJH7ULyXxvAsz2Z/view" target="_blank" rel="noopener">
+        <div class="lnum">1</div>
+        <div class="lt">
+          <h3>Explore Multiplicative Comparisons</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/13uwbXXFVxaP9O5O7-Y27Ll7jsdbGOwlv/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=5" target="_blank" rel="noopener">Student Edition PDF · p.5</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=8" target="_blank" rel="noopener">Teacher Edition PDF · p.8</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use visual models and equations to represent and interpret a multiplicative comparison.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Represent and interpret multiplicative comparison problems using drawings and equations.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how an equation and visual model both represent a multiplicative comparison problem.</div></div></div>
+    </div>
+    <div class="lesson" id="mod3-l2">
+      <a class="lhead" href="https://drive.google.com/file/d/1Dr8Q3EFri-leJQvtYGN1FEiZRT5IdvXn/view" target="_blank" rel="noopener">
+        <div class="lnum">2</div>
+        <div class="lt">
+          <h3>Distinguish Between Multiplicative and Additive Comparisons</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/13uwbXXFVxaP9O5O7-Y27Ll7jsdbGOwlv/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=9" target="_blank" rel="noopener">Student Edition PDF · p.9</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=18" target="_blank" rel="noopener">Teacher Edition PDF · p.18</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can identify and represent multiplicative and additive comparison problems.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Distinguish between, represent, and solve additive and multiplicative comparisons.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to decide whether a comparison problem should use multiplication or addition.
+Explain different ways to write and solve additive and multiplicative comparisons.</div></div></div>
+    </div>
+    <div class="lesson" id="mod3-l3">
+      <a class="lhead" href="https://drive.google.com/file/d/1JHj2o7NdfHwzgxl3ilhJm0e_FXQg_5Jm/view" target="_blank" rel="noopener">
+        <div class="lnum">3</div>
+        <div class="lt">
+          <h3>Use Division to Solve Multiplicative Comparison Problems</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/13uwbXXFVxaP9O5O7-Y27Ll7jsdbGOwlv/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=13" target="_blank" rel="noopener">Student Edition PDF · p.13</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=28" target="_blank" rel="noopener">Teacher Edition PDF · p.28</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can solve a multiplicative comparison problem using division with drawings and equations.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use inverse operations to solve multiplicative comparison problems.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how multiplication and division can be used to solve the same problem.
+Demonstrate different ways to write multiplication and division equations to help solve comparison problems.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: inverse operations</div></div></div>
+    </div>
+    <div class="lesson" id="mod3-l4">
+      <a class="lhead" href="https://drive.google.com/file/d/1SQMZ-KLoW2tHis7NvtSfdwxUVJcECI4V/view" target="_blank" rel="noopener">
+        <div class="lnum">4</div>
+        <div class="lt">
+          <h3>Use Comparisons to Solve Problem Situations</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/13uwbXXFVxaP9O5O7-Y27Ll7jsdbGOwlv/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=17" target="_blank" rel="noopener">Student Edition PDF · p.17</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=38" target="_blank" rel="noopener">Teacher Edition PDF · p.38</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can write equations with letters for the unknown values to model and solve multiplicative and additive comparison problems.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use visual representations and equations to solve additive and multiplicative comparison problems.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how visual models represent comparison problems.
+Explain how equations are related to visual models for comparison problems.</div></div></div>
+    </div>
+    <div class="lesson" id="mod3-l5">
+      <a class="lhead" href="https://drive.google.com/file/d/1O1pCHsHTmcXsmQbX-Jpz6W5OhUdWLVc2/view" target="_blank" rel="noopener">
+        <div class="lnum">5</div>
+        <div class="lt">
+          <h3>Solve Multistep Problems with Multiplication and Division</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/13uwbXXFVxaP9O5O7-Y27Ll7jsdbGOwlv/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=21" target="_blank" rel="noopener">Student Edition PDF · p.21</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=48" target="_blank" rel="noopener">Teacher Edition PDF · p.48</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can solve multistep problems with multiplication and division by writing equations with letters representing the unknown quantities.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use strategies to solve multistep multiplication and division problems.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain different strategies that can be used to solve multistep multiplication and division problems.
+Justify the operation(s) selected to solve multistep multiplication and division problems.</div></div></div>
+    </div>
+  </section>
+
+  <section id="mod4" class="modsec">
+    <div class="mhead">
+      <div class="mh-t"><span class="mnum">4</span><h2>Mental Math and Estimation Strategies</h2></div>
+      <div class="mh-meta"><span>Oct 6–16</span><span>4.NBT.B</span><span>5 lessons</span></div>
+    </div>
+    <div class="lesson" id="mod4-l1">
+      <a class="lhead" href="https://drive.google.com/file/d/1Wc-9GBf8C-BJWsdViWh4rgGXknACAJ0M/view" target="_blank" rel="noopener">
+        <div class="lnum">1</div>
+        <div class="lt">
+          <h3>Explore Multiplication Patterns with Tens, Hundreds, and Thousands</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/15sJ72I5a0Nz9mkklz4zP-LdVyAM4AQYi/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=29" target="_blank" rel="noopener">Student Edition PDF · p.29</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=66" target="_blank" rel="noopener">Teacher Edition PDF · p.66</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">can use basic facts, patterns, and place value to multiply a multiple of 10, 100, or 1,000 by a 1-digit number.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use place value and patterns to multiply by tens, hundreds, and thousands.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain patterns with tens, hundreds, and thousands.
+Explain how using patterns and place value can help find a product.</div></div></div>
+    </div>
+    <div class="lesson" id="mod4-l2">
+      <a class="lhead" href="https://drive.google.com/file/d/1fu7bj2FLepH8jgeHyAki7joyGkpw5X1m/view" target="_blank" rel="noopener">
+        <div class="lnum">2</div>
+        <div class="lt">
+          <h3>Explore Division Patterns with Tens, Hundreds, and Thousands</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/15sJ72I5a0Nz9mkklz4zP-LdVyAM4AQYi/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=33" target="_blank" rel="noopener">Student Edition PDF · p.33</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=76" target="_blank" rel="noopener">Teacher Edition PDF · p.76</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use basic facts, patterns, and place value to divide a multiple of 10, 100, or 1,000 by a 1-digit number.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use place value and patterns to divide tens, hundreds, and thousands.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Write different place-value patterns and explain how they can be used to find quotients.
+Explain how basic facts can be used to divide multiples of 10, 100, and 1,000.</div></div></div>
+    </div>
+    <div class="lesson" id="mod4-l3">
+      <a class="lhead" href="https://drive.google.com/file/d/1J0KQpZc3joVBShWRAxAWLAbNGYvDxTEz/view" target="_blank" rel="noopener">
+        <div class="lnum">3</div>
+        <div class="lt">
+          <h3>Estimate Products by 1-Digit Numbers</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/15sJ72I5a0Nz9mkklz4zP-LdVyAM4AQYi/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=37" target="_blank" rel="noopener">Student Edition PDF · p.37</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=86" target="_blank" rel="noopener">Teacher Edition PDF · p.86</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can estimate products of 1-digit numbers and determine whether the exact product is reasonable.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use estimation to solve problems and to check if the product is reasonable.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how writing estimates can help check if a solution is reasonable.
+Explain how to determine a reasonable estimate for a product.</div></div></div>
+    </div>
+    <div class="lesson" id="mod4-l4">
+      <a class="lhead" href="https://drive.google.com/file/d/1Xk4gSio6lScno5Vk_BkyhJF28lhSHeNL/view" target="_blank" rel="noopener">
+        <div class="lnum">4</div>
+        <div class="lt">
+          <h3>Estimate Quotients Using Compatible Numbers</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/15sJ72I5a0Nz9mkklz4zP-LdVyAM4AQYi/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=41" target="_blank" rel="noopener">Student Edition PDF · p.41</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=96" target="_blank" rel="noopener">Teacher Edition PDF · p.96</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can estimate the quotient of a division problem involving a 1-digit divisor using compatible numbers.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use estimation to solve problems and to check if the quotient is reasonable.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how writing estimates can help determine if the quotient is reasonable.
+Explain how to use compatible numbers to estimate quotients.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: compatible numbers</div></div></div>
+    </div>
+    <div class="lesson" id="mod4-l5">
+      <a class="lhead" href="https://drive.google.com/file/d/1-qJuBU6Woe-UX60Dcu3kHR5LmanTJDnv/view" target="_blank" rel="noopener">
+        <div class="lnum">5</div>
+        <div class="lt">
+          <h3>Use Mental Math Strategies for Multiplication and Division</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/15sJ72I5a0Nz9mkklz4zP-LdVyAM4AQYi/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=45" target="_blank" rel="noopener">Student Edition PDF · p.45</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=106" target="_blank" rel="noopener">Teacher Edition PDF · p.106</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use the properties of operations and the relationship between multiplication and division to find products and quotients using mental math.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use mental math to solve multiplication and division problems.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how using mental math can help to solve multiplication and division problems.
+Explain how to select a mental math strategy for a specific problem.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">Review: Commutative Property of Multiplication, Distributive Property</div></div></div>
+    </div>
+  </section>
+
+  <section id="mod5" class="modsec">
+    <div class="mhead">
+      <div class="mh-t"><span class="mnum">5</span><h2>Multiply by 1-Digit Numbers</h2></div>
+      <div class="mh-meta"><span>Oct 20–Nov 4</span><span>4.NBT.B</span><span>7 lessons</span></div>
+    </div>
+    <div class="lesson" id="mod5-l1">
+      <a class="lhead" href="https://drive.google.com/file/d/1pEd60YFshQqbmjDbO59-yasN7_uP7nXv/view" target="_blank" rel="noopener">
+        <div class="lnum">1</div>
+        <div class="lt">
+          <h3>Represent Multiplication</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/12HkSHaoUEK9PoIMy06H3lSRi9sXwEIOJ/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=53" target="_blank" rel="noopener">Student Edition PDF · p.53</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=124" target="_blank" rel="noopener">Teacher Edition PDF · p.124</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can describe how to represent multiplication using arrays or concrete models such as counters and base-ten blocks.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use flexible thinking to represent multiplication and find the product.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to represent multiplication by using flexible thinking.
+Explain how visual representations show problem situations.</div></div></div>
+    </div>
+    <div class="lesson" id="mod5-l2">
+      <a class="lhead" href="https://drive.google.com/file/d/1ErhibpuFmLxyy-zRKPBKiZ2ontHkfeuG/view" target="_blank" rel="noopener">
+        <div class="lnum">2</div>
+        <div class="lt">
+          <h3>Use Area Models and the Distributive Property to Multiply</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/12HkSHaoUEK9PoIMy06H3lSRi9sXwEIOJ/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=57" target="_blank" rel="noopener">Student Edition PDF · p.57</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=134" target="_blank" rel="noopener">Teacher Edition PDF · p.134</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can break apart a 2-digit factor to multiply a 2-digit factor by a 1-digit factor.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use the Distributive Property to multiply 2-digit numbers by 1-digit numbers.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how the Distributive Property can be used to multiply. Explain how to represent multiplication using area models.</div></div></div>
+    </div>
+    <div class="lesson" id="mod5-l3">
+      <a class="lhead" href="https://drive.google.com/file/d/10-Ly4j3ujwkruHrPcLb3SLBdGPyy0Nx3/view" target="_blank" rel="noopener">
+        <div class="lnum">3</div>
+        <div class="lt">
+          <h3>Multiply Using Expanded Form</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/12HkSHaoUEK9PoIMy06H3lSRi9sXwEIOJ/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=61" target="_blank" rel="noopener">Student Edition PDF · p.61</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=144" target="_blank" rel="noopener">Teacher Edition PDF · p.144</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use partial products to find the product of a 1-digit number and a 3-digit number.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use expanded form to multiply a multi-digit number by a 1-digit number.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how writing in expanded form can help solve multi-digit multiplication problems.
+Explain how multiplying with base-ten blocks is related to multiplying using expanded form.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: partial product</div></div></div>
+    </div>
+    <div class="lesson" id="mod5-l4">
+      <a class="lhead" href="https://drive.google.com/file/d/1DvoXrnqVUYyV7U-Dmyf-Za4gh-Zh4up-/view" target="_blank" rel="noopener">
+        <div class="lnum">4</div>
+        <div class="lt">
+          <h3>Multiply Using Partial Products</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/12HkSHaoUEK9PoIMy06H3lSRi9sXwEIOJ/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=65" target="_blank" rel="noopener">Student Edition PDF · p.65</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=154" target="_blank" rel="noopener">Teacher Edition PDF · p.154</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can record partial products to multiply a multi-digit number by a 1-digit number.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Connect place value and the Distributive Property to recording partial products.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how place value and the Distributive Property help in recording partial products.
+Justify reasonableness of solutions.</div></div></div>
+    </div>
+    <div class="lesson" id="mod5-l5">
+      <a class="lhead" href="https://drive.google.com/file/d/17TZ1-TC-YeJ38B-UARVdIDU3xZfsroBs/view" target="_blank" rel="noopener">
+        <div class="lnum">5</div>
+        <div class="lt">
+          <h3>Use Place Value to Multiply 2-Digit Numbers</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/12HkSHaoUEK9PoIMy06H3lSRi9sXwEIOJ/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=69" target="_blank" rel="noopener">Student Edition PDF · p.69</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=164" target="_blank" rel="noopener">Teacher Edition PDF · p.164</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use place value and regrouping to multiply a 2-digit number by a 1-digit number.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use place value and regrouping to multiply a 2-digit number by a 1-digit number.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to multiply 2-digit numbers by 1-digit numbers using base-ten blocks.
+Explain how to regroup in multiplication.</div></div></div>
+    </div>
+    <div class="lesson" id="mod5-l6">
+      <a class="lhead" href="https://drive.google.com/file/d/1blWj-6NbHTzym-PtAt0A-ilhhXCfkUP5/view" target="_blank" rel="noopener">
+        <div class="lnum">6</div>
+        <div class="lt">
+          <h3>Multiply 3-Digit and 4-Digit Numbers</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/12HkSHaoUEK9PoIMy06H3lSRi9sXwEIOJ/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=73" target="_blank" rel="noopener">Student Edition PDF · p.73</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=174" target="_blank" rel="noopener">Teacher Edition PDF · p.174</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use the standard algorithm to find the product of a multi-digit number and a single-digit number.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use place value and regrouping to multiply a 3-digit number by a 1-digit number and a 4-digit number by a 1-digit number.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to multiply 3- and 4-digit numbers by 1-digit numbers using base-ten blocks.
+Explain how to record regrouping when multiplying 3- and 4-digit numbers by 1-digit numbers.</div></div></div>
+    </div>
+    <div class="lesson" id="mod5-l7">
+      <a class="lhead" href="https://drive.google.com/file/d/11B2JAz5CewejbVLQnaKtBFx3dt8cSsSh/view" target="_blank" rel="noopener">
+        <div class="lnum">7</div>
+        <div class="lt">
+          <h3>Use Equations to Solve Multistep Problems</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/12HkSHaoUEK9PoIMy06H3lSRi9sXwEIOJ/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=77" target="_blank" rel="noopener">Student Edition PDF · p.77</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=184" target="_blank" rel="noopener">Teacher Edition PDF · p.184</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use equations to solve multistep problems.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use equations to model and solve multistep problems.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to apply the order of operations to solve multistep problems.
+Explain how identifying each step in a multistep word problem can help to find the solution.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: order of operations</div></div></div>
+    </div>
+  </section>
+
+  <section id="mod8" class="modsec">
+    <div class="mhead">
+      <div class="mh-t"><span class="mnum">8</span><h2>Multiply by 2-Digit Numbers</h2></div>
+      <div class="mh-meta"><span>Nov 5–24</span><span>4.NBT.A, 4.OA.A</span><span>7 lessons</span></div>
+    </div>
+    <div class="lesson" id="mod8-l1">
+      <a class="lhead" href="https://drive.google.com/file/d/16ccQwAbDngu96umy_4DUfmaPM_gCxL5b/view" target="_blank" rel="noopener">
+        <div class="lnum">1</div>
+        <div class="lt">
+          <h3>Multiply with Tens</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Q6QP0Y-Cpwwc-aoDGdLFQl_mAKgrx1LE/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1qWGaC2RpJR6zto5xB6o6xL_2YXy_ruTM/view#page=5" target="_blank" rel="noopener">Student Edition PDF · p.5</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1kqktE10GlqgJfX_Py2OyiZ5jlUEQ8fqq/view#page=8" target="_blank" rel="noopener">Teacher Edition PDF · p.8</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use different strategies to multiply with multiples of ten.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use strategies to multiply with tens.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to use renaming to multiply with tens.
+Explain how to apply properties to multiply with tens.</div></div></div>
+    </div>
+    <div class="lesson" id="mod8-l2">
+      <a class="lhead" href="https://drive.google.com/file/d/1C183bUUHNohHh7j-nFVNh44_CJSKWYMS/view" target="_blank" rel="noopener">
+        <div class="lnum">2</div>
+        <div class="lt">
+          <h3>Estimate Products</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Q6QP0Y-Cpwwc-aoDGdLFQl_mAKgrx1LE/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1qWGaC2RpJR6zto5xB6o6xL_2YXy_ruTM/view#page=9" target="_blank" rel="noopener">Student Edition PDF · p.9</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1kqktE10GlqgJfX_Py2OyiZ5jlUEQ8fqq/view#page=18" target="_blank" rel="noopener">Teacher Edition PDF · p.18</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can estimate products using a variety of methods and predict how the estimated product will relate to the actual product.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use strategies to estimate products.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to use rounding to estimate products.
+Explain how to use front-end estimation to estimate products.
+Explain how to use compatible numbers to estimate products.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: compatible numbers</div></div></div>
+    </div>
+    <div class="lesson" id="mod8-l3">
+      <a class="lhead" href="https://drive.google.com/file/d/1j5HK15izEUOwHg0fRa1rshRsrl9JeXfF/view" target="_blank" rel="noopener">
+        <div class="lnum">3</div>
+        <div class="lt">
+          <h3>Relate Area Models and Partial Products</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Q6QP0Y-Cpwwc-aoDGdLFQl_mAKgrx1LE/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1qWGaC2RpJR6zto5xB6o6xL_2YXy_ruTM/view#page=15" target="_blank" rel="noopener">Student Edition PDF · p.15</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1kqktE10GlqgJfX_Py2OyiZ5jlUEQ8fqq/view#page=30" target="_blank" rel="noopener">Teacher Edition PDF · p.30</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use area models and partial products to multiply two 2-digit numbers.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use area models and partial products to multiply two 2-digit numbers.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Draw an area model to represent a multiplication problem and explain how to use the area model.
+Explain how to use the Distributive Property to find partial products.</div></div></div>
+    </div>
+    <div class="lesson" id="mod8-l4">
+      <a class="lhead" href="https://drive.google.com/file/d/118gopm--685Z02dMZuLmLgYQF7SFsJTY/view" target="_blank" rel="noopener">
+        <div class="lnum">4</div>
+        <div class="lt">
+          <h3>Multiply Using Partial Products</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Q6QP0Y-Cpwwc-aoDGdLFQl_mAKgrx1LE/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1qWGaC2RpJR6zto5xB6o6xL_2YXy_ruTM/view#page=19" target="_blank" rel="noopener">Student Edition PDF · p.19</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1kqktE10GlqgJfX_Py2OyiZ5jlUEQ8fqq/view#page=40" target="_blank" rel="noopener">Teacher Edition PDF · p.40</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can multiply two 2-digit numbers using different methods.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use place value and partial products to multiply two 2-digit numbers.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Show how partial products of a multiplication problem relate to an area model representing the problem.
+Explain how to use place value and partial products to multiply two 2-digit numbers.</div></div></div>
+    </div>
+    <div class="lesson" id="mod8-l5">
+      <a class="lhead" href="https://drive.google.com/file/d/1iDLHzp6UEWSzL8wZFbExMIljlxDj3BGi/view" target="_blank" rel="noopener">
+        <div class="lnum">5</div>
+        <div class="lt">
+          <h3>Multiply with Regrouping</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Q6QP0Y-Cpwwc-aoDGdLFQl_mAKgrx1LE/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1qWGaC2RpJR6zto5xB6o6xL_2YXy_ruTM/view#page=23" target="_blank" rel="noopener">Student Edition PDF · p.23</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1kqktE10GlqgJfX_Py2OyiZ5jlUEQ8fqq/view#page=50" target="_blank" rel="noopener">Teacher Edition PDF · p.50</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can fluently multiply two 2-digit numbers using the method of regrouping.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use regrouping to multiply two 2-digit numbers.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to use place value and regrouping to multiply two 2-digit numbers.
+Explain why you find an estimate of a product.</div></div></div>
+    </div>
+    <div class="lesson" id="mod8-l6">
+      <a class="lhead" href="https://drive.google.com/file/d/1_fF29nxi49Yq126nCXlvgU_C9aQNRmOW/view" target="_blank" rel="noopener">
+        <div class="lnum">6</div>
+        <div class="lt">
+          <h3>Choose a Multiplication Strategy</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Q6QP0Y-Cpwwc-aoDGdLFQl_mAKgrx1LE/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1qWGaC2RpJR6zto5xB6o6xL_2YXy_ruTM/view#page=27" target="_blank" rel="noopener">Student Edition PDF · p.27</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1kqktE10GlqgJfX_Py2OyiZ5jlUEQ8fqq/view#page=60" target="_blank" rel="noopener">Teacher Edition PDF · p.60</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can fluently multiply two 2-digit numbers using the method of my choice.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use different strategies to multiply two 2-digit numbers.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Describe different strategies that can be used to multiply two 2-digit numbers.
+Explain how you decide which strategy to use to solve a multiplication problem with two 2-digit numbers.</div></div></div>
+    </div>
+    <div class="lesson" id="mod8-l7">
+      <a class="lhead" href="https://drive.google.com/file/d/1PXB9g8v05Go8rSjF4HuRpKrRipTVF0Ct/view" target="_blank" rel="noopener">
+        <div class="lnum">7</div>
+        <div class="lt">
+          <h3>Solve Multistep Problems and Assess Reasonableness</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Q6QP0Y-Cpwwc-aoDGdLFQl_mAKgrx1LE/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1qWGaC2RpJR6zto5xB6o6xL_2YXy_ruTM/view#page=31" target="_blank" rel="noopener">Student Edition PDF · p.31</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1kqktE10GlqgJfX_Py2OyiZ5jlUEQ8fqq/view#page=70" target="_blank" rel="noopener">Teacher Edition PDF · p.70</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can solve word problems that involve two and three steps using whole numbers and all four operations.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Solve multistep problems and assess the reasonableness of solutions.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Write a multistep problem involving multiplication with 2-digit numbers.
+Explain strategies for solving multistep problems and how to assess the reasonableness of solutions.</div></div></div>
+    </div>
+  </section>
+
+  <section id="mod6" class="modsec">
+    <div class="mhead">
+      <div class="mh-t"><span class="mnum">6</span><h2>Understand Division by 1-Digit Numbers</h2></div>
+      <div class="mh-meta"><span>Dec 1–23</span><span>4.NBT.B</span><span>6 lessons</span></div>
+    </div>
+    <div class="lesson" id="mod6-l1">
+      <a class="lhead" href="https://drive.google.com/file/d/1IgyZgKLes_MMC19zwBU4vzRQ2tYRh0xp/view" target="_blank" rel="noopener">
+        <div class="lnum">1</div>
+        <div class="lt">
+          <h3>Represent Division</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1SlkQ4gZhJzSiePl1V6ut1YFtP6HXrTI4/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=85" target="_blank" rel="noopener">Student Edition PDF · p.85</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=202" target="_blank" rel="noopener">Teacher Edition PDF · p.202</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use visual models and equations to represent division problems.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use place value and visual models to represent division by 1-digit numbers.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to represent division using visual models.
+Explain how to write a division equation based on a visual model.</div></div></div>
+    </div>
+    <div class="lesson" id="mod6-l2">
+      <a class="lhead" href="https://drive.google.com/file/d/1-goKZf1wuMd7pV1LBqn9K9ubmqFM2p99/view" target="_blank" rel="noopener">
+        <div class="lnum">2</div>
+        <div class="lt">
+          <h3>Investigate Remainders</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1SlkQ4gZhJzSiePl1V6ut1YFtP6HXrTI4/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=89" target="_blank" rel="noopener">Student Edition PDF · p.89</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=212" target="_blank" rel="noopener">Teacher Edition PDF · p.212</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use visual models to identify the whole-number quotient and remainder in a division problem.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use visual models to divide numbers that do not divide evenly.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Describe how drawing visual models helps to divide numbers that do not divide evenly.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: remainder</div></div></div>
+    </div>
+    <div class="lesson" id="mod6-l3">
+      <a class="lhead" href="https://drive.google.com/file/d/1u6HDFaPK-sZkpVnjRLaasaIm7pbVJSpr/view" target="_blank" rel="noopener">
+        <div class="lnum">3</div>
+        <div class="lt">
+          <h3>Interpret Remainders</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1SlkQ4gZhJzSiePl1V6ut1YFtP6HXrTI4/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=93" target="_blank" rel="noopener">Student Edition PDF · p.93</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=222" target="_blank" rel="noopener">Teacher Edition PDF · p.222</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can solve a division problem and interpret the remainder in the context of the problem.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Interpret remainders and use them to solve division problems.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain what remainders are and describe how to use them to solve division problems.</div></div></div>
+    </div>
+    <div class="lesson" id="mod6-l4">
+      <a class="lhead" href="https://drive.google.com/file/d/1AdPf2qZpz6JlsYhuqtd2kCp5nZcdxVdE/view" target="_blank" rel="noopener">
+        <div class="lnum">4</div>
+        <div class="lt">
+          <h3>Use Area Models and the Distributive Property to Divide</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1SlkQ4gZhJzSiePl1V6ut1YFtP6HXrTI4/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=97" target="_blank" rel="noopener">Student Edition PDF · p.97</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=232" target="_blank" rel="noopener">Teacher Edition PDF · p.232</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can solve multi-digit division problems using area models and the Distributive Property.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use area models and the Distributive Property to solve division problems.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how area models and the Distributive Property can be used to solve division problems.
+Explain how to break apart dividends to make division problems easier to solve.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">Review: Distributive Property</div></div></div>
+    </div>
+    <div class="lesson" id="mod6-l5">
+      <a class="lhead" href="https://drive.google.com/file/d/1Kr851f33oiCIuHfm1zjim3WxXFHJ4gTI/view" target="_blank" rel="noopener">
+        <div class="lnum">5</div>
+        <div class="lt">
+          <h3>Divide Using Repeated Subtraction</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1SlkQ4gZhJzSiePl1V6ut1YFtP6HXrTI4/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=101" target="_blank" rel="noopener">Student Edition PDF · p.101</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=242" target="_blank" rel="noopener">Teacher Edition PDF · p.242</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can write an equation to represent a division problem and use repeated subtraction to solve.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use repeated subtraction to divide.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how repeated subtraction can be used to divide.
+Explain why the whole-number quotient is equal to the number of times the divisor is subtracted.</div></div></div>
+    </div>
+    <div class="lesson" id="mod6-l6">
+      <a class="lhead" href="https://drive.google.com/file/d/1PF2aoI7cZgq54bpe2wYlQdgi3620ap6D/view" target="_blank" rel="noopener">
+        <div class="lnum">6</div>
+        <div class="lt">
+          <h3>Divide Using Partial Quotients</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1SlkQ4gZhJzSiePl1V6ut1YFtP6HXrTI4/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=105" target="_blank" rel="noopener">Student Edition PDF · p.105</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=252" target="_blank" rel="noopener">Teacher Edition PDF · p.252</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use partial quotients to divide multi-digit numbers by 1-digit numbers.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use partial quotients to solve division problems.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how partial quotients are related to area models.
+Explain how to divide using partial quotients.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: partial quotient</div></div></div>
+    </div>
+  </section>
+
+  <section id="mod7" class="modsec">
+    <div class="mhead">
+      <div class="mh-t"><span class="mnum">7</span><h2>Divide by 1-Digit Numbers</h2></div>
+      <div class="mh-meta"><span>Jan 4–14</span><span>4.NBT.B, 4.OA.A</span><span>4 lessons</span></div>
+    </div>
+    <div class="lesson" id="mod7-l1">
+      <a class="lhead" href="https://drive.google.com/file/d/1TROFHcO5uQTMB0DyD9zYZdSbToQLZFWn/view" target="_blank" rel="noopener">
+        <div class="lnum">1</div>
+        <div class="lt">
+          <h3>Represent Division with Regrouping</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1COS9ovmfu2lI-T7_xwdYpXCoA_-W6cH2/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=113" target="_blank" rel="noopener">Student Edition PDF · p.113</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=270" target="_blank" rel="noopener">Teacher Edition PDF · p.270</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can represent and record division problems with a 1-digit divisor and regrouping.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use concrete and visual models to show division with regrouping and record the division.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain when regrouping is necessary in division.
+Describe the process of division by using visual models.</div></div></div>
+    </div>
+    <div class="lesson" id="mod7-l2">
+      <a class="lhead" href="https://drive.google.com/file/d/1sv0tkGGwDQAnrBYuWpC46tkw8LbdAvYe/view" target="_blank" rel="noopener">
+        <div class="lnum">2</div>
+        <div class="lt">
+          <h3>Use Place Value to Divide</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1COS9ovmfu2lI-T7_xwdYpXCoA_-W6cH2/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=117" target="_blank" rel="noopener">Student Edition PDF · p.117</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=280" target="_blank" rel="noopener">Teacher Edition PDF · p.280</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can determine how many digits a whole-number quotient will have and use long division to divide.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use place value to divide and to determine how many digits a whole-number quotient has.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to determine whether the whole-number quotient of a 3-digit dividend and 1-digit divisor has 2 digits or 3 digits.
+Use place value to divide and explain reasoning.</div></div></div>
+    </div>
+    <div class="lesson" id="mod7-l3">
+      <a class="lhead" href="https://drive.google.com/file/d/1dwzdajUA9sFy_YeKvDYyUQTMKHHYDja0/view" target="_blank" rel="noopener">
+        <div class="lnum">3</div>
+        <div class="lt">
+          <h3>Divide by 1-Digit Numbers</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1COS9ovmfu2lI-T7_xwdYpXCoA_-W6cH2/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=123" target="_blank" rel="noopener">Student Edition PDF · p.123</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=292" target="_blank" rel="noopener">Teacher Edition PDF · p.292</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can divide a multi-digit number by a 1-digit number and check the answer.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use place value and the relationship between multiplication and division to divide multi-digit numbers by 1-digit numbers.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to use place value to divide by 1-digit numbers.
+Explain how to use the relationship between multiplication and division to check the result of division.</div></div></div>
+    </div>
+    <div class="lesson" id="mod7-l4">
+      <a class="lhead" href="https://drive.google.com/file/d/101TfKdllT3vbSDERb1kQBe7nznw2CjMk/view" target="_blank" rel="noopener">
+        <div class="lnum">4</div>
+        <div class="lt">
+          <h3>Solve Multistep Multiplication and Division Problems</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1COS9ovmfu2lI-T7_xwdYpXCoA_-W6cH2/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1-ygGlnJw2r9hqqQxYDAxLF7LypmV8Dd6/view#page=127" target="_blank" rel="noopener">Student Edition PDF · p.127</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1iltUj7soGbVJ_Tioma7iglr8YLWnh-be/view#page=302" target="_blank" rel="noopener">Teacher Edition PDF · p.302</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can solve multistep word problems involving multiplication, division, and interpretation of remainders.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use multiplication and division to solve multistep word problems.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain the solution strategy for multistep problems.
+Describe the relationships between quantities and the meaning of the solution in problem situations.</div></div></div>
+    </div>
+  </section>
+
+  <section id="mod10" class="modsec">
+    <div class="mhead">
+      <div class="mh-t"><span class="mnum">10</span><h2>Algebraic Thinking: Number Theory</h2></div>
+      <div class="mh-meta"><span>Jan 15–26</span><span>4.OA.B, 4.OA.C</span><span>5 lessons</span></div>
+    </div>
+    <div class="lesson" id="mod10-l1">
+      <a class="lhead" href="https://drive.google.com/file/d/1K3oPvYzXGfS5GzksyNYFVJSd_CS5k34U/view" target="_blank" rel="noopener">
+        <div class="lnum">1</div>
+        <div class="lt">
+          <h3>Investigate Factors</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1qvU0_sPrU554XkgjRErvgTCMLUvj3VrA/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=5" target="_blank" rel="noopener">Student Edition PDF · p.5</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=8" target="_blank" rel="noopener">Teacher Edition PDF · p.8</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use visual models and equations to find all the factor pairs of a number.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use concrete and visual models to identify all the factors of numbers up to 100.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain what a factor of a number is.
+Explain how to find all factors of a whole number.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">Review: factor New: factor pair</div></div></div>
+    </div>
+    <div class="lesson" id="mod10-l2">
+      <a class="lhead" href="https://drive.google.com/file/d/18ygrs34m981gFtaQ-L14fvDdo3nF4z2G/view" target="_blank" rel="noopener">
+        <div class="lnum">2</div>
+        <div class="lt">
+          <h3>Identify Factors</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1qvU0_sPrU554XkgjRErvgTCMLUvj3VrA/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=9" target="_blank" rel="noopener">Student Edition PDF · p.9</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=18" target="_blank" rel="noopener">Teacher Edition PDF · p.18</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use division to determine whether a number is a factor of another number.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use division and divisibility rules to determine if a number is a factor of a given number.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to determine whether a number is divisible by another number.
+Describe and apply divisibility rules for 2, 3, 4, 5, 6, and 9.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">Review: factor
+New: divisible</div></div></div>
+    </div>
+    <div class="lesson" id="mod10-l3">
+      <a class="lhead" href="https://drive.google.com/file/d/1823imm3So9aDtr_nI-zut6RPMsZWaNvk/view" target="_blank" rel="noopener">
+        <div class="lnum">3</div>
+        <div class="lt">
+          <h3>Generate Multiples using Factors</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1qvU0_sPrU554XkgjRErvgTCMLUvj3VrA/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=15" target="_blank" rel="noopener">Student Edition PDF · p.15</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=30" target="_blank" rel="noopener">Teacher Edition PDF · p.30</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can determine whether a number is a multiple of another number and generate lists of multiples.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use factors to determine if a number is a multiple of a given number, and list multiples of the given number.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain the relationship between factors and multiples.
+Explain how to determine if a number is a multiple of another number.
+Use multiples to solve problems and explain reasoning.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">Review: multiple</div></div></div>
+    </div>
+    <div class="lesson" id="mod10-l4">
+      <a class="lhead" href="https://drive.google.com/file/d/1GnNr3bCtRTfcdi4U9-z4XkbvlI3tr8tX/view" target="_blank" rel="noopener">
+        <div class="lnum">4</div>
+        <div class="lt">
+          <h3>Identify Prime and Composite Numbers</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1qvU0_sPrU554XkgjRErvgTCMLUvj3VrA/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=19" target="_blank" rel="noopener">Student Edition PDF · p.19</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=40" target="_blank" rel="noopener">Teacher Edition PDF · p.40</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can determine whether a number is prime or composite.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use factors and division to identify prime and composite numbers.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Use factors and division to identify prime and composite numbers.
+Identify whether a number is prime or composite and explain reasoning.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: composite number
+Review: prime number</div></div></div>
+    </div>
+    <div class="lesson" id="mod10-l5">
+      <a class="lhead" href="https://drive.google.com/file/d/1CBKG-71WB3dK7s0VCNjsLbnfB5zEcbEU/view" target="_blank" rel="noopener">
+        <div class="lnum">5</div>
+        <div class="lt">
+          <h3>Generate and Analyze Number Patterns</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1qvU0_sPrU554XkgjRErvgTCMLUvj3VrA/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=23" target="_blank" rel="noopener">Student Edition PDF · p.23</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=50" target="_blank" rel="noopener">Teacher Edition PDF · p.50</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can follow a given rule to write numbers in a pattern and identify other features of the pattern that are not stated in the rule.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use a rule to find numbers in a pattern and identify other features of the pattern not stated in the rule.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to generate a number pattern.
+Describe the features of number patterns.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">Review: pattern, rule New: term</div></div></div>
+    </div>
+  </section>
+
+  <section id="mod11" class="modsec">
+    <div class="mhead">
+      <div class="mh-t"><span class="mnum">11</span><h2>Fraction Equivalence and Comparison</h2></div>
+      <div class="mh-meta"><span>Jan 27–Feb 10</span><span>4.NF.A</span><span>7 lessons</span></div>
+    </div>
+    <div class="lesson" id="mod11-l1">
+      <a class="lhead" href="https://drive.google.com/file/d/1qpMMmBJBt2nXn7ztvynQ2gnOvsze9YBz/view" target="_blank" rel="noopener">
+        <div class="lnum">1</div>
+        <div class="lt">
+          <h3>Compare Fractions Using Visual Models</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/14CrgRZ0aTj9DcbRGAoVwPzHTyeSN80FE/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=31" target="_blank" rel="noopener">Student Edition PDF · p.31</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=68" target="_blank" rel="noopener">Teacher Edition PDF · p.68</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use visual models to compare two fractions with different numerators and denominators.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use visual models to compare fractions with unlike numerators and denominators.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Describe visual fraction models and explain how they can be used to compare fractions.
+Explain why fractions must refer to the same whole in order to compare them.</div></div></div>
+    </div>
+    <div class="lesson" id="mod11-l2">
+      <a class="lhead" href="https://drive.google.com/file/d/1ydbTzuAqsMgvts3MH07iVjRSJR_0ZqnW/view" target="_blank" rel="noopener">
+        <div class="lnum">2</div>
+        <div class="lt">
+          <h3>Compare Fractions Using Benchmarks</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/14CrgRZ0aTj9DcbRGAoVwPzHTyeSN80FE/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=35" target="_blank" rel="noopener">Student Edition PDF · p.35</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=78" target="_blank" rel="noopener">Teacher Edition PDF · p.78</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use benchmarks to compare two fractions and record the comparison with the symbols &lt; or &gt;.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use benchmarks to compare fractions with different numerators and different denominators.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain what a benchmark is.
+Explain ways you can use benchmarks to compare unlike fractions.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: benchmark</div></div></div>
+    </div>
+    <div class="lesson" id="mod11-l3">
+      <a class="lhead" href="https://drive.google.com/file/d/12DBFALFMstLWUtYdY9P4ut5eyGIL2vs3/view" target="_blank" rel="noopener">
+        <div class="lnum">3</div>
+        <div class="lt">
+          <h3>Explain Fraction Equivalence Using Visual Models</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/14CrgRZ0aTj9DcbRGAoVwPzHTyeSN80FE/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=39" target="_blank" rel="noopener">Student Edition PDF · p.39</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=88" target="_blank" rel="noopener">Teacher Edition PDF · p.88</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use a visual model to show that two fractions are equivalent and explain why they are equivalent.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use visual fraction models to explain why two fractions are or are not equivalent.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Describe various visual fraction models and explain how they represent fraction equivalence.
+Explain the relationship between multiplication and fraction equivalence.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">Review: equivalent fractions</div></div></div>
+    </div>
+    <div class="lesson" id="mod11-l4">
+      <a class="lhead" href="https://drive.google.com/file/d/1jO_lT5y8Oqu3335JC7FUs_T67mMlmMw-/view" target="_blank" rel="noopener">
+        <div class="lnum">4</div>
+        <div class="lt">
+          <h3>Generate Equivalent Fractions</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/14CrgRZ0aTj9DcbRGAoVwPzHTyeSN80FE/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=43" target="_blank" rel="noopener">Student Edition PDF · p.43</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=98" target="_blank" rel="noopener">Teacher Edition PDF · p.98</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use multiplication and division to write fractions that are equivalent to a given fraction.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use multiplication and division to identify and generate equivalent fractions.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to use multiplication and division to write equivalent fractions.
+Explain reasoning about fraction equivalence.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: common factor</div></div></div>
+    </div>
+    <div class="lesson" id="mod11-l5">
+      <a class="lhead" href="https://drive.google.com/file/d/1MJQUdV9cGdNOOvBRq89rzQV4BBz1GWP4/view" target="_blank" rel="noopener">
+        <div class="lnum">5</div>
+        <div class="lt">
+          <h3>Use Common Multiples to Write Equivalent Fractions</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/14CrgRZ0aTj9DcbRGAoVwPzHTyeSN80FE/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=47" target="_blank" rel="noopener">Student Edition PDF · p.47</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=108" target="_blank" rel="noopener">Teacher Edition PDF · p.108</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use common multiples to rewrite two fractions so they have a common denominator or a common numerator.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use common multiples to represent a pair of fractions as equivalent fractions with common denominators or common numerators.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to use common multiples to write equivalent fractions with common denominators or common numerators.
+Explain how to identify equivalent fractions using visual models.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: common denominator, common multiple</div></div></div>
+    </div>
+    <div class="lesson" id="mod11-l6">
+      <a class="lhead" href="https://drive.google.com/file/d/1jW5kvL_7xBIfHuSiWsofnt4DbDdTLs-w/view" target="_blank" rel="noopener">
+        <div class="lnum">6</div>
+        <div class="lt">
+          <h3>Compare Fractions Using Common Numerators and Denominators</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/14CrgRZ0aTj9DcbRGAoVwPzHTyeSN80FE/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=51" target="_blank" rel="noopener">Student Edition PDF · p.51</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=118" target="_blank" rel="noopener">Teacher Edition PDF · p.118</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use common numerators or denominators to compare two fractions that have different numerators and denominators.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Write equivalent fractions to compare fractions using common numerators or common denominators.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Justify a choice of a fraction comparison strategy.
+Explain how to apply comparison strategies.</div></div></div>
+    </div>
+    <div class="lesson" id="mod11-l7">
+      <a class="lhead" href="https://drive.google.com/file/d/1Tw3eBgFxkWmZUHXF3uCIeZWC-WuJBdVt/view" target="_blank" rel="noopener">
+        <div class="lnum">7</div>
+        <div class="lt">
+          <h3>Use Comparisons to Order Fractions</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/14CrgRZ0aTj9DcbRGAoVwPzHTyeSN80FE/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=55" target="_blank" rel="noopener">Student Edition PDF · p.55</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=128" target="_blank" rel="noopener">Teacher Edition PDF · p.128</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use different strategies to compare and order three or more fractions.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use various comparison strategies to order sets of fractions.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to order fractions using different strategies.
+Evaluate and explain the benefits of different strategies for specific comparison problems.</div></div></div>
+    </div>
+  </section>
+
+  <section id="mod12" class="modsec">
+    <div class="mhead">
+      <div class="mh-t"><span class="mnum">12</span><h2>Relate Fractions and Decimals</h2></div>
+      <div class="mh-meta"><span>Feb 16–26</span><span>4.NF.C</span><span>6 lessons</span></div>
+    </div>
+    <div class="lesson" id="mod12-l1">
+      <a class="lhead" href="https://drive.google.com/file/d/1CXsElAFmNNa8hCiP9YV4W4xMSO85MnTs/view" target="_blank" rel="noopener">
+        <div class="lnum">1</div>
+        <div class="lt">
+          <h3>Represent Tenths as Fractions and Decimals</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Xyu4f3P2e2G4aYc7-3uHIO_0M2sMpmal/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=63" target="_blank" rel="noopener">Student Edition PDF · p.63</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=146" target="_blank" rel="noopener">Teacher Edition PDF · p.146</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use a visual model and decimal notation to represent fractions, mixed numbers, and decimals in tenths.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Record tenths as fractions and as decimals.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how numbers in tenths can be written as fractions and as decimals.
+Read and write decimals and fractions in tenths.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: decimal, decimal point, tenth</div></div></div>
+    </div>
+    <div class="lesson" id="mod12-l2">
+      <a class="lhead" href="https://drive.google.com/file/d/1CMcPXY4oZZf_sx9PizkMhuRll3sfl9g2/view" target="_blank" rel="noopener">
+        <div class="lnum">2</div>
+        <div class="lt">
+          <h3>Represent Hundredths as Fractions and Decimals</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Xyu4f3P2e2G4aYc7-3uHIO_0M2sMpmal/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=67" target="_blank" rel="noopener">Student Edition PDF · p.67</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=156" target="_blank" rel="noopener">Teacher Edition PDF · p.156</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use a visual model and decimal notation to represent fractions, mixed numbers, and decimals in hundredths.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Record hundredths as fractions and as decimals.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how numbers in hundredths can be written as fractions and as decimals.
+Read and write decimals and fractions in hundredths.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: hundredth</div></div></div>
+    </div>
+    <div class="lesson" id="mod12-l3">
+      <a class="lhead" href="https://drive.google.com/file/d/1ZpGEb91C3UdLkcQ3dzLWCZkTKJKMDPtf/view" target="_blank" rel="noopener">
+        <div class="lnum">3</div>
+        <div class="lt">
+          <h3>Identify Equivalent Fractions and Decimals</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Xyu4f3P2e2G4aYc7-3uHIO_0M2sMpmal/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=71" target="_blank" rel="noopener">Student Edition PDF · p.71</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=166" target="_blank" rel="noopener">Teacher Edition PDF · p.166</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can write a fraction in tenths as a fraction in hundredths and as a decimal in tenths and hundredths.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Express equivalent fractions as decimals.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to write a fraction in tenths as a fraction in hundredths.
+Identify equivalent values represented as decimals and fractions in tenths and hundredths, and explain reasoning.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: equivalent decimals</div></div></div>
+    </div>
+    <div class="lesson" id="mod12-l4">
+      <a class="lhead" href="https://drive.google.com/file/d/13FuZEc9_Wmbw36Ua8NYSnkjcWdfG1wUm/view" target="_blank" rel="noopener">
+        <div class="lnum">4</div>
+        <div class="lt">
+          <h3>Compare Decimals</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Xyu4f3P2e2G4aYc7-3uHIO_0M2sMpmal/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=75" target="_blank" rel="noopener">Student Edition PDF · p.75</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=176" target="_blank" rel="noopener">Teacher Edition PDF · p.176</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use decimal models, number lines, and place-value charts to compare decimals. I can use</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Compare decimals using visual models, number lines, or place value.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to use tenths and hundredths to compare decimals.
+Solve problems involving decimal comparison, and explain reasoning.</div></div></div>
+    </div>
+    <div class="lesson" id="mod12-l5">
+      <a class="lhead" href="https://drive.google.com/file/d/1wAqyNifWZ41MB5R2PgUYeXleDAd-tPCF/view" target="_blank" rel="noopener">
+        <div class="lnum">5</div>
+        <div class="lt">
+          <h3>Relate Fractions, Decimals, and Money</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Xyu4f3P2e2G4aYc7-3uHIO_0M2sMpmal/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=79" target="_blank" rel="noopener">Student Edition PDF · p.79</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=186" target="_blank" rel="noopener">Teacher Edition PDF · p.186</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use hundredths models, fractions, and decimals to represent money amounts.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Find relationships among fractions, decimals, and money.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to write amounts of money as fractions and decimals.
+Explain how different combinations of bills and coins can represent the same fraction or decimal.</div></div></div>
+    </div>
+    <div class="lesson" id="mod12-l6">
+      <a class="lhead" href="https://drive.google.com/file/d/15552q_EjS1dFEKaD5NDLhgDZprRPELx4/view" target="_blank" rel="noopener">
+        <div class="lnum">6</div>
+        <div class="lt">
+          <h3>Solve Multistep Money Problems</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Xyu4f3P2e2G4aYc7-3uHIO_0M2sMpmal/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=83" target="_blank" rel="noopener">Student Edition PDF · p.83</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=196" target="_blank" rel="noopener">Teacher Edition PDF · p.196</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can solve multistep money problems using bills and coins, visual models, or cents and represent money amounts as fractions, mixed numbers, and decimals.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Solve problems relating to money by representing the problems using a visual model and a decimal dollar amount.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Determine and describe a solution strategy to solve multistep money problems.
+Justify the reasonableness of solutions to multistep money problems.</div></div></div>
+    </div>
+  </section>
+
+  <section id="mod14" class="modsec">
+    <div class="mhead">
+      <div class="mh-t"><span class="mnum">14</span><h2>Understand Add &amp; Subtract Fractions, Like Denominators</h2></div>
+      <div class="mh-meta"><span>Mar 1–12</span><span>4.NF.B, 4.NF.C</span><span>6 lessons</span></div>
+    </div>
+    <div class="lesson" id="mod14-l1">
+      <a class="lhead" href="https://drive.google.com/file/d/1P_Tb88eBP6pxcKKIYlp7H7KSfYwi-NAG/view" target="_blank" rel="noopener">
+        <div class="lnum">1</div>
+        <div class="lt">
+          <h3>Decompose Fractions into Sums</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/12nBlxq8X884F9O5-115LQ1J5yPF_tEfR/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=5" target="_blank" rel="noopener">Student Edition PDF · p.5</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1GJP9ct-hyoum0fmmr1iM6rZhzIY8VxiG/view#page=8" target="_blank" rel="noopener">Teacher Edition PDF · p.8</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can decompose visual fraction models into sums and model the decomposition with addition equations.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Write fractions in multiple ways as the sum of fractions with the same denominator.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how visual representations can be used to decompose fractions into sums of fractions.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: unit fraction</div></div></div>
+    </div>
+    <div class="lesson" id="mod14-l2">
+      <a class="lhead" href="https://drive.google.com/file/d/1nvITaFjMnUbN8dcTYDAwvxYw1YG0DrEJ/view" target="_blank" rel="noopener">
+        <div class="lnum">2</div>
+        <div class="lt">
+          <h3>Join Parts of the Same Whole</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/12nBlxq8X884F9O5-115LQ1J5yPF_tEfR/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=9" target="_blank" rel="noopener">Student Edition PDF · p.9</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1GJP9ct-hyoum0fmmr1iM6rZhzIY8VxiG/view#page=18" target="_blank" rel="noopener">Teacher Edition PDF · p.18</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">can use fraction models to solve problems and describe joining fractions with like denominators.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Solve word problems involving addition of fractions with like denominators using visual models.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Demonstrate how to represent same-denominator fractions with visual models, and explain how to describe the addition.</div></div></div>
+    </div>
+    <div class="lesson" id="mod14-l3">
+      <a class="lhead" href="https://drive.google.com/file/d/1vQLFOSfbMRyfDjMqSSBzv7jbjRhY9baK/view" target="_blank" rel="noopener">
+        <div class="lnum">3</div>
+        <div class="lt">
+          <h3>Represent Addition of Fractions</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/12nBlxq8X884F9O5-115LQ1J5yPF_tEfR/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=13" target="_blank" rel="noopener">Student Edition PDF · p.13</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1GJP9ct-hyoum0fmmr1iM6rZhzIY8VxiG/view#page=28" target="_blank" rel="noopener">Teacher Edition PDF · p.28</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use visual representations to add fractions. I can write equations to model a given number line or word problem.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use visual representations and equations to add fractions with the same denominator.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how visual representations and equations can be used to add fractions with the same denominator.</div></div></div>
+    </div>
+    <div class="lesson" id="mod14-l4">
+      <a class="lhead" href="https://drive.google.com/file/d/1qnkXCcubIYHHWgTUTyzRRKauj54cBa4g/view" target="_blank" rel="noopener">
+        <div class="lnum">4</div>
+        <div class="lt">
+          <h3>Separate Parts of the Same Whole</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/12nBlxq8X884F9O5-115LQ1J5yPF_tEfR/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=17" target="_blank" rel="noopener">Student Edition PDF · p.17</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1GJP9ct-hyoum0fmmr1iM6rZhzIY8VxiG/view#page=38" target="_blank" rel="noopener">Teacher Edition PDF · p.38</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can show subtraction of fractions with visual models and use words to describe the difference.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Solve word problems involving subtraction of fractions with like denominators using visual representations.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Demonstrate ways to use visual models to write problems showing subtraction of fractions, and explain how they show the difference.</div></div></div>
+    </div>
+    <div class="lesson" id="mod14-l5">
+      <a class="lhead" href="https://drive.google.com/file/d/18eOF2qtMuMqwi1yU7-QLcKn-txk5yp0a/view" target="_blank" rel="noopener">
+        <div class="lnum">5</div>
+        <div class="lt">
+          <h3>Represent Subtraction of Fractions</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/12nBlxq8X884F9O5-115LQ1J5yPF_tEfR/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=21" target="_blank" rel="noopener">Student Edition PDF · p.21</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1GJP9ct-hyoum0fmmr1iM6rZhzIY8VxiG/view#page=48" target="_blank" rel="noopener">Teacher Edition PDF · p.48</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can write equations and find the difference of fractions with like denominators.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Solve word problems involving subtraction of fractions with like denominators using visual representations and equations.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain and write examples of how visual models can be used to subtract fractions with like denominators.</div></div></div>
+    </div>
+    <div class="lesson" id="mod14-l6">
+      <a class="lhead" href="https://drive.google.com/file/d/13FBqSwxnJPfkTUKZHUrx5yhtLsUtdH_L/view" target="_blank" rel="noopener">
+        <div class="lnum">6</div>
+        <div class="lt">
+          <h3>Add Fractional Parts of 10 and 100</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/12nBlxq8X884F9O5-115LQ1J5yPF_tEfR/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=25" target="_blank" rel="noopener">Student Edition PDF · p.25</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1GJP9ct-hyoum0fmmr1iM6rZhzIY8VxiG/view#page=58" target="_blank" rel="noopener">Teacher Edition PDF · p.58</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can rename fractions with denominators of 10 and 100 so both have denominators of 100. I can add the fractions.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use a common denominator of 100 to add two fractions with denominators of 10 and 100.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Write and solve problems using renaming when adding fractions with the unlike denominators of 10 and 100.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: common denominator</div></div></div>
+    </div>
+  </section>
+
+  <section id="mod15" class="modsec">
+    <div class="mhead">
+      <div class="mh-t"><span class="mnum">15</span><h2>Add &amp; Subtract Fractions and Mixed Numbers</h2></div>
+      <div class="mh-meta"><span>Mar 15–25</span><span>4.NF.B</span><span>6 lessons</span></div>
+    </div>
+    <div class="lesson" id="mod15-l1">
+      <a class="lhead" href="https://drive.google.com/file/d/1n-dEeCEZmvlJVB1W1_as2PaB7VgQCDmf/view" target="_blank" rel="noopener">
+        <div class="lnum">1</div>
+        <div class="lt">
+          <h3>Add and Subtract Fractions to Solve Problems</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1jNTIJILxFzCT6TUD5nK-i1Zy2_faiMUI/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=33" target="_blank" rel="noopener">Student Edition PDF · p.33</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1GJP9ct-hyoum0fmmr1iM6rZhzIY8VxiG/view#page=76" target="_blank" rel="noopener">Teacher Edition PDF · p.76</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can add and subtract fractions greater than one with like denominators to solve real-world problems.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Apply skills in adding and subtracting fractions with like denominators to those whose numerators are greater than their denominators.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to make a visual model to represent a word problem involving fractions greater than one.
+Explain how to model a word problem involving fractions greater than one with an equation.</div></div></div>
+    </div>
+    <div class="lesson" id="mod15-l2">
+      <a class="lhead" href="https://drive.google.com/file/d/1FYyb8aMbcxclHOQbtqid5C2LhvMqIHP8/view" target="_blank" rel="noopener">
+        <div class="lnum">2</div>
+        <div class="lt">
+          <h3>Rename Fractions and Mixed Numbers</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1jNTIJILxFzCT6TUD5nK-i1Zy2_faiMUI/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=37" target="_blank" rel="noopener">Student Edition PDF · p.37</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1GJP9ct-hyoum0fmmr1iM6rZhzIY8VxiG/view#page=86" target="_blank" rel="noopener">Teacher Edition PDF · p.86</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can rename mixed numbers as a sum of fractions with like denominators.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Rename mixed numbers as fractions greater than one and vice versa by using representations such as visual models or fraction bars.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to rename a mixed number as a fraction.
+Explain how to rename a fraction greater than one as a mixed number.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: mixed number</div></div></div>
+    </div>
+    <div class="lesson" id="mod15-l3">
+      <a class="lhead" href="https://drive.google.com/file/d/1ouE0QUG_qe-Mo6bK3kE1r1HhSJnYOvSE/view" target="_blank" rel="noopener">
+        <div class="lnum">3</div>
+        <div class="lt">
+          <h3>Add and Subtract Mixed Numbers to Solve Problems</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1jNTIJILxFzCT6TUD5nK-i1Zy2_faiMUI/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=41" target="_blank" rel="noopener">Student Edition PDF · p.41</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1GJP9ct-hyoum0fmmr1iM6rZhzIY8VxiG/view#page=96" target="_blank" rel="noopener">Teacher Edition PDF · p.96</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use visual models and equations to add and subtract mixed numbers with like denominators.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Add and subtract mixed numbers with like denominators.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to use a visual model to add and subtract mixed numbers.
+Explain how to use an equation to add and subtract mixed numbers.</div></div></div>
+    </div>
+    <div class="lesson" id="mod15-l4">
+      <a class="lhead" href="https://drive.google.com/file/d/1HSD0-ymNhI90Op4Ypi7-DsTR4bk5fJ3Z/view" target="_blank" rel="noopener">
+        <div class="lnum">4</div>
+        <div class="lt">
+          <h3>Rename Mixed Numbers to Subtract</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1jNTIJILxFzCT6TUD5nK-i1Zy2_faiMUI/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=47" target="_blank" rel="noopener">Student Edition PDF · p.47</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1GJP9ct-hyoum0fmmr1iM6rZhzIY8VxiG/view#page=108" target="_blank" rel="noopener">Teacher Edition PDF · p.108</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can rename mixed numbers to subtract fractions with like denominators to solve real-world problems.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Rename mixed numbers to subtract.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Describe when to rename mixed numbers to subtract.
+Explain different ways to rename a mixed number to subtract.</div></div></div>
+    </div>
+    <div class="lesson" id="mod15-l5">
+      <a class="lhead" href="https://drive.google.com/file/d/12OXvmtz26aHRQ-Oye-XtcyixDYDSWWmB/view" target="_blank" rel="noopener">
+        <div class="lnum">5</div>
+        <div class="lt">
+          <h3>Apply Properties of Addition to Add Fractions and Mixed Numbers</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1jNTIJILxFzCT6TUD5nK-i1Zy2_faiMUI/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=51" target="_blank" rel="noopener">Student Edition PDF · p.51</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1GJP9ct-hyoum0fmmr1iM6rZhzIY8VxiG/view#page=118" target="_blank" rel="noopener">Teacher Edition PDF · p.118</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can add fractions and mixed numbers using the properties of addition.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use the Associative and Commutative Properties to add fractions and mixed numbers mentally.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain when to use properties to help add fractions and mixed numbers.
+Explain how to identify what properties are used to add fractions and mixed numbers.</div></div></div>
+    </div>
+    <div class="lesson" id="mod15-l6">
+      <a class="lhead" href="https://drive.google.com/file/d/1ZDnlEzCfhbvqivGYg0BV8WjV7kTUfPBH/view" target="_blank" rel="noopener">
+        <div class="lnum">6</div>
+        <div class="lt">
+          <h3>Practice Solving Fraction Problems</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1jNTIJILxFzCT6TUD5nK-i1Zy2_faiMUI/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=55" target="_blank" rel="noopener">Student Edition PDF · p.55</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1GJP9ct-hyoum0fmmr1iM6rZhzIY8VxiG/view#page=128" target="_blank" rel="noopener">Teacher Edition PDF · p.128</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can add and subtract fractions and mixed numbers with like denominators to solve real-world problems.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Practice solving problems involving addition and subtraction of fractions and mixed numbers with like denominators.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Write problems involving addition and subtraction of fractions and mixed numbers.
+Explain how to model addition and subtraction problems involving fractions and mixed numbers.</div></div></div>
+    </div>
+  </section>
+
+  <section id="mod16" class="modsec">
+    <div class="mhead">
+      <div class="mh-t"><span class="mnum">16</span><h2>Multiply Fractions by Whole Numbers</h2></div>
+      <div class="mh-meta"><span>Mar 29–Apr 9</span><span>4.NF.B</span><span>4 lessons</span></div>
+    </div>
+    <div class="lesson" id="mod16-l1">
+      <a class="lhead" href="https://drive.google.com/file/d/16---AWZlbBlJi12jdEjz4p7MfI40BDH8/view" target="_blank" rel="noopener">
+        <div class="lnum">1</div>
+        <div class="lt">
+          <h3>Understand Multiples of Unit Fractions</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1nHowiPPi1caz1rrUO848rURFeSweLt3B/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=63" target="_blank" rel="noopener">Student Edition PDF · p.63</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1GJP9ct-hyoum0fmmr1iM6rZhzIY8VxiG/view#page=146" target="_blank" rel="noopener">Teacher Edition PDF · p.146</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can represent a fraction as the product of a whole number and a unit fraction and as an equation using repeated addition.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Write a fraction as a multiple of a whole number and a unit fraction.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to use a visual model show a fraction as a multiple of unit fractions.
+Explain how to write fractions as a multiple of unit fractions.</div></div></div>
+    </div>
+    <div class="lesson" id="mod16-l2">
+      <a class="lhead" href="https://drive.google.com/file/d/1DeOZ8nxWS8kyk68QYigUdCumLmG0FswP/view" target="_blank" rel="noopener">
+        <div class="lnum">2</div>
+        <div class="lt">
+          <h3>Find Multiples of Fractions</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1nHowiPPi1caz1rrUO848rURFeSweLt3B/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=67" target="_blank" rel="noopener">Student Edition PDF · p.67</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1GJP9ct-hyoum0fmmr1iM6rZhzIY8VxiG/view#page=156" target="_blank" rel="noopener">Teacher Edition PDF · p.156</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can represent the product of a whole number and a fraction as the product of a whole number and a unit fraction.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Write the product of a whole number and a fraction as the product of a whole number and a unit fraction.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain and demonstrate how to write multiples of fractions using visual models.
+Explain how to write an equation to model a problem that multiplies a whole number and a fraction.</div></div></div>
+    </div>
+    <div class="lesson" id="mod16-l3">
+      <a class="lhead" href="https://drive.google.com/file/d/1Wp_vAkqb3G4CUM3B4UbGv6al3mkNTmOC/view" target="_blank" rel="noopener">
+        <div class="lnum">3</div>
+        <div class="lt">
+          <h3>Represent Multiplication of a Fraction by a Whole Number</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1nHowiPPi1caz1rrUO848rURFeSweLt3B/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=71" target="_blank" rel="noopener">Student Edition PDF · p.71</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1GJP9ct-hyoum0fmmr1iM6rZhzIY8VxiG/view#page=166" target="_blank" rel="noopener">Teacher Edition PDF · p.166</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can find the product of a whole number and a fraction using a visual representation or an equation.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use a visual representation to find the product of a whole number and a fraction, and model it with numbers and symbols.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Demonstrate and explain how to draw a visual model representing the product of a whole number and a fraction.
+Explain how to use an equation to find the product of whole number and a fraction.</div></div></div>
+    </div>
+    <div class="lesson" id="mod16-l4">
+      <a class="lhead" href="https://drive.google.com/file/d/1hjZdeBaiNn3IyGrgACKZzv4L8glydqCI/view" target="_blank" rel="noopener">
+        <div class="lnum">4</div>
+        <div class="lt">
+          <h3>Solve Problems Using Multiplication of a Fraction or Mixed Number by a Whole Number</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1nHowiPPi1caz1rrUO848rURFeSweLt3B/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1k1SU-FCcFtlJLpubmgoJ_Ao1oYu5A0DC/view#page=77" target="_blank" rel="noopener">Student Edition PDF · p.77</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1GJP9ct-hyoum0fmmr1iM6rZhzIY8VxiG/view#page=178" target="_blank" rel="noopener">Teacher Edition PDF · p.178</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can solve problems involving the multiplication of mixed numbers and whole numbers.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Find the solutions to problems involving multiplication of fractions or mixed numbers and whole numbers.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Describe how to solve problems that involve multiplying a fraction by a whole number.
+Describe how to solve problems that involve multiplying a mixed number by a whole number.</div></div></div>
+    </div>
+  </section>
+
+  <section id="mod13" class="modsec">
+    <div class="mhead">
+      <div class="mh-t"><span class="mnum">13</span><h2>Use Fractions to Understand Angles</h2></div>
+      <div class="mh-meta"><span>Apr 20–30</span><span>4.MD.A, 4.G.A</span><span>7 lessons</span></div>
+    </div>
+    <div class="lesson" id="mod13-l1">
+      <a class="lhead" href="https://drive.google.com/file/d/1iqIktrtymuSK50WXXDHPAGgnO46XR_I1/view" target="_blank" rel="noopener">
+        <div class="lnum">1</div>
+        <div class="lt">
+          <h3>Explore Lines, Rays, and Angles</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1elUabcf9lDaAze-o-tDWOeffkKxM6Yyl/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=91" target="_blank" rel="noopener">Student Edition PDF · p.91</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=214" target="_blank" rel="noopener">Teacher Edition PDF · p.214</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can identify, draw, and name angles.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Identify, name, and draw points, lines, line segments, rays, and angles.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain what points, lines, line segments, rays, and angles are.
+Explain how to draw and name points, lines, line segments, rays, and angles.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: line segment, angle, ray, point, line, endpoint</div></div></div>
+    </div>
+    <div class="lesson" id="mod13-l2">
+      <a class="lhead" href="https://drive.google.com/file/d/19LXrTX4UEqvqdlK7SsZzEtrYpfZnYo7D/view" target="_blank" rel="noopener">
+        <div class="lnum">2</div>
+        <div class="lt">
+          <h3>Explore Angles</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1elUabcf9lDaAze-o-tDWOeffkKxM6Yyl/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=95" target="_blank" rel="noopener">Student Edition PDF · p.95</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=224" target="_blank" rel="noopener">Teacher Edition PDF · p.224</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can compare angles and use unit angles to find how many of the unit angles complete a circle.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Measure an angle using unit angles.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how angles are related to rotation.
+Explain how to measure an angle using unit angles.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: vertex</div></div></div>
+    </div>
+    <div class="lesson" id="mod13-l3">
+      <a class="lhead" href="https://drive.google.com/file/d/1uDX4U0QAxQbiPOmjRdfgg2lXFDJ7UO2M/view" target="_blank" rel="noopener">
+        <div class="lnum">3</div>
+        <div class="lt">
+          <h3>Relate Angles to Fractional Parts of a Circle</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1elUabcf9lDaAze-o-tDWOeffkKxM6Yyl/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=99" target="_blank" rel="noopener">Student Edition PDF · p.99</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=234" target="_blank" rel="noopener">Teacher Edition PDF · p.234</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can measure an angle as it relates to the fractional part of the circle.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Measure an angle as it relates to the fractional parts of a circle.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how fractions are related to angle measurements.
+Explain how to measure an angle as it relates to the fractional part of a circle.</div></div></div>
+    </div>
+    <div class="lesson" id="mod13-l4">
+      <a class="lhead" href="https://drive.google.com/file/d/1G63pxVAx6wGBJxJTI3i6ixvDS7bEjigF/view" target="_blank" rel="noopener">
+        <div class="lnum">4</div>
+        <div class="lt">
+          <h3>Relate Degrees to Fractional Parts of a Circle</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1elUabcf9lDaAze-o-tDWOeffkKxM6Yyl/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=103" target="_blank" rel="noopener">Student Edition PDF · p.103</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=244" target="_blank" rel="noopener">Teacher Edition PDF · p.244</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can find the measure of an angle by using its fractional part of a circle.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Relate degrees to fractional parts of a circle.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to relate degrees to the fractional parts of a circle.
+Explain how to classify angles as acute, right, obtuse, straight, or reflex.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: acute angle, degrees, obtuse angle, reflex angle, right angle, straight angle</div></div></div>
+    </div>
+    <div class="lesson" id="mod13-l5">
+      <a class="lhead" href="https://drive.google.com/file/d/1DFI9jzB7vzYHagjILGckWo2ZMR3GsEBo/view" target="_blank" rel="noopener">
+        <div class="lnum">5</div>
+        <div class="lt">
+          <h3>Measure and Draw Angles Using a Protractor</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1elUabcf9lDaAze-o-tDWOeffkKxM6Yyl/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=109" target="_blank" rel="noopener">Student Edition PDF · p.109</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=256" target="_blank" rel="noopener">Teacher Edition PDF · p.256</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use a protractor to accurately and precisely measure and draw angles.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use a protractor to measure and draw angles.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to use a protractor to measure angles.
+Explain how to use a protractor to draw angles.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: protractor</div></div></div>
+    </div>
+    <div class="lesson" id="mod13-l6">
+      <a class="lhead" href="https://drive.google.com/file/d/1vN2dcP-11muB0ayCYmea2ZzWc4a-_eQ6/view" target="_blank" rel="noopener">
+        <div class="lnum">6</div>
+        <div class="lt">
+          <h3>Join and Separate Angles</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1elUabcf9lDaAze-o-tDWOeffkKxM6Yyl/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=113" target="_blank" rel="noopener">Student Edition PDF · p.113</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=266" target="_blank" rel="noopener">Teacher Edition PDF · p.266</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can find the measure of angles that are joined or separated.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Find the measures of angles that are joined or separated.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to find the measures of angles that are joined or separated.
+Explain why addition or subtraction can be used to find the measures of angles that are joined or separated.</div></div></div>
+    </div>
+    <div class="lesson" id="mod13-l7">
+      <a class="lhead" href="https://drive.google.com/file/d/1vMM1docdz3sXhZqfLnLEaZrhlD_RKSnB/view" target="_blank" rel="noopener">
+        <div class="lnum">7</div>
+        <div class="lt">
+          <h3>Find Unknown Angle Measures</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1elUabcf9lDaAze-o-tDWOeffkKxM6Yyl/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Wh8xoCcWdlu663JpFVVG9jY39HPTfTHL/view#page=117" target="_blank" rel="noopener">Student Edition PDF · p.117</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Ju1-psmqKRW50EdmtNze1iB2I-TwcZft/view#page=276" target="_blank" rel="noopener">Teacher Edition PDF · p.276</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can use the relationship between known angles to find the measure of unknown angles.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use the relationship between the known angles to find the measure of unknown angles.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to use the relationship between known angles to find the measures of unknown angles.
+Explain how to use straight angles, right angles, and circles to solve problems involving the unknown measures of angles.</div></div></div>
+    </div>
+  </section>
+
+  <section id="mod18" class="modsec">
+    <div class="mhead">
+      <div class="mh-t"><span class="mnum">18</span><h2>Symmetry and Patterns</h2></div>
+      <div class="mh-meta"><span>May 3–14</span><span>4.G.A, 4.OA.C</span><span>3 lessons</span></div>
+    </div>
+    <div class="lesson" id="mod18-l1">
+      <a class="lhead" href="https://drive.google.com/file/d/1kaHvOtjAA1n69DYIicPHVYMDKicBPKfd/view" target="_blank" rel="noopener">
+        <div class="lnum">1</div>
+        <div class="lt">
+          <h3>Recognize Lines of Symmetry</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1X2d_E9Zf6b65Zt-YluiHapBgXcyi-xZ-/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1OviDo5QDxy5AfGXnThc-PTfC8jzcN-Dz/view#page=29" target="_blank" rel="noopener">Student Edition PDF · p.29</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1P7xHEd9LoPugkEoviesHp3acJPRFbK3X/view#page=66" target="_blank" rel="noopener">Teacher Edition PDF · p.66</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can identify a line of symmetry on a two-dimensional figure.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Identify and describe line symmetry in two-dimensional figures.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain what a line of symmetry is. Recognize lines of symmetry in two-dimensional figures and explain reasoning.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: line of symmetry, line symmetry</div></div></div>
+    </div>
+    <div class="lesson" id="mod18-l2">
+      <a class="lhead" href="https://drive.google.com/file/d/133jKXLiKUzvfw3iUTS0adRb53CX9iAU3/view" target="_blank" rel="noopener">
+        <div class="lnum">2</div>
+        <div class="lt">
+          <h3>Identify and Draw Lines of Symmetry</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1X2d_E9Zf6b65Zt-YluiHapBgXcyi-xZ-/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1OviDo5QDxy5AfGXnThc-PTfC8jzcN-Dz/view#page=33" target="_blank" rel="noopener">Student Edition PDF · p.33</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1P7xHEd9LoPugkEoviesHp3acJPRFbK3X/view#page=76" target="_blank" rel="noopener">Teacher Edition PDF · p.76</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can identify two-dimensional figures that have line symmetry. I can draw all lines of symmetry on a two-dimensional figure.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Find or draw a line of symmetry in two-dimensional figures.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to identify figures with line symmetry. Explain how to draw figures with line symmetry.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: regular polygon</div></div></div>
+    </div>
+    <div class="lesson" id="mod18-l3">
+      <a class="lhead" href="https://drive.google.com/file/d/1IARKj5P0cS6anTw4aA-jvmwa0beVC6G0/view" target="_blank" rel="noopener">
+        <div class="lnum">3</div>
+        <div class="lt">
+          <h3>Generate and Identify Shape Patterns</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1X2d_E9Zf6b65Zt-YluiHapBgXcyi-xZ-/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1OviDo5QDxy5AfGXnThc-PTfC8jzcN-Dz/view#page=39" target="_blank" rel="noopener">Student Edition PDF · p.39</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1P7xHEd9LoPugkEoviesHp3acJPRFbK3X/view#page=88" target="_blank" rel="noopener">Teacher Edition PDF · p.88</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can describe and extend shape patterns.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Identify, describe, and extend patterns involving shapes.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Describe shape patterns. Describe lines of symmetry in shape patterns. Explain how to make repeating shape patterns. Explain how a shape pattern relates to a number pattern.</div></div></div>
+    </div>
+  </section>
+
+  <section id="mod9" class="modsec">
+    <div class="mhead">
+      <div class="mh-t"><span class="mnum">9</span><h2>Apply Multiplication to Area</h2></div>
+      <div class="mh-meta"><span>May 17–Jun 2</span><span>4.MD.A</span><span>4 lessons</span></div>
+    </div>
+    <div class="lesson" id="mod9-l1">
+      <a class="lhead" href="https://drive.google.com/file/d/1_3fsgnKISsa5Da75mpGVFStJxozJ0xnw/view" target="_blank" rel="noopener">
+        <div class="lnum">1</div>
+        <div class="lt">
+          <h3>Apply the Area Formula to Rectangles</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Jv5wjs_hcZC2LvbnZC9lvyNBgl5jY8iy/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1qWGaC2RpJR6zto5xB6o6xL_2YXy_ruTM/view#page=39" target="_blank" rel="noopener">Student Edition PDF · p.39</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1kqktE10GlqgJfX_Py2OyiZ5jlUEQ8fqq/view#page=88" target="_blank" rel="noopener">Teacher Edition PDF · p.88</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can find the area of a rectangle by using the formula for area.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Apply the area formula to find the area of rectangles.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain what the variables in the area formula represent. Describe the concept of area.</div></div><div class="obj vocab"><div class="oh">Vocabulary</div><div class="ov vw">New: base, height</div></div></div>
+    </div>
+    <div class="lesson" id="mod9-l2">
+      <a class="lhead" href="https://drive.google.com/file/d/19vzRZCqUzVT6KOaHvsEl5dld2wjox_b_/view" target="_blank" rel="noopener">
+        <div class="lnum">2</div>
+        <div class="lt">
+          <h3>Find the Area of Combined Rectangles</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Jv5wjs_hcZC2LvbnZC9lvyNBgl5jY8iy/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1qWGaC2RpJR6zto5xB6o6xL_2YXy_ruTM/view#page=43" target="_blank" rel="noopener">Student Edition PDF · p.43</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1kqktE10GlqgJfX_Py2OyiZ5jlUEQ8fqq/view#page=98" target="_blank" rel="noopener">Teacher Edition PDF · p.98</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can find the area of a figure made of combined rectangles.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Find the area of combined rectangles using addition or subtraction and the area formula.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how the area formula can be applied to combined rectangles. Find the area of combined rectangles and justify the strategy used.</div></div></div>
+    </div>
+    <div class="lesson" id="mod9-l3">
+      <a class="lhead" href="https://drive.google.com/file/d/1HYr3rlbvNHb6ZNGPGgVpjszxYpm55C-2/view" target="_blank" rel="noopener">
+        <div class="lnum">3</div>
+        <div class="lt">
+          <h3>Find Unknown Measures</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Jv5wjs_hcZC2LvbnZC9lvyNBgl5jY8iy/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1qWGaC2RpJR6zto5xB6o6xL_2YXy_ruTM/view#page=47" target="_blank" rel="noopener">Student Edition PDF · p.47</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1kqktE10GlqgJfX_Py2OyiZ5jlUEQ8fqq/view#page=108" target="_blank" rel="noopener">Teacher Edition PDF · p.108</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can find the unknown measure of a rectangle given the length of one side and the area or perimeter.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Solve problems involving unknown measures in rectangles.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain how to use the area formula to find the unknown measure of a rectangle given the length of one side and the area. Explain how to use the perimeter formula to find the unknown measure of a rectangle given the length of one side and the perimeter. Solve problems about the area and perimeter of rectangles and explain reasoning.</div></div></div>
+    </div>
+    <div class="lesson" id="mod9-l4">
+      <a class="lhead" href="https://drive.google.com/file/d/13F9s1Ks2dNaLgBnPnGKVZ5aXO0sowaVG/view" target="_blank" rel="noopener">
+        <div class="lnum">4</div>
+        <div class="lt">
+          <h3>Solve Area Problems</h3>
+        </div>
+        <span class="lopen">Practice &amp; Homework PDF</span>
+      </a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1Jv5wjs_hcZC2LvbnZC9lvyNBgl5jY8iy/view" target="_blank" rel="noopener">Anchor Chart PDF</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1qWGaC2RpJR6zto5xB6o6xL_2YXy_ruTM/view#page=51" target="_blank" rel="noopener">Student Edition PDF · p.51</a>
+      <a class="anchorlink" href="https://drive.google.com/file/d/1kqktE10GlqgJfX_Py2OyiZ5jlUEQ8fqq/view#page=118" target="_blank" rel="noopener">Teacher Edition PDF · p.118</a>
+      <div class="lbody"><div class="obj can"><div class="oh">I can</div><div class="ov">I can find the area of a rectangular region that is formed by taking away rectangular pieces from its interior.</div></div><div class="obj learn"><div class="oh">Learning objective</div><div class="ov">Use the area formula to solve problems.</div></div><div class="obj lang"><div class="oh">Language objective</div><div class="ov">Explain why a strategy for finding the area of a figure involving rectangles makes sense. Justify that a solution is reasonable.</div></div></div>
+    </div>
+  </section>
+
+<p class="foot"><b>Where this comes from.</b> Lesson titles, objectives, and vocabulary read directly from HMH Ed (Into Math: Grade 4) on Aug 24–25, 2026; module dates and standards from the district's 2026–27 Grade 4 pacing calendar. Direct links into Ed are deliberately not included: Bridgeport's HMH sign-in only works when it starts from ClassLink, so any link straight to an Ed address lands on a sign-in screen instead of the lesson — open Ed from ClassLink's <b>HMH - ED Teachers</b> tile and use the module nav above to find your place. Some lessons show fewer objective cards than others (no language objective, no new vocabulary) because HMH itself lists fewer for them — nothing is omitted here. Every module also opens with Math Language Routine Activities before Lesson 1. Modules 17 (Two-Dimensional Figures), 19 (Relative Sizes of Customary Units), 20 (Relative Sizes of Metric Units), and 21 (Solve Problems with Time, Money, and Measurement) exist in HMH's scope but are not on the district's 2026–27 Grade 4 pacing calendar.</p>
+</div>
+</body>
+</html>

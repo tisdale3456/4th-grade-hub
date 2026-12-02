@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 4 Assessments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+  :root{
+    --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+    --ink:#23252C; --ink-soft:#565A64; --ink-faint:#8B8E97;
+    --line:#E4DFD3; --line-soft:#EEEAE0;
+    --brand:#2C524C; --on-brand:#FFFFFF;
+    --screen:#46579E; --interim:#57843A; --summ:#BC5A38; --warn:#A9761F; --sci:#2E7D6B;
+    --q1:#46579E; --q2:#A9761F; --q3:#BC5A38; --q4:#57843A;
+    --shadow:0 1px 2px rgba(35,37,44,.04), 0 6px 20px rgba(35,37,44,.05);
+    --maxw:1000px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+      --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+      --line:#3A392F; --line-soft:#312F27;
+      --brand:#7FB3AA; --on-brand:#12211E;
+      --screen:#8C9AD8; --interim:#8FBE6E; --summ:#E38A65; --warn:#D6A94F; --sci:#6FC0AC;
+      --q1:#8C9AD8; --q2:#D6A94F; --q3:#E38A65; --q4:#8FBE6E;
+      --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#7FB3AA; --on-brand:#12211E;
+    --screen:#8C9AD8; --interim:#8FBE6E; --summ:#E38A65; --warn:#D6A94F; --sci:#6FC0AC;
+    --q1:#8C9AD8; --q2:#D6A94F; --q3:#E38A65; --q4:#8FBE6E;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.4rem,4vw,3.2rem) clamp(1.1rem,4vw,2rem) 4rem;}
+  h1,h2,h3{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance; margin:0;}
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline; text-underline-offset:3px;}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:4px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+  
+  .mast{border-bottom:1px solid var(--line); padding-bottom:1.4rem; margin-bottom:1.6rem;}
+  .mast .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;}
+  .mast .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--brand);}
+  .mast h1{font-size:clamp(2.2rem,6vw,3.5rem); line-height:1.02; margin:.45rem 0 .25rem; letter-spacing:-.01em;}
+  .mast .sub{font-size:1.02rem; color:var(--ink-soft); max-width:62ch;}
+  
+  .legend{display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:2rem;}
+  .lg{font-family:"IBM Plex Mono",monospace; font-size:11.5px; padding:.25rem .65rem; border-radius:20px; border:1px solid var(--lc); color:var(--lc); background:color-mix(in srgb,var(--lc) 10%,var(--surface));}
+  .lg.s{--lc:var(--screen)} .lg.i{--lc:var(--interim)} .lg.m{--lc:var(--summ)} .lg.q{--lc:var(--sci)}
+  
+  .next{background:var(--surface); border:1px solid var(--line); border-left:5px solid var(--brand); border-radius:0 14px 14px 0; padding:1.1rem 1.3rem; margin-bottom:2.2rem; box-shadow:var(--shadow);}
+  .next .nh{display:flex; align-items:center; gap:.5rem; font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--brand); font-weight:500; margin-bottom:.5rem;}
+  .next .nh .live{width:7px;height:7px;border-radius:50%;background:var(--brand);}
+  .next .nt{font-family:"Fraunces",serif; font-size:1.5rem; color:var(--ink); margin-bottom:.15rem;}
+  .next .nd{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink-faint);}
+  .next .nn{margin-top:.7rem; font-size:.9rem; color:var(--ink-soft);}
+  
+  .qsec{margin-bottom:2.2rem;}
+  .qhead{display:flex; align-items:baseline; gap:.8rem; flex-wrap:wrap; padding:.55rem .9rem; border-radius:10px 10px 0 0; background:color-mix(in srgb,var(--qc) 12%,var(--surface)); border:1px solid color-mix(in srgb,var(--qc) 28%,transparent); border-bottom:none;}
+  .qhead .qn{font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--qc); font-weight:500;}
+  .qhead .qd{font-size:12.5px; color:var(--ink-soft);}
+  .q1{--qc:var(--q1)} .q2{--qc:var(--q2)} .q3{--qc:var(--q3)} .q4{--qc:var(--q4)}
+  
+  table{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:0 0 12px 12px; overflow:hidden;}
+  thead th{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); text-align:left; font-weight:500; padding:.6rem .85rem; border-bottom:1px solid var(--line);}
+  td{padding:.7rem .85rem; border-bottom:1px solid var(--line-soft); vertical-align:top; font-size:.92rem;}
+  tr:last-child td{border-bottom:none;}
+  .dt{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums; width:8.6rem;}
+  .nm{color:var(--ink);}
+  .nm small{display:block; color:var(--ink-faint); font-size:11.5px; margin-top:.1rem;}
+  .tag{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.04em; text-transform:uppercase; padding:.12rem .45rem; border-radius:6px; border:1px solid var(--tc); color:var(--tc); white-space:nowrap;}
+  .tag.s{--tc:var(--screen)} .tag.i{--tc:var(--interim)} .tag.m{--tc:var(--summ)} .tag.q{--tc:var(--sci)}
+  .past td{opacity:.45;}
+  .nowrow{background:color-mix(in srgb,var(--brand) 9%,var(--surface)); box-shadow:inset 3px 0 0 var(--brand);}
+  .nowrow td{opacity:1;}
+  
+  .gloss{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.3rem; margin-top:2.2rem; box-shadow:var(--shadow);}
+  .gloss h3{font-size:1.12rem; margin-bottom:.7rem;}
+  .gloss dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:.5rem 1rem;}
+  .gloss dt{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--brand); font-weight:500; padding-top:.15rem;}
+  .gloss dd{margin:0; font-size:.9rem; color:var(--ink-soft); line-height:1.5;}
+  
+  .claims{margin-top:1.4rem;}
+  .claims h3{font-size:1.12rem; margin-bottom:.2rem;}
+  .claims p{font-size:.88rem; color:var(--ink-soft); margin:.2rem 0 .8rem;}
+  
+  .foot{border-top:1px solid var(--line); margin-top:2.4rem; padding-top:1.4rem; font-size:.82rem; color:var(--ink-faint); line-height:1.6; max-width:78ch;}
+  .foot b{color:var(--ink-soft); font-weight:500;}
+  
+  @media (max-width:700px){ .gloss dl{grid-template-columns:1fr;} .dt{width:auto;} }
+  </style>
+<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<script>
+(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
+    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
+    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{color:var(--ink,#23221e);}
+  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{font-size:14px; line-height:1;}
+  @media print{.hq-theme{display:none;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
+  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  var cur=saved(), b=document.createElement('button');
+  b.type='button'; b.className='hq-theme';
+  function show(){
+    var nx=MODES[(MODES.indexOf(cur)+1)%3];
+    b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[cur]+'</span>'+NAME[cur];
+    b.setAttribute('aria-label', 'Color theme: '+NAME[cur]+(cur==='auto'?' (follows your computer)':'')+'. Click for '+NAME[nx]+'.');
+    b.title=b.getAttribute('aria-label');
+  }
+  b.addEventListener('click', function(){
+    cur=MODES[(MODES.indexOf(cur)+1)%3];
+    try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
+    apply(cur); show();
+  });
+  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
+  show(); document.body.appendChild(b);
+});
+</script>
+<!-- hq-theme-switch:end -->
+</head>
+<body>
+<div class="wrap">
+  <h2 class="sr-only">Grade 4 assessment calendar for 2026-27, with every testing window and what each assessment measures.</h2>
+
+  <header class="mast">
+    <div class="kicker"><span class="dot"></span> Grade 4 · 2026–27</div>
+    <h1>Assessments</h1>
+    <p class="sub">Every testing window on the Grade 4 calendar — what it is, when it opens, and what it measures.</p>
+  </header>
+
+  <div class="legend">
+    <span class="lg s">Screener · all students</span>
+    <span class="lg i">Interim · tied to a unit</span>
+    <span class="lg m">Summative · state</span>
+    <span class="lg q">Science quarterly · district</span>
+  </div>
+
+  <div class="next" id="nextcard">
+    <div class="nh"><span class="live"></span><span id="ntag">Next up</span></div>
+    <div class="nt" id="ntitle">—</div>
+    <div class="nd" id="ndate">reading today's date…</div>
+    <div class="nn" id="nnote"></div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="qsec">
+    <div class="qhead q1"><span class="qn">Quarter 1</span><span class="qd">through Nov 7 · literary focus</span></div>
+    <table>
+      <thead><tr><th>Window</th><th>Assessment</th><th>Type</th></tr></thead>
+      <tbody>
+        <tr class="ev" data-s="2026-09-08" data-e="2026-09-11"><td class="dt">Sep 8 – 11</td><td class="nm">QPS<small>Quarterly Progress Screener</small></td><td><span class="tag s">Screener</span></td></tr>
+        <tr class="ev" data-s="2026-09-14" data-e="2026-09-18"><td class="dt">Sep 14 – 18</td><td class="nm">FIAB · Place Value &amp; Multidigit Whole Numbers<small>Math · after Module 1 · the window opens the day the module ends</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2026-09-22" data-e="2026-10-06"><td class="dt">Sep 22 – Oct 6</td><td class="nm">BOY DIBELS<small>Beginning-of-year fluency &amp; comprehension</small></td><td><span class="tag s">Screener</span></td></tr>
+        <tr class="ev" data-s="2026-09-28" data-e="2026-10-02"><td class="dt">Sep 28 – Oct 2</td><td class="nm">FIAB · Make &amp; Support Inferences — Literary<small>Interim Opp 1 · same window for Grades 3–9</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2026-10-19" data-e="2026-10-23"><td class="dt">Oct 19 – 23</td><td class="nm">IAB · Read Literary Text<small>Interim Opp 1 · same window for Grades 3–9</small></td><td><span class="tag i">Interim</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Q2 -->
+  <div class="qsec">
+    <div class="qhead q2"><span class="qn">Quarter 2</span><span class="qd">Nov 10 – Jan 23 · informational focus</span></div>
+    <table>
+      <thead><tr><th>Window</th><th>Assessment</th><th>Type</th></tr></thead>
+      <tbody>
+        <tr class="ev" data-s="2026-11-09" data-e="2026-11-13"><td class="dt">Nov 9 – 13</td><td class="nm">Science Quarterly Assessment<small>District window after Quarter 1 ends · Grades 3–12 · one week</small></td><td><span class="tag q">Science</span></td></tr>
+        <tr class="ev" data-s="2026-11-24" data-e="2026-12-04"><td class="dt">Nov 24 – Dec 4</td><td class="nm">IAB · Number &amp; Operations in Base Ten<small>Math · after Module 8 · the window opens the day the module ends</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2026-12-07" data-e="2026-12-11"><td class="dt">Dec 7 – 11</td><td class="nm">FIAB · Make &amp; Support Inferences — Informational<small>Interim Opp 1</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2027-01-11" data-e="2027-01-15"><td class="dt">Jan 11 – 15</td><td class="nm">IAB · Read Information Text<small>Interim Opp 1</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2027-01-11" data-e="2027-01-25"><td class="dt">Jan 11 – 25</td><td class="nm">MOY DIBELS<small>Middle-of-year fluency &amp; comprehension</small></td><td><span class="tag s">Screener</span></td></tr>
+        <tr class="ev" data-s="2027-01-25" data-e="2027-01-29"><td class="dt">Jan 25 – 29</td><td class="nm">QPS<small>Quarterly Progress Screener</small></td><td><span class="tag s">Screener</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Q3 -->
+  <div class="qsec">
+    <div class="qhead q3"><span class="qn">Quarter 3</span><span class="qd">Jan 26 – Apr 2 · research focus</span></div>
+    <table>
+      <thead><tr><th>Window</th><th>Assessment</th><th>Type</th></tr></thead>
+      <tbody>
+        <tr class="ev" data-s="2027-01-25" data-e="2027-01-29"><td class="dt">Jan 25 – 29</td><td class="nm">Science Quarterly Assessment<small>District window after Quarter 2 ends · Grades 3–12 · one week</small></td><td><span class="tag q">Science</span></td></tr>
+        <tr class="ev" data-s="2027-01-26" data-e="2027-02-01"><td class="dt">Jan 26 – Feb 1</td><td class="nm">IAB · Operations &amp; Algebraic Thinking<small>Math · after Module 10 · the window opens the day the module ends</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2027-02-26" data-e="2027-03-04"><td class="dt">Feb 26 – Mar 4</td><td class="nm">FIAB · Fractions &amp; Decimal Notation<small>Math · after Module 12 · the window opens the day the module ends</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2027-03-01" data-e="2027-03-05"><td class="dt">Mar 1 – 5</td><td class="nm">FIAB · Research: Use Evidence<small>Interim Opp 1</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2027-03-15" data-e="2027-03-19"><td class="dt">Mar 15 – 19</td><td class="nm">IAB · Research<small>Interim Opp 1</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2027-04-09" data-e="2027-04-22"><td class="dt">Apr 9 – 22</td><td class="nm">IAB · Number &amp; Operations – Fractions<small>Math · after Module 16 · the window opens the day the module ends</small></td><td><span class="tag i">Interim</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Q4 -->
+  <div class="qsec">
+    <div class="qhead q4"><span class="qn">Quarter 4</span><span class="qd">Apr 13 – Jun 17 · state testing &amp; close-out</span></div>
+    <table>
+      <thead><tr><th>Window</th><th>Assessment</th><th>Type</th></tr></thead>
+      <tbody>
+        <tr class="ev" data-s="2027-04-05" data-e="2027-04-09"><td class="dt">Apr 5 – 9</td><td class="nm">Science Quarterly Assessment<small>District window after Quarter 3 ends · Grades 3–12 · one week</small></td><td><span class="tag q">Science</span></td></tr>
+        <tr class="ev" data-s="2027-04-19" data-e="2027-04-19"><td class="dt">Apr 19</td><td class="nm">SBAC Performance Task practice<small>Math · from the pacing calendar</small></td><td><span class="tag m">Summative prep</span></td></tr>
+        <tr class="ev" data-s="2027-05-17" data-e="2027-05-28"><td class="dt">May 17 – 28</td><td class="nm">EOY DIBELS<small>End-of-year fluency &amp; comprehension</small></td><td><span class="tag s">Screener</span></td></tr>
+        <tr class="ev" data-s="2027-05-27" data-e="2027-06-01"><td class="dt">May 27 – Jun 1</td><td class="nm">QPS<small>Quarterly Progress Screener</small></td><td><span class="tag s">Screener</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="claims">
+    <h3>What the math interims measure</h3>
+    <p>Grade 4 math has five FIAB/IAB blocks. Each one stands in for a module test, and its district test window opens the day that module ends. <a href="grade4-interim-calendar.html">See them next to the reading blocks on the IAB &amp; FIAB Calendar →</a></p>
+    <table style="border-radius:12px;">
+      <thead><tr><th>Anchor</th><th>Measures</th><th>Test window</th></tr></thead>
+      <tbody>
+        <tr><td class="dt">FIAB-PV</td><td class="nm">Place Value &amp; Multidigit Whole Numbers</td><td class="nm">Sep 14–18 · after Module 1</td></tr>
+        <tr><td class="dt">IAB-NBT</td><td class="nm">Number &amp; Operations in Base Ten</td><td class="nm">Nov 24–Dec 4 · after Module 8</td></tr>
+        <tr><td class="dt">IAB-OA</td><td class="nm">Operations &amp; Algebraic Thinking</td><td class="nm">Jan 26–Feb 1 · after Module 10</td></tr>
+        <tr><td class="dt">FIAB-FDN</td><td class="nm">Fractions &amp; Decimal Notation</td><td class="nm">Feb 26–Mar 4 · after Module 12</td></tr>
+        <tr><td class="dt">IAB-NF</td><td class="nm">Number &amp; Operations – Fractions</td><td class="nm">Apr 9–22 · after Module 16</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="gloss">
+    <h3>What the acronyms mean</h3>
+    <dl>
+      <dt>DIBELS</dt><dd>Reading screener, given three times a year — beginning, middle, and end. At Grade 4 it's two timed measures: Oral Reading Fluency (read a passage aloud for 1 minute) and Maze (silent-read a passage with words missing, choose the right one, for 3 minutes) — fluency and comprehension, not phonics; the earlier-grade phonics subtests (letter naming, nonsense words, word lists) stop after Grade 3.
+        <div class="reslinks" style="display:flex; flex-wrap:wrap; gap:6px 10px; font-family:&quot;IBM Plex Mono&quot;,monospace; font-size:11px; margin-top:.4rem;">
+          <span style="opacity:.6;">Benchmark:</span>
+          <a href="https://drive.google.com/file/d/1grCa1pJemKSWIw_xYSCSSPj9zW4cFjNI/view" target="_blank" rel="noopener">ORF passages</a>
+          <a href="https://drive.google.com/file/d/1hM2W2TB8kDNxymfRXzJTBrcDSIFpIyEI/view" target="_blank" rel="noopener">Maze admin guide</a>
+          <a href="https://drive.google.com/file/d/1Nq-uW_nvsKRtlwLywZ9XN8wgcYi1hmSX/view" target="_blank" rel="noopener">Maze passages</a>
+        </div>
+        <div class="reslinks" style="display:flex; flex-wrap:wrap; gap:6px 10px; font-family:&quot;IBM Plex Mono&quot;,monospace; font-size:11px; margin-top:.3rem;">
+          <span style="opacity:.6;">Progress monitoring:</span>
+          <a href="https://drive.google.com/file/d/1bDCteXd4Qc82YXoRDFDMowFWCyNUhDNO/view" target="_blank" rel="noopener">ORF forms 1–20</a>
+          <a href="https://drive.google.com/file/d/17A8LvaZeXOeWGJJEnile89sC-bIMsSvn/view" target="_blank" rel="noopener">Maze admin guide</a>
+          <a href="https://drive.google.com/file/d/1C-_hNSFj8H0gXy7_eS54wlynYBEt4mlh/view" target="_blank" rel="noopener">Maze booklet</a>
+        </div>
+      </dd>
+      <dt>QPS</dt><dd>Quarterly Progress Screener — the Wonders Quick Phonics Survey, adapted by the district for consistency across grades. Runs three times a year: beginning (Sep), middle (Jan) and end (May–Jun).
+        <div class="reslinks" style="display:flex; flex-wrap:wrap; gap:6px 10px; font-family:&quot;IBM Plex Mono&quot;,monospace; font-size:11px; margin-top:.4rem;">
+          <a href="https://drive.google.com/file/d/1_6OwCcuGFV1aTrjWgjDYRWKehE9OPBaj/view" target="_blank" rel="noopener">Admin &amp; scoring guide + student probe (Grades 2&ndash;6)</a>
+        </div>
+      </dd>
+      <dt>FIAB</dt><dd>Focused Interim Assessment Block — narrow, one skill at a time.</dd>
+      <dt>IAB</dt><dd>Interim Assessment Block — broader than a FIAB, covering a whole claim area.</dd>
+      <dt>SBAC</dt><dd>Smarter Balanced — the state summative, given in spring. Every interim window is on the <a href="grade4-interim-calendar.html">IAB &amp; FIAB Calendar</a>.</dd>
+      <dt>Science QA</dt><dd>Science Quarterly Assessment — the district's science test for Grades 3–12, given in a one-week window after each marking period (Nov 9–13, Jan 25–29, Apr 5–9). The Science page shows each one under its quarter.</dd>
+      <dt>Opp 1</dt><dd>Opportunity 1 — the first of the allowed administrations for that block.</dd>
+    </dl>
+  </div>
+
+  <p class="foot"><b>Sources.</b> Literacy windows come from the Grade 4 row of the 2026–27 Literacy Curriculum Timeline and are confirmed against all three pages of the district's <a href="https://drive.google.com/file/d/1ivjuc0--Yv_9FwNrjjYdXmvuGE2avI_J/view" target="_blank" rel="noopener"><i>ELA Grades 3–8 FIAB/IAB/SBAC Assessment Schedule</i></a> (updated 7/29/2026) — Q1 (Sep 28–Oct 2 / Oct 19–23), Q2 (Dec 7–11 / Jan 11–15), and Q3 (Mar 1–5 / Mar 15–19) all match the Grade 4 row exactly; Grade 4 has no ELA FIAB/IAB in Q4, only "SBAC May." Math test windows come from the district's <i>Math IAB Schedule 26.27</i> (Curriculum Warehouse → Math → CURRICULUM 26-27; last changed Nov 18, 2026; read Nov 18, 2026): each opens the day its module ends, and the schedule places all five in Quarters 1–3. The April 19 SBAC practice date comes from the Grade 4 math pacing guide. The ELA schedule's Warehouse copy (last changed Oct 19, 2026) was read again on Nov 18, 2026: the same Grade 4 dates. The three Science Quarterly Assessment windows come from the Director of Science's district calendar invitations (sent Sep 8, 2026): Nov 9–13, 2026 · Jan 25–29, 2027 · Apr 5–9, 2027. DIBELS measures (ORF + Maze at Grade 4) are per the <a href="https://drive.google.com/file/d/1YyOEI8g28xpy4XrZ7_h5J0ywg_kcHWoR/view" target="_blank" rel="noopener">DIBELS 8th Edition Administration and Scoring Guide</a> (Univ. of Oregon, 2023), Appendix F Table F.1. <b>Remaining gap:</b> the district schedule gives no exact date for the Grade 4 SBAC summative window itself — only "May" and the April 19 practice date. Read Aug 27, 2026.</p>
+</div>
+
+<script>
+(function(){
+  try{
+    var today=new Date(); today.setHours(12,0,0,0);
+    var rows=[].slice.call(document.querySelectorAll('tr.ev'));
+    var cur=null,next=null;
+    rows.forEach(function(r){
+      var s=new Date(r.dataset.s+'T00:00:00'), e=new Date(r.dataset.e+'T23:59:59');
+      if(today>=s&&today<=e){ if(!cur) cur=r; }
+      else if(today>e){ r.classList.add('past'); }
+      else if(today<s&&!next){ next=r; }
+    });
+    var t=cur||next;
+    function txt(id,v){var el=document.getElementById(id); if(el) el.textContent=v;}
+    if(t){
+      t.classList.add('nowrow');
+      var name=t.querySelector('.nm').childNodes[0].textContent.trim();
+      var sub=t.querySelector('.nm small');
+      txt('ntag', cur?'Open now':'Next up');
+      txt('ntitle', name);
+      txt('ndate', t.querySelector('.dt').textContent + (cur?'  ·  window is open':''));
+      txt('nnote', sub?sub.textContent:'');
+    } else {
+      txt('ntag','All windows passed'); txt('ntitle','Year complete'); txt('ndate','');
+    }
+  }catch(e){
+    var d=document.getElementById('ndate'); if(d) d.textContent='(live marker unavailable — full calendar below)';
+  }
+})();
+</script>
+</body>
+</html>

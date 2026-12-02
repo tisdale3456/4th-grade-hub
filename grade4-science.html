@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 4 Science</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+  :root{
+    --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+    --ink:#23252C; --ink-soft:#565A64; --ink-faint:#8B8E97;
+    --line:#E4DFD3; --line-soft:#EEEAE0;
+    --brand:#2E7D6B; --on-brand:#FFFFFF;
+    --q1:#2E7D6B; --q2:#A9761F; --q3:#BC5A38; --q4:#46579E;
+    --shadow:0 1px 2px rgba(35,37,44,.04), 0 6px 20px rgba(35,37,44,.05);
+    --maxw:1000px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+      --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+      --line:#3A392F; --line-soft:#312F27;
+      --brand:#6FC0AC; --on-brand:#0C2520;
+      --q1:#6FC0AC; --q2:#D6A94F; --q3:#E38A65; --q4:#8C9AD8;
+      --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#6FC0AC; --on-brand:#0C2520;
+    --q1:#6FC0AC; --q2:#D6A94F; --q3:#E38A65; --q4:#8C9AD8;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.4rem,4vw,3.2rem) clamp(1.1rem,4vw,2rem) 4rem;}
+  h1,h2,h3{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance; margin:0;}
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline; text-underline-offset:3px;}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:4px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+  .mast{border-bottom:1px solid var(--line); padding-bottom:1.4rem; margin-bottom:1.6rem;}
+  .mast .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;}
+  .mast .kicker .dot{width:6px; height:6px; border-radius:50%; background:var(--brand);}
+  .mast h1{font-size:clamp(2.2rem,6vw,3.5rem); line-height:1.02; margin:.45rem 0 .25rem; letter-spacing:-.01em;}
+  .mast .sub{font-size:1.02rem; color:var(--ink-soft); max-width:64ch;}
+  .mast .meta{display:flex; flex-wrap:wrap; gap:.5rem .9rem; margin-top:1rem; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-faint);}
+  .mast .meta b{color:var(--ink-soft); font-weight:500;}
+
+  .note{display:flex; align-items:flex-start; gap:.6rem; background:color-mix(in srgb,var(--q2) 12%,var(--surface)); border:1px solid color-mix(in srgb,var(--q2) 35%,transparent); border-radius:12px; padding:.8rem 1.1rem; margin-bottom:1.6rem; font-size:.88rem; color:var(--ink-soft); line-height:1.55;}
+  .note .lbl{color:var(--q2); font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; flex:none;}
+  .note ul{margin:.4rem 0 0; padding-left:1.1rem;}
+  .note li{margin-bottom:.2rem;}
+  .note li b{color:var(--ink);}
+
+  section{margin-bottom:2.6rem;}
+  .shead{display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1.1rem; padding-bottom:.6rem; border-bottom:1px solid var(--line);}
+  .shead h2{font-size:1.6rem;}
+  .shead .cap{color:var(--ink-soft); font-size:.9rem; max-width:58ch;}
+  .count{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-faint);}
+
+  .qcard{border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); margin-bottom:1.1rem;}
+  .qcard .qhead{background:color-mix(in srgb,var(--qc) 11%,var(--surface)); border-bottom:1px solid color-mix(in srgb,var(--qc) 28%,var(--line)); padding:.9rem 1.2rem;}
+  .qcard .qn{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--qc); font-weight:500;}
+  .qcard .qt{font-family:"Fraunces",serif; font-size:1.3rem; margin-top:.2rem;}
+  .qcard .qd{font-size:.88rem; color:var(--ink-soft); margin-top:.35rem; max-width:80ch;}
+  .qcard .qbody{padding:1rem 1.2rem 1.15rem; background:var(--surface-2);}
+  .blk{margin-bottom:1rem;} .blk:last-child{margin-bottom:0;}
+  .blk h4{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:.5rem;}
+
+  .lrow{display:flex; gap:.8rem; padding:.55rem 0; border-bottom:1px solid var(--line-soft);}
+  .lrow:last-child{border-bottom:none;}
+  .lrow .lk{flex:none; width:2.5rem; font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--qc); font-weight:500; padding-top:.1rem;}
+  .lrow .lx{flex:1; min-width:0;}
+  .lrow .lt{font-size:.94rem; font-weight:500;}
+  .lrow .lq{font-size:.85rem; color:var(--ink-soft); font-style:italic; margin-top:.1rem;}
+  .lrow .ld{font-family:"IBM Plex Mono",monospace; font-size:10.5px; color:var(--ink-faint); margin-top:.15rem;}
+
+  .std{display:flex; gap:.7rem; padding:.4rem 0; border-bottom:1px solid var(--line-soft); font-size:.84rem;}
+  .std:last-child{border-bottom:none;}
+  .std .sc{flex:none; width:5.4rem; font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--qc); font-weight:500;}
+  .std .sd{color:var(--ink-soft); line-height:1.5;}
+
+  .chips{display:flex; flex-wrap:wrap; gap:.3rem;}
+  .chip{font-family:"IBM Plex Mono",monospace; font-size:10.5px; padding:.2rem .5rem; border-radius:6px; background:var(--surface); border:1px solid var(--line); color:var(--ink-soft);}
+
+  .vocab{font-size:.84rem; line-height:1.6;}
+  .vocab b{color:var(--ink); font-weight:500;}
+  .vocab span{color:var(--ink-soft);}
+
+
+  .eq{margin:0; padding-left:1.1rem; font-size:.88rem; color:var(--ink-soft); line-height:1.6;}
+  .eq li{margin-bottom:.2rem;}
+  .eq li b{color:var(--ink); font-weight:500;}
+  .objrow{border:1px solid var(--line); border-radius:10px; padding:.6rem .8rem; margin-bottom:.6rem; background:var(--surface);}
+  .objhead{font-size:.92rem; font-weight:600; color:var(--qc); margin-bottom:.4rem;}
+  .objcols{display:grid; grid-template-columns:1fr 1fr; gap:.3rem 1.2rem;}
+  .ol{font-family:"IBM Plex Mono",monospace; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); display:block; margin-bottom:.2rem;}
+  .objcols ul{margin:0; padding-left:1rem; font-size:.82rem; color:var(--ink-soft); line-height:1.55;}
+  .objcols ul li{margin-bottom:.18rem;}
+  .objcols ul li b{color:var(--ink); font-weight:500;}
+  @media (max-width:760px){ .objcols{grid-template-columns:1fr;} }
+  .folder{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.3rem; margin-top:2rem; box-shadow:var(--shadow);}
+  .folder h3{font-size:1.05rem; margin-bottom:.6rem;}
+  .fl{display:flex; flex-direction:column;}
+  .fl a{display:flex; align-items:baseline; gap:.5rem; padding:.55rem .2rem; border-bottom:1px solid var(--line-soft); font-size:.9rem;}
+  .fl a:last-child{border-bottom:none;}
+  .fl a .arw{color:var(--ink-faint); font-family:"IBM Plex Mono",monospace; font-size:11px;}
+
+  .foot{border-top:1px solid var(--line); margin-top:1.6rem; padding-top:1.3rem; font-size:.82rem; color:var(--ink-faint); line-height:1.6; max-width:78ch;}
+  .foot b{color:var(--ink-soft); font-weight:500;}
+
+  @media (max-width:700px){ .lrow{flex-direction:column; gap:.2rem;} .std{flex-direction:column; gap:.1rem;} }
+  @media (prefers-reduced-motion:no-preference){
+    .mast{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;}
+    @keyframes rise{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  }
+  </style>
+<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<script>
+(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
+    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
+    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{color:var(--ink,#23221e);}
+  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{font-size:14px; line-height:1;}
+  @media print{.hq-theme{display:none;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
+  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  var cur=saved(), b=document.createElement('button');
+  b.type='button'; b.className='hq-theme';
+  function show(){
+    var nx=MODES[(MODES.indexOf(cur)+1)%3];
+    b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[cur]+'</span>'+NAME[cur];
+    b.setAttribute('aria-label', 'Color theme: '+NAME[cur]+(cur==='auto'?' (follows your computer)':'')+'. Click for '+NAME[nx]+'.');
+    b.title=b.getAttribute('aria-label');
+  }
+  b.addEventListener('click', function(){
+    cur=MODES[(MODES.indexOf(cur)+1)%3];
+    try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
+    apply(cur); show();
+  });
+  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
+  show(); document.body.appendChild(b);
+});
+</script>
+<!-- hq-theme-switch:end -->
+</head>
+<body>
+<div class="wrap">
+  <h2 class="sr-only">Grade 4 Science across all four quarters, read from the district's Scope and Sequence documents.</h2>
+
+  <header class="mast">
+    <div class="kicker"><span class="dot"></span> Bridgeport Public Schools · Science</div>
+    <h1>Science</h1>
+    <p class="sub">Four quarters, five units &mdash; motion and energy, energy resources, Earth's changing surface, then earthquakes and animal senses. Lessons, day counts and NGSS codes come straight from the district's Scope &amp; Sequence.</p>
+    <div class="meta">
+      <span><b>Quarters</b> 4</span>
+      <span><b>Core text</b> Science Tech Book (Discovery Education)</span>
+      <span><b>Source</b> K&ndash;6 Science Curriculum, SY 2025&ndash;2026</span>
+    </div>
+  </header>
+
+  <div class="note">
+    <span class="lbl">Read first</span>
+    <div>
+      The newest Science folder in the warehouse is <b>SY 2025&ndash;2026</b> &mdash; there is no SY 2026&ndash;27 Science folder yet, unlike ELA, Math and Social Studies. Treat dates as last year's calendar and the content as this year's plan until the district posts an update.
+      <ul>
+        <li>Each quarter ships a <b>Scope &amp; Sequence</b>, a <b>Unit Plan</b>, and a <b>pacing calendar</b>. Everything below is from the Scope &amp; Sequence only &mdash; the Unit Plans and Model Lessons are linked but not yet read into this page.</li>
+        <li>Quarter 1 adds a <b>Mystery Science extension block</b>; Quarter 3 adds a &ldquo;Surviving in Changing Environments&rdquo; extension.</li>
+        <li>Quarter 4's second unit (<b>Senses and Survival</b>) &mdash; the overview is captured below, but its concept-by-concept list sits deeper in a 4-page document and has not been read yet.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ QUARTER 1 ============ -->
+  <section id="q1">
+    <div class="shead">
+      <div><h2>Quarter 1 &mdash; Motion: Car Crashes</h2><span class="cap">Students use evidence to explain how an object's speed is related to its energy.</span></div>
+      <span class="count">4 lessons &middot; 29 science sessions</span>
+    </div>
+
+    <div class="qcard" style="--qc:var(--q1);">
+      <div class="qhead">
+        <div class="qn">Unit 1 &middot; Science Tech Book</div>
+        <div class="qt">Motion: Car Crashes</div>
+        <div class="qd">Students will use evidence to explain how an object's speed is related to its energy. <span style="color:var(--ink-faint);">The Unit Plan's &ldquo;43 days&rdquo; is the number of <b>school days in the quarter</b>, not science periods. Science meets 2&ndash;3 days a week, so the four lessons' 29 days are science sessions spread across the quarter.</span></div>
+      </div>
+      <div class="qbody">
+        <div class="blk">
+          <h4>Lessons</h4>
+          <div class="lrow"><div class="lk">1.1</div><div class="lx"><div class="lt">Starting and Stopping</div><div class="ld">8 days</div></div></div>
+          <div class="lrow"><div class="lk">1.2</div><div class="lx"><div class="lt">Energy and Motion</div><div class="ld">7 days</div></div></div>
+          <div class="lrow"><div class="lk">1.3</div><div class="lx"><div class="lt">Speed</div><div class="ld">7 days</div></div></div>
+          <div class="lrow"><div class="lk">1.4</div><div class="lx"><div class="lt">Energy and Collisions</div><div class="ld">7 days</div></div></div>
+        </div>
+
+        <div class="blk">
+          <h4>NGSS standards</h4>
+          <div class="std"><span class="sc">4-PS3-1</span><span class="sd">Use evidence to construct an explanation relating the speed of an object to the energy of that object.</span></div>
+          <div class="std"><span class="sc">4-PS3-3</span><span class="sd">Ask questions and predict outcomes about the changes in energy that occur when objects collide.</span></div>
+        </div>
+
+        <div class="blk">
+          <h4>Assessment</h4>
+          <div class="vocab"><b>District quarterly</b> <span>&mdash; Science Quarterly Assessment, <b>Mon Nov 9 – Fri Nov 13, 2026</b>. One-week district window after Quarter 1 ends (Grades 3&ndash;12). Test (Microsoft Form): <a href="https://script.google.com/macros/s/AKfycbzaH8DPeMv_D_ZfIlnMnEomCLmiOwIbIppQ0n9H9NZA0aMiyIgLeUE_vktQJ2Rw_81Yzw/exec?p=science-tests.html#t1" target="_blank" rel="noopener" data-hq-private="1" title="Private: opens only when signed in to the teachers' Google account">🔒 Car Crashes District Assessment – Unit 1</a> · <a href="https://script.google.com/macros/s/AKfycbzaH8DPeMv_D_ZfIlnMnEomCLmiOwIbIppQ0n9H9NZA0aMiyIgLeUE_vktQJ2Rw_81Yzw/exec?p=science-tests.html#t1" target="_blank" rel="noopener" data-hq-private="1" title="Private: opens only when signed in to the teachers' Google account">🔒 modified version</a>.</span></div>
+          <div class="vocab" style="margin-top:.3rem;"><b>Summative</b> <span>&mdash; Student Edition pages 48&ndash;49 (Discovery Education), Starting and Stopping. 3-D Performance-Based Assessment: Car Crashes, with a Spanish version.</span></div>
+          <div class="vocab" style="margin-top:.3rem;"><b>Formative</b> <span>&mdash; interactive labs: Changing the Speed of Motion · Forms of Energy · Types of Simple Machines.</span></div>
+          <div class="vocab" style="margin-top:.3rem;"><b>IAB connection</b> <span>&mdash; Performance Expectation PS 2-1.</span></div>
+        </div>
+
+        <div class="blk">
+          <h4>Driving questions <span style="text-transform:none; letter-spacing:0; color:var(--ink-faint);">&mdash; from the Unit Plan</span></h4>
+          <ul class="eq">
+            <li>What causes some objects to stop and other objects to keep moving?</li>
+            <li>Where does the energy to move objects come from?</li>
+            <li>What would happen to another animal if a cheetah ran into it?</li>
+          </ul>
+        </div>
+
+        <div class="blk">
+          <h4>In this unit students will</h4>
+          <ul class="eq">
+            <li>Learn about forces, energy, and collisions by studying the physics of car crashes.</li>
+            <li>Examine, make observations, and predictions about how forces cause objects, like jets and cars, to start or stop moving.</li>
+            <li>Learn how speed is measured and make connections between an object's speed and the forces that act upon it.</li>
+            <li>Examine what happens when two objects move at an accelerated speed, and what happens when they collide with one another.</li>
+          </ul>
+        </div>
+
+        <div class="blk">
+          <h4>Learning &amp; language objectives, lesson by lesson</h4>
+          <div class="objrow">
+            <div class="objhead">L.1 &mdash; Starting and Stopping</div>
+            <div class="objcols">
+              <div><span class="ol">Learning</span>
+                <ul><li>Construct explanations of how the forces acting on objects cause them to change their motion.</li>
+                <li>Analyze and interpret data to describe how different amounts of force cause an object to move different distances.</li>
+                <li>Construct explanations based on evidence and logical reasoning that the speed of an object is related to the work done on that object and the energy of the object.</li>
+                <li>Develop a model of the cause-and-effect relationship between force applied to an object and the motion of an object.</li></ul></div>
+              <div><span class="ol">I can</span>
+                <ul><li>explain and model what causes objects to change motion.</li>
+                <li>analyze data to explain different causes of changes in an object's motion.</li>
+                <li>cite evidence to show how speed is related to energy for an object.</li>
+                <li>model the cause-and-effect relationship between the force acting on an object and the object's motion.</li></ul></div>
+            </div>
+          </div>
+
+          <div class="objrow">
+            <div class="objhead">L.2 &mdash; Energy and Motion</div>
+            <div class="objcols">
+              <div><span class="ol">Learning</span>
+                <ul><li>Ask questions that can be investigated to determine the form of energy in a system or for an object.</li>
+                <li>Use patterns and logical reasoning to predict if objects have kinetic and/or potential energy.</li>
+                <li>Communicate information about different sources of potential energy that can be converted to kinetic energy, and construct an explanation that energy is conserved during these conversions.</li>
+                <li>Construct an explanation based on evidence and logical reasoning that the speed of an object depends on the energy of the object.</li></ul></div>
+              <div><span class="ol">I can</span>
+                <ul><li>investigate the forms of energy in a system or for an object.</li>
+                <li>apply logical reasoning to predict the types of energy for an object.</li>
+                <li>cite evidence to explain how energy is conserved.</li></ul></div>
+            </div>
+          </div>
+
+          <div class="objrow">
+            <div class="objhead">L.3 &mdash; Speed</div>
+            <div class="objcols">
+              <div><span class="ol">Learning</span>
+                <ul><li>Use mathematical and computational thinking to calculate the speed of objects in terms of distance traveled and time moving, using standard units of measurement.</li>
+                <li>Use qualitative observations and quantitative data to describe how an object's change in position occurs at different rates.</li>
+                <li>Represent data in graphical displays to reveal patterns in the speed of objects and use these patterns to predict future motion.</li>
+                <li>Argue from evidence that objects that move faster possess more kinetic energy than objects that move more slowly.</li>
+                <li>Construct an explanation based on evidence of the cause-and-effect relationship between forces applied to an object and changes in the object's kinetic energy, and predict changes in an object's motion based on changes in applied force.</li></ul></div>
+              <div><span class="ol">I can</span>
+                <ul><li>apply mathematical thinking to calculate the speed of objects using standard units of measurement.</li>
+                <li>describe how an object's change in position occurs at different rates.</li>
+                <li>model data to show patterns in the speed of objects and use these patterns to predict future motion.</li>
+                <li>cite evidence to explain how speed is related to the amount of kinetic energy of an object.</li>
+                <li>explain why an object's speed can change.</li></ul></div>
+            </div>
+          </div>
+
+          <div class="objrow">
+            <div class="objhead">L.4 &mdash; Energy and Collisions</div>
+            <div class="objcols">
+              <div><span class="ol">Learning</span>
+                <ul><li>Construct an explanation based on evidence and logical reasoning that the speed of an object depends on the energy of the object.</li>
+                <li>Analyze and interpret data to describe how the speeds of objects and masses of objects affect the amount of damage in collisions between objects.</li>
+                <li>Construct an explanation based on evidence and logical reasoning for the conservation of energy in a collision.</li>
+                <li>Predict the outcomes of collisions based on patterns in energy transfer and change between the interacting objects.</li>
+                <li>Use mathematical and computational thinking to organize data to reveal patterns in the mass, speed, and energy of objects using standard units.</li></ul></div>
+              <div><span class="ol">I can</span>
+                <ul><li>analyze and interpret data to describe how the speed and mass of objects relate to changes observed in a collision.</li>
+                <li>construct an explanation based on evidence and logical reasoning to describe energy transfer in a collision.</li>
+                <li>apply mathematical thinking to organize data to represent patterns related to mass, speed, and the energy of objects.</li></ul></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="blk">
+          <h4>Knowledge &amp; skills</h4>
+          <div class="objcols">
+            <div><span class="ol">Students will know</span>
+              <ul><li>The strength and direction of a push or a pull will affect an object's motion.</li>
+              <li>Friction is a force that works in the opposite direction of a moving object and causes objects to slow down.</li>
+              <li>All objects have energy. Kinetic energy is the energy of motion; potential energy is the energy of height or position.</li>
+              <li>There are different types of energy &mdash; kinetic, potential, chemical, thermal (heat), and chemical energy.</li>
+              <li>Energy is needed to do work.</li>
+              <li>Speed is the distance an object moves over a period of time. Speed = Distance / Time, S = meters/second.</li>
+              <li>Energy can be used to change an object's speed.</li></ul></div>
+            <div><span class="ol">Students will be able to</span>
+              <ul><li>Make observations and analyze data as they learn about different types of energy, e.g. potential vs. kinetic.</li>
+              <li>Interpret data to evaluate a designed solution that uses a push or pull to change the speed and direction of an object.</li>
+              <li>Examine the cause-and-effect relationships between forces applied to objects and changes in energy.</li>
+              <li>Develop questions about how energy changes when objects collide when force is applied to an object.</li>
+              <li>Determine which traits allow a cheetah to run faster than a cheetah. <span style="color:var(--ink-faint);">[reads this way in the district document &mdash; likely meant &ldquo;faster than another animal&rdquo;]</span></li>
+              <li>Investigate and predict how energy is transferred when two objects collide.</li></ul></div>
+          </div>
+        </div>
+
+        <div class="blk">
+          <h4>Misconceptions to watch for</h4>
+          <ul class="eq">
+            <li>Students may be confused about the interconnected relationships between force, motion and energy.</li>
+            <li>Students may not understand that an object in motion stays in motion unless acted upon by an unbalanced force.</li>
+            <li>Students will be challenged to understand how energy is conserved during a collision.</li>
+            <li>Students may need more support in understanding that the speed of an object is related to its energy.</li>
+          </ul>
+        </div>
+
+        <div class="blk">
+          <h4>Vertical alignment</h4>
+          <div class="objcols">
+            <div><span class="ol">Comes from (Grade 3)</span>
+              <ul><li><b>3-PS3-1</b> The faster a given object is moving, the more energy it possesses.</li>
+              <li><b>PS3.B</b> Conservation of Energy and Energy Transfer &mdash; energy can be transferred place-to-place by electrical currents, which can then be used locally to produce motion, sound, heat or light.</li>
+              <li><b>3-LS4-4</b> Make a claim about the merit of a solution to a problem caused when the environment changes.</li></ul></div>
+            <div><span class="ol">Builds toward (Middle School)</span>
+              <ul><li><b>MS-PS3-1</b> Construct and interpret graphical displays of data to describe the relationships of kinetic energy to the mass and speed of an object.</li>
+              <li><b>MS-PS3-3</b> Apply scientific principles to design, construct, and test a device that minimizes or maximizes thermal energy transfer.</li>
+              <li><b>MS-LS4-4</b> Construct an explanation based on evidence that describes how genetic variations of traits increase probability of surviving and reproducing.</li></ul></div>
+          </div>
+        </div>
+
+        <div class="blk">
+          <h4>Assessment blueprint <span style="text-transform:none; letter-spacing:0; color:var(--ink-faint);">&mdash; what the tasks ask students to do</span></h4>
+          <div class="chips">
+            <span class="chip">Brainstorm and generate questions</span><span class="chip">Write and identify terms</span>
+            <span class="chip">Read and circle</span><span class="chip">Create models and label</span>
+            <span class="chip">Write with evidence</span><span class="chip">Read, write and draw</span>
+            <span class="chip">Calculate speed</span><span class="chip">Graph and analyze data</span>
+            <span class="chip">Open-ended questions</span>
+          </div>
+          <div class="vocab" style="margin-top:.5rem;"><b>Formative item pages</b> <span>&mdash; Starting and Stopping SE 13&ndash;15, 26, 39, 45&ndash;47 · Energy and Motion SE 58&ndash;59, 74&ndash;75, 79, 85&ndash;87 · Speed SE 98&ndash;99, 103, 114, 129&ndash;131 · Energy and Collisions SE 141, 149, 165, 171&ndash;175.</span></div>
+        </div>
+
+        <div class="blk">
+          <h4>Vocabulary by week</h4>
+          <div class="vocab">
+            <b>Wk 1</b> <span>energy, force, friction, gravity, motion &middot; Spanish cognates: energía, fuerza, gravedad, resistencia</span><br>
+            <b>Wk 2</b> <span>resistance, work, chemical energy, energy, friction</span><br>
+            <b>Wk 3</b> <span>kinetic energy, potential energy, solar energy</span><br>
+            <b>Wk 4</b> <span>gravitational potential energy, thermal energy</span><br>
+            <b>Wk 5</b> <span>nuclear energy &middot; Spanish cognates: fuerza, force, speed</span><br>
+            <b>Wk 6</b> <span>Spanish cognate: masa, aceleración</span><br>
+            <b>Wk 7</b> <span>conservation of energy</span><br>
+            <b>Wk 8</b> <span>mass, speed, collision</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qcard" style="--qc:var(--q1);">
+      <div class="qhead">
+        <div class="qn">Extension block &middot; Mystery Science</div>
+        <div class="qt">Energy Transfer</div>
+        <div class="qd">Five lessons, each framed as a question. Assessments and answer keys are linked in the source document.</div>
+      </div>
+      <div class="qbody">
+        <div class="blk">
+          <h4>Lessons</h4>
+          <div class="lrow"><div class="lk">1.1</div><div class="lx"><div class="lt">Speed and Energy</div><div class="lq">&ldquo;How is your body similar to a car?&rdquo;</div></div></div>
+          <div class="lrow"><div class="lk">1.2</div><div class="lx"><div class="lt">Gravitational Energy, Speed and Collisions</div><div class="lq">&ldquo;What makes rollercoasters go so fast?&rdquo;</div></div></div>
+          <div class="lrow"><div class="lk">1.3</div><div class="lx"><div class="lt">Collisions and Energy Transfer</div><div class="lq">&ldquo;How can marbles save the world?&rdquo;</div></div></div>
+          <div class="lrow"><div class="lk">1.4</div><div class="lx"><div class="lt">Energy Transfer and Engineering</div><div class="lq">&ldquo;Could you knock down a building only using dominoes?&rdquo;</div></div></div>
+          <div class="lrow"><div class="lk">1.5</div><div class="lx"><div class="lt">Energy Transfer and Engineering</div><div class="lq">&ldquo;Could you build a chain reaction?&rdquo;</div></div></div>
+        </div>
+        <div class="blk">
+          <h4>Standards touched</h4>
+          <div class="chips"><span class="chip">4-PS3-1</span><span class="chip">4-PS3-3</span><span class="chip">4-PS3-4</span><span class="chip">3-5-ETS1-1</span><span class="chip">3-5-ETS1-2</span><span class="chip">3-5-ETS1-3</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUARTER 2 ============ -->
+  <section id="q2">
+    <div class="shead">
+      <div><h2>Quarter 2 &mdash; Energy Resources</h2><span class="cap">Energy transfer, fossil fuels, renewable sources, and the environmental cost of producing energy.</span></div>
+      <span class="count">46 days &middot; 4 concepts</span>
+    </div>
+
+    <div class="qcard" style="--qc:var(--q2);">
+      <div class="qhead">
+        <div class="qn">Unit 2 &middot; Science Tech Book</div>
+        <div class="qt">Energy Resources</div>
+        <div class="qd">Students brainstorm the production of energy with movement of matter, consider how energy powers remote-controlled vehicles and other devices, observe energy transferred as sound, light, heat and electricity, identify renewable versus non-renewable sources, and model how different fossil fuels form.</div>
+      </div>
+      <div class="qbody">
+        <div class="blk">
+          <h4>Concepts</h4>
+          <div class="lrow"><div class="lk">2.1</div><div class="lx"><div class="lt">Devices and Energy</div><div class="lq">&ldquo;What kinds of energy transfer must occur for light from the sun to power an electric car?&rdquo;</div><div class="ld">11 days</div></div></div>
+          <div class="lrow"><div class="lk">2.2</div><div class="lx"><div class="lt">About Fuels</div><div class="lq">&ldquo;How are fossil fuels formed and used?&rdquo;</div><div class="ld">12 days</div></div></div>
+          <div class="lrow"><div class="lk">2.3</div><div class="lx"><div class="lt">Renewable Energy Sources</div><div class="lq">&ldquo;What are the different ways we can use renewable energy to generate electricity?&rdquo;</div><div class="ld">12 days</div></div></div>
+          <div class="lrow"><div class="lk">2.4</div><div class="lx"><div class="lt">Energy and the Environment</div><div class="lq">&ldquo;How can you reduce the impact of energy production on the environment?&rdquo;</div><div class="ld">11 days</div></div></div>
+        </div>
+
+        <div class="blk">
+          <h4>NGSS standards</h4>
+          <div class="std"><span class="sc">4-PS3-2</span><span class="sd">Make observations to provide evidence that energy can be transferred from place to place by sound, light, heat, and electric currents.</span></div>
+          <div class="std"><span class="sc">4-PS3-4</span><span class="sd">Apply scientific ideas to design, test, and refine a device that converts energy from one form to another.</span></div>
+          <div class="std"><span class="sc">4-ESS3-1</span><span class="sd">Obtain and combine information to describe that energy and fuels are derived from natural resources and their uses affect the environment.</span></div>
+          <div class="std"><span class="sc">4-ESS3-2</span><span class="sd">Generate and compare multiple solutions to reduce the impacts of natural Earth processes on humans.</span></div>
+        </div>
+
+        <div class="blk">
+          <h4>Assessment</h4>
+          <div class="vocab"><b>District quarterly</b> <span>&mdash; Science Quarterly Assessment, <b>Mon Jan 25 – Fri Jan 29, 2027</b>. One-week district window after Quarter 2 ends (Grades 3&ndash;12). Test (Microsoft Form): <a href="https://script.google.com/macros/s/AKfycbzaH8DPeMv_D_ZfIlnMnEomCLmiOwIbIppQ0n9H9NZA0aMiyIgLeUE_vktQJ2Rw_81Yzw/exec?p=science-tests.html#t2" target="_blank" rel="noopener" data-hq-private="1" title="Private: opens only when signed in to the teachers' Google account">🔒 Energy Resources – Qtr. 2</a> · <a href="https://script.google.com/macros/s/AKfycbzaH8DPeMv_D_ZfIlnMnEomCLmiOwIbIppQ0n9H9NZA0aMiyIgLeUE_vktQJ2Rw_81Yzw/exec?p=science-tests.html#t2" target="_blank" rel="noopener" data-hq-private="1" title="Private: opens only when signed in to the teachers' Google account">🔒 modified version</a>.</span></div>
+          <div class="vocab" style="margin-top:.3rem;"><b>Performance task</b> <span>&mdash; Concept 2.4 Energy and Collisions (Discovery Education).</span></div>
+          <div class="vocab" style="margin-top:.3rem;"><b>Hands-on activities</b> <span>&mdash; Act. 7 Energy Transformations · Act. 14 Build an Energy Chain · Act. 10 About Fuels · Act. 12 and Act. 17 Renewable Energy Resources · Act. 9 Energy and the Environment.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUARTER 3 ============ -->
+  <section id="q3">
+    <div class="shead">
+      <div><h2>Quarter 3 &mdash; Earth's Changing Surface</h2><span class="cap">Erosion, canyons and deltas, mapping landforms, and volcanoes.</span></div>
+      <span class="count">45 days &middot; 4 concepts</span>
+    </div>
+
+    <div class="qcard" style="--qc:var(--q3);">
+      <div class="qhead">
+        <div class="qn">Unit 3 &middot; Science Tech Book</div>
+        <div class="qt">Earth's Changing Surface</div>
+        <div class="qd">Students examine the mechanisms that change Earth's surface over time; the cause-and-effect relationship between erosion, deposition and the formation of canyons, valleys and deltas; how maps and images model landforms and structures under the ocean; the distribution of volcanoes and their impact on humans; and finally examine maps of Iceland to predict the forces that shaped its geography.</div>
+      </div>
+      <div class="qbody">
+        <div class="blk">
+          <h4>Concepts</h4>
+          <div class="lrow"><div class="lk">3.1</div><div class="lx"><div class="lt">Breaking Down and Moving Rocks</div><div class="lq">&ldquo;How do wind, water, and weather erode the Earth's surface?&rdquo;</div><div class="ld">12 days</div></div></div>
+          <div class="lrow"><div class="lk">3.2</div><div class="lx"><div class="lt">Changing Landscapes</div><div class="lq">&ldquo;How are canyons formed?&rdquo;</div><div class="ld">12 days</div></div></div>
+          <div class="lrow"><div class="lk">3.3</div><div class="lx"><div class="lt">Mapping Landforms</div><div class="lq">&ldquo;How can maps be used to discover patterns in Earth's landscape features?&rdquo;</div><div class="ld">12 days</div></div></div>
+          <div class="lrow"><div class="lk">3.4</div><div class="lx"><div class="lt">Volcanoes</div><div class="lq">&ldquo;What precautions can people take to plan for changes to the landscape?&rdquo;</div><div class="ld">9 days</div></div></div>
+        </div>
+
+        <div class="blk">
+          <h4>NGSS standards</h4>
+          <div class="std"><span class="sc">4-ESS1-1</span><span class="sd">Identify evidence from patterns in rock formations and fossils in rock layers to support an explanation for changes in a landscape over time.</span></div>
+          <div class="std"><span class="sc">4-ESS2-1</span><span class="sd">Make observations and/or measurements to provide evidence of the effects of weathering or the rate of erosion by water, ice, wind, or vegetation.</span></div>
+          <div class="std"><span class="sc">4-ESS2-2</span><span class="sd">Analyze and interpret data from maps to describe patterns of Earth's features.</span></div>
+          <div class="std"><span class="sc">4-ESS3-2</span><span class="sd">Generate and compare multiple solutions to reduce the impacts of natural Earth processes on humans.</span></div>
+        </div>
+
+        <div class="blk">
+          <h4>Assessment</h4>
+          <div class="vocab"><b>District quarterly</b> <span>&mdash; Science Quarterly Assessment, <b>Mon Apr 5 – Fri Apr 9, 2027</b>. One-week district window after Quarter 3 ends (Grades 3&ndash;12). Test (Microsoft Form): <a href="https://script.google.com/macros/s/AKfycbzaH8DPeMv_D_ZfIlnMnEomCLmiOwIbIppQ0n9H9NZA0aMiyIgLeUE_vktQJ2Rw_81Yzw/exec?p=science-tests.html#t3" target="_blank" rel="noopener" data-hq-private="1" title="Private: opens only when signed in to the teachers' Google account">🔒 3rd MP Quarterly Assessment – Gr. 4</a> · <a href="https://script.google.com/macros/s/AKfycbzaH8DPeMv_D_ZfIlnMnEomCLmiOwIbIppQ0n9H9NZA0aMiyIgLeUE_vktQJ2Rw_81Yzw/exec?p=science-tests.html#t3" target="_blank" rel="noopener" data-hq-private="1" title="Private: opens only when signed in to the teachers' Google account">🔒 modified version</a>.</span></div>
+          <div class="vocab" style="margin-top:.3rem;"><b>Performance task</b> <span>&mdash; NGSS-based, with a Performance-Based Assessment per concept.</span></div>
+          <div class="vocab" style="margin-top:.3rem;"><b>Practice IAB testing</b> <span>&mdash; NGSS/IAB via TIDE Cambium test administration: try 5-ESS2-1, 5-ESS2-2, or 5-ESS3-2 A.</span></div>
+          <div class="vocab" style="margin-top:.3rem;"><b>Extension block</b> <span>&mdash; &ldquo;Surviving in Changing Environments&rdquo; unit.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUARTER 4 ============ -->
+  <section id="q4">
+    <div class="shead">
+      <div><h2>Quarter 4 &mdash; Earthquakes, then Senses and Survival</h2><span class="cap">The only quarter with two units: waves in action, then animal communication.</span></div>
+      <span class="count">2 units</span>
+    </div>
+
+    <div class="qcard" style="--qc:var(--q4);">
+      <div class="qhead">
+        <div class="qn">Unit 4a &middot; Science Tech Book</div>
+        <div class="qt">Earthquakes <span style="font-family:'Public Sans',sans-serif; font-size:.9rem; color:var(--ink-soft);">(Waves in Action)</span></div>
+        <div class="qd">Where earthquakes occur based on patterns in plate tectonics; patterns in rock formations explaining past earthquakes; which plate boundaries stay stable; the data and technologies used to predict earthquakes; how amplitude and wavelength affect seismic waves; how to build a seismometer and test it; and how to compare earthquake-preparedness plans by how well they reduce impact on humans.</div>
+      </div>
+      <div class="qbody">
+        <div class="blk">
+          <h4>Concepts</h4>
+          <div class="lrow"><div class="lk">4.1</div><div class="lx"><div class="lt">Earthquake Causes and Impacts</div><div class="lq">&ldquo;How are people and the landscape impacted by earthquakes?&rdquo;</div></div></div>
+          <div class="lrow"><div class="lk">4.2</div><div class="lx"><div class="lt">Earthquake Waves</div><div class="lq">&ldquo;How does energy travel during an earthquake?&rdquo;</div></div></div>
+          <div class="lrow"><div class="lk">4.3</div><div class="lx"><div class="lt">Reducing Earthquakes Impacts</div><div class="lq">&ldquo;What should I do to keep myself safe during and after an earthquake?&rdquo;</div></div></div>
+        </div>
+
+        <div class="blk">
+          <h4>NGSS standards</h4>
+          <div class="std"><span class="sc">4-ESS2-2</span><span class="sd">Analyze and interpret data from maps to describe patterns of Earth's features.</span></div>
+          <div class="std"><span class="sc">4-ESS3-2</span><span class="sd">Generate and compare multiple solutions to reduce the impacts of natural Earth processes on humans.</span></div>
+          <div class="std"><span class="sc">4-PS4-1</span><span class="sd">Develop a model of waves to describe patterns in terms of amplitude and wavelength, and that waves can cause objects to move.</span></div>
+          <div class="std"><span class="sc">3-5-ETS1-1</span><span class="sd">Define a simple design problem reflecting a need or a want that includes specified criteria for success and constraints on materials.</span></div>
+        </div>
+
+        <div class="blk">
+          <h4>Assessment</h4>
+          <div class="vocab"><b>District quarterly</b> <span>&mdash; Test (Microsoft Form): <a href="https://script.google.com/macros/s/AKfycbzaH8DPeMv_D_ZfIlnMnEomCLmiOwIbIppQ0n9H9NZA0aMiyIgLeUE_vktQJ2Rw_81Yzw/exec?p=science-tests.html#t4" target="_blank" rel="noopener" data-hq-private="1" title="Private: opens only when signed in to the teachers' Google account">🔒 Senses and Survival District Assessment – Unit 4</a> · <a href="https://script.google.com/macros/s/AKfycbzaH8DPeMv_D_ZfIlnMnEomCLmiOwIbIppQ0n9H9NZA0aMiyIgLeUE_vktQJ2Rw_81Yzw/exec?p=science-tests.html#t4" target="_blank" rel="noopener" data-hq-private="1" title="Private: opens only when signed in to the teachers' Google account">🔒 modified version</a>. No testing window has been announced for Quarter 4 yet.</span></div>
+          <div class="vocab" style="margin-top:.3rem;"><b>Performance-based tests</b> <span>&mdash; one per concept (4.1 covering 4-ESS2-2 and 4-ESS3-2; 4.2 covering 4-PS4-1, 3-5-ETS1-1, 3-5-ETS1-2; 4.3 covering 4-ESS3-2 and 3-5-ETS1-1).</span></div>
+          <div class="vocab" style="margin-top:.3rem;"><b>NGSS/IAB</b> <span>&mdash; TIDE Cambium test administration: 4-ESS3-2 A (stand-alone), 4-ESS1-1 (stand-alone question), 5-ESS1-2 A (cluster), 5-PS1-2 A (stand-alone) or 5-PS1-2 B (cluster).</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qcard" style="--qc:var(--q4);">
+      <div class="qhead">
+        <div class="qn">Unit 4b &middot; Science Tech Book</div>
+        <div class="qt">Senses and Survival <span style="font-family:'Public Sans',sans-serif; font-size:.9rem; color:var(--ink-soft);">(Animal Communication)</span></div>
+        <div class="qd">Students learn the process of adaptations that allow organisms to survive in their environments; that adaptations occur over a long period of time; the difference between structural and behavioral adaptations; how animals receive, transmit and process sensory information through the nervous system; that electromagnetic radiation carries energy so light can be seen as a wave; and the history of communication and advances in communication.</div>
+      </div>
+      <div class="qbody">
+        <div class="blk">
+          <h4>Concepts</h4>
+          <div class="vocab" style="color:var(--ink-faint); font-style:italic;">Not yet read &mdash; the concept-by-concept list for this unit sits further into the 4-page Scope &amp; Sequence than this pass went. The unit overview above is verbatim from the document.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="folder">
+    <h3>Where the material is</h3>
+    <div class="fl">
+      <a href="https://bridgeportedunet.sharepoint.com/sites/CurriculumWarehouse/Curriculum/Science/K-6%20Science%20Curriculum%20SY2025-2026/Grade%204/Gr.%204%20Science%20-%20Quarter%201" target="_blank" rel="noopener"><span class="arw">&rarr;</span> Quarter 1 &mdash; Scope &amp; Sequence, Unit Plan, Model Lesson, IntelPrep, slide deck</a>
+      <a href="https://bridgeportedunet.sharepoint.com/sites/CurriculumWarehouse/Curriculum/Science/K-6%20Science%20Curriculum%20SY2025-2026/Grade%204/Gr.%204%20Science%20-%20Quarter%202/4th%20Grade%20-%202nd%20Qtr%20Science" target="_blank" rel="noopener"><span class="arw">&rarr;</span> Quarter 2 &mdash; Scope &amp; Sequence, Unit Plan, pacing calendar, IntelPrep <span style="color:var(--ink-faint);">(one folder deeper)</span></a>
+      <a href="https://bridgeportedunet.sharepoint.com/sites/CurriculumWarehouse/Curriculum/Science/K-6%20Science%20Curriculum%20SY2025-2026/Grade%204/Gr.%204%20Science%20-%203rd%20Quarter" target="_blank" rel="noopener"><span class="arw">&rarr;</span> Quarter 3 &mdash; Scope &amp; Sequence, Unit Plan, pacing calendar</a>
+      <a href="https://bridgeportedunet.sharepoint.com/sites/CurriculumWarehouse/Curriculum/Science/K-6%20Science%20Curriculum%20SY2025-2026/Grade%204/Gr.%204%20Science%20-%204th%20Quarter" target="_blank" rel="noopener"><span class="arw">&rarr;</span> Quarter 4 &mdash; Scope &amp; Sequence, Unit Plan, pacing calendar</a>
+      <a href="https://bridgeportedunet.sharepoint.com/sites/CurriculumWarehouse/Curriculum/Science" target="_blank" rel="noopener"><span class="arw">&rarr;</span> Science folder &mdash; all grades, plus K&ndash;12 Unit Assessments</a>
+    </div>
+  </div>
+
+  <p class="foot"><b>What this is.</b> Every unit title, concept, guiding question, day count and NGSS code above is read directly from the district's four Grade 4 Science Scope &amp; Sequence documents (K&ndash;6 Science Curriculum SY2025-2026 &rarr; Grade 4). Read Oct 7, 2026.</p>
+  <p class="foot" style="margin-top:.5rem;"><b>What's not here yet.</b> The Unit Plans, Model Lessons, IntelPrep documents, pacing calendars and the Q1 slide deck exist in the warehouse but have not been read into this page. Quarter 1 is the only quarter whose weekly vocabulary list was captured. Quarter 4's Senses and Survival concept list is still unread. And there is no SY 2026&ndash;27 Science folder &mdash; if the district posts one, this page needs re-checking against it.</p>
+</div>
+</body>
+</html>

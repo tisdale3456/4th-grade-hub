@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More District Files</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+  :root{
+    --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+    --ink:#23252C; --ink-soft:#565A64; --ink-faint:#8B8E97;
+    --line:#E4DFD3; --line-soft:#EEEAE0;
+    --lit:#46579E; --lit-tint:#E8EAF4;
+    --maxw:860px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+      --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+      --line:#3A392F; --line-soft:#312F27;
+      --lit:#8C9AD8; --lit-tint:#262A3A;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+    --line:#3A392F; --line-soft:#312F27;
+    --lit:#8C9AD8; --lit-tint:#262A3A;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.6rem,5vw,3.4rem) clamp(1rem,4vw,2rem) 4rem;}
+  h1,h2,h3,h4{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance;}
+  a{color:var(--lit);}
+  .kicker{display:flex; align-items:center; gap:.6rem; color:var(--lit); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.16em; text-transform:uppercase;}
+  .kicker a{color:var(--lit); text-decoration:none;}
+  .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--lit);}
+  h1{font-size:clamp(2.2rem,7vw,3.6rem); line-height:1.02; margin:.45rem 0 .6rem; letter-spacing:-.02em;}
+  .toc{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:.8rem 1.1rem; margin:1.2rem 0 2rem;}
+  .toc b{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); font-weight:500;}
+  .toc ol{margin:.4rem 0 0; padding-left:1.2rem;}
+  .toc li{margin:.15rem 0;}
+  h2{font-size:1.6rem; margin:2.4rem 0 .6rem; padding-top:1rem; border-top:1px solid var(--line);}
+  h3{font-size:1.2rem; margin:1.6rem 0 .4rem; color:var(--lit);}
+  p{margin:.5rem 0; color:var(--ink);}
+  p > b:first-child{color:var(--ink);}
+  ul{margin:.3rem 0 .8rem; padding-left:1.2rem;}
+  li{margin:.22rem 0;}
+  code{font-family:"IBM Plex Mono",monospace; font-size:.85em; background:var(--lit-tint); padding:.05rem .3rem; border-radius:4px;}
+  hr{border:0; height:0; margin:1rem 0;}
+  .tw{overflow-x:auto; margin:.6rem 0 1rem;}
+  table{border-collapse:collapse; width:100%; background:var(--surface); border:1px solid var(--line); border-radius:10px; font-size:.92rem;}
+  th,td{text-align:left; padding:.5rem .7rem; border-bottom:1px solid var(--line-soft); vertical-align:top;}
+  th{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint); font-weight:500;}
+  .foot{border-top:1px solid var(--line); margin-top:2.6rem; padding-top:1.2rem; font-size:.82rem; color:var(--ink-faint);}
+  </style>
+<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<script>
+(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
+    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
+    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{color:var(--ink,#23221e);}
+  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{font-size:14px; line-height:1;}
+  @media print{.hq-theme{display:none;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
+  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  var cur=saved(), b=document.createElement('button');
+  b.type='button'; b.className='hq-theme';
+  function show(){
+    var nx=MODES[(MODES.indexOf(cur)+1)%3];
+    b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[cur]+'</span>'+NAME[cur];
+    b.setAttribute('aria-label', 'Color theme: '+NAME[cur]+(cur==='auto'?' (follows your computer)':'')+'. Click for '+NAME[nx]+'.');
+    b.title=b.getAttribute('aria-label');
+  }
+  b.addEventListener('click', function(){
+    cur=MODES[(MODES.indexOf(cur)+1)%3];
+    try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
+    apply(cur); show();
+  });
+  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
+  show(); document.body.appendChild(b);
+});
+</script>
+<!-- hq-theme-switch:end -->
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker"><span class="dot"></span><span><a href="index.html">4th Grade Hub</a> · More files</span></div>
+  <h1>More District Files</h1>
+  <p>Files that are not on the other pages. PDFs open in a new tab; Word and PowerPoint files download.</p>
+  <h2>Math</h2>
+  <p>Modules 19–21 are not in the hub&#x27;s lesson list, so the whole books are here.</p>
+  <div class="tw"><table><thead><tr><th>File</th><th>Type</th><th>Size</th></tr></thead><tbody>
+  <tr><td><a href="https://drive.google.com/file/d/1l1piHhzppdLroZVRM8_CJbQ1_quQfQVA/view" target="_blank" rel="noopener">Student Edition, Modules 19–21</a></td><td>PDF</td><td>7.0 MB</td></tr>
+  <tr><td><a href="https://drive.google.com/file/d/1SfgFE5IAIFnF0osuqtpuy4iCxhOhGeVJ/view" target="_blank" rel="noopener">Teacher Edition, Modules 19–21</a></td><td>PDF</td><td>30.5 MB</td></tr>
+  </tbody></table></div>
+  <h2>Smarter Balanced, official documents</h2>
+  <p>What each interim test covers, from Smarter Balanced.</p>
+  <div class="tw"><table><thead><tr><th>File</th><th>Type</th><th>Size</th></tr></thead><tbody>
+  <tr><td><a href="https://drive.google.com/file/d/1eh7FrNLxQU_-8TxIuFb-i2vXIbTD7AWv/view" target="_blank" rel="noopener">Reading and writing: full interim test blueprint (ICA)</a></td><td>PDF</td><td>0.4 MB</td></tr>
+  <tr><td><a href="https://drive.google.com/file/d/1dVRmSe6MbuSlNGGQoMwnMe3LM4EL7vk6/view" target="_blank" rel="noopener">Reading and writing: block blueprint (IAB)</a></td><td>PDF</td><td>0.6 MB</td></tr>
+  <tr><td><a href="https://drive.google.com/file/d/1oPCGTsDeMuj2XaqqUjrq9XC4Oil7KC2r/view" target="_blank" rel="noopener">Reading and writing: focused block blueprint (FIAB)</a></td><td>PDF</td><td>1.6 MB</td></tr>
+  <tr><td><a href="https://drive.google.com/file/d/1ucRrZOcmKLQOGraFeTkZqw7DQkf05nAs/view" target="_blank" rel="noopener">Math: full interim test blueprint (ICA)</a></td><td>PDF</td><td>0.8 MB</td></tr>
+  <tr><td><a href="https://drive.google.com/file/d/1W2xEeg5b0tGR8j3zqRHOAaYYwOXrGh-L/view" target="_blank" rel="noopener">Math: block blueprint (IAB)</a></td><td>PDF</td><td>2.1 MB</td></tr>
+  <tr><td><a href="https://drive.google.com/file/d/1akeTHloL0sFVpVKAefcEaQvd_jz4vErh/view" target="_blank" rel="noopener">Math: focused block blueprint (FIAB)</a></td><td>PDF</td><td>0.8 MB</td></tr>
+  <tr><td><a href="https://drive.google.com/file/d/1In-rukNcS1P13IIILhWacZdV2iljC5od/view" target="_blank" rel="noopener">How to make an answer key in the item portal</a></td><td>PDF</td><td>0.3 MB</td></tr>
+  </tbody></table></div>
+  <h2>Science, Quarter 1</h2>
+  <p>The district&#x27;s own Word and PowerPoint files.</p>
+  <div class="tw"><table><thead><tr><th>File</th><th>Type</th><th>Size</th></tr></thead><tbody>
+  <tr><td><a href="https://drive.google.com/file/d/1pYA14hTFshhUe2VfjN_STN5oHHxXuYbi/view" download>Unit plan</a></td><td>Word</td><td>0.7 MB</td></tr>
+  <tr><td><a href="https://drive.google.com/file/d/1hH--CZaAyIW34wewb_PqU81-WjmRYP27/view" download>Scope and sequence</a></td><td>Word</td><td>0.4 MB</td></tr>
+  <tr><td><a href="https://drive.google.com/file/d/1o8L5YXcRrFxXiXAo0ZCVGAQ5suzynTpt/view" download>Intellectual prep document</a></td><td>Word</td><td>1.1 MB</td></tr>
+  <tr><td><a href="https://drive.google.com/file/d/17sbMUOQQQ6n4qK89oGBJnnIJfeGb1YbT/view" download>Model lesson 1</a></td><td>Word</td><td>0.1 MB</td></tr>
+  <tr><td><a href="https://drive.google.com/file/d/1F63UKlJPUeSFhcURAsex52OpVpqwTsQd/view" download>Slide deck</a></td><td>PowerPoint</td><td>4.4 MB</td></tr>
+  </tbody></table></div>
+  <p class="foot">From the district, HMH and Smarter Balanced.</p>
+</div>
+</body>
+</html>

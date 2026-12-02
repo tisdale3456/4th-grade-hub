@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 4 Social Studies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+  :root{
+    --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+    --ink:#23252C; --ink-soft:#565A64; --ink-faint:#8B8E97;
+    --line:#E4DFD3; --line-soft:#EEEAE0;
+    --brand:#A9761F; --on-brand:#FFFFFF;
+    --u1:#46579E; --u2:#A9761F; --u3:#BC5A38;
+    --draft:#BC5A38; --warn:#A9761F;
+    --shadow:0 1px 2px rgba(35,37,44,.04), 0 6px 20px rgba(35,37,44,.05);
+    --maxw:1000px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+      --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+      --line:#3A392F; --line-soft:#312F27;
+      --brand:#D6A94F; --on-brand:#2A1F0A;
+      --u1:#8C9AD8; --u2:#D6A94F; --u3:#E38A65;
+      --draft:#E38A65; --warn:#D6A94F;
+      --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#D6A94F; --on-brand:#2A1F0A;
+    --u1:#8C9AD8; --u2:#D6A94F; --u3:#E38A65;
+    --draft:#E38A65; --warn:#D6A94F;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.4rem,4vw,3.2rem) clamp(1.1rem,4vw,2rem) 4rem;}
+  h1,h2,h3,h4{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance; margin:0;}
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline; text-underline-offset:3px;}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:4px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+  .mast{border-bottom:1px solid var(--line); padding-bottom:1.4rem; margin-bottom:1.6rem;}
+  .mast .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;}
+  .mast .kicker .dot{width:6px; height:6px; border-radius:50%; background:var(--brand);}
+  .mast h1{font-size:clamp(2.2rem,6vw,3.5rem); line-height:1.02; margin:.45rem 0 .25rem; letter-spacing:-.01em;}
+  .mast .sub{font-size:1.02rem; color:var(--ink-soft); max-width:64ch;}
+  .mast .meta{display:flex; flex-wrap:wrap; gap:.5rem .9rem; margin-top:1rem; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-faint);}
+  .mast .meta b{color:var(--ink-soft); font-weight:500;}
+
+  .draftbar{display:flex; align-items:flex-start; gap:.6rem; background:color-mix(in srgb,var(--draft) 12%,var(--surface)); border:1px solid color-mix(in srgb,var(--draft) 35%,transparent); border-radius:12px; padding:.8rem 1.1rem; margin-bottom:1.2rem; font-size:.88rem; color:var(--ink-soft); line-height:1.55;}
+  .draftbar .lbl{color:var(--draft); font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; flex:none;}
+  .draftbar ul{margin:.4rem 0 0; padding-left:1.1rem;}
+  .draftbar li{margin-bottom:.2rem;}
+  .draftbar li b{color:var(--ink);}
+
+  section{margin-bottom:3rem;}
+  .shead{display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1.2rem; padding-bottom:.6rem; border-bottom:1px solid var(--line);}
+  .shead h2{font-size:1.6rem;}
+  .shead .cap{color:var(--ink-soft); font-size:.9rem; max-width:56ch;}
+  .count{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-faint);}
+
+  .ugrid{display:grid; grid-template-columns:repeat(3,1fr); gap:.9rem;}
+  .ucard{background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); overflow:hidden; border-top:3px solid var(--uc);}
+  .ucard .top{padding:.9rem 1.1rem; border-bottom:1px solid var(--line-soft);}
+  .ucard .top .un{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--uc); font-weight:500;}
+  .ucard .top .ut{font-family:"Fraunces",serif; font-size:1.2rem; color:var(--ink); margin-top:.2rem;}
+  .ucard .top .ud{font-size:12px; color:var(--ink-faint); font-family:"IBM Plex Mono",monospace; margin-top:.3rem;}
+  .ucard .body{padding:.8rem 1.1rem 1rem;}
+  .ucard .body ol{margin:0; padding-left:1.1rem; font-size:.86rem; color:var(--ink-soft); line-height:1.6;}
+  .ucard .body ol li{margin-bottom:.15rem;}
+  .ucard .body .stdct{margin-top:.5rem; font-family:"IBM Plex Mono",monospace; font-size:10.5px; color:var(--ink-faint);}
+
+  table{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+  thead th{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); text-align:left; font-weight:500; padding:.6rem .85rem; border-bottom:1px solid var(--line);}
+  td{padding:.65rem .85rem; border-bottom:1px solid var(--line-soft); vertical-align:top; font-size:.88rem;}
+  tr:last-child td{border-bottom:none;}
+  .mo{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink); white-space:nowrap; font-weight:500; width:6rem;}
+  .un{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.04em; text-transform:uppercase; padding:.1rem .4rem; border-radius:5px; border:1px solid var(--uc); color:var(--uc); white-space:nowrap;}
+  .chk{font-size:.78rem; color:var(--ink-faint); font-style:italic;}
+
+  /* ---- unit deep-dive ---- */
+  .udeep{border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); margin-bottom:1.4rem;}
+  .udeep .uhead{background:color-mix(in srgb,var(--uc) 10%,var(--surface)); border-bottom:1px solid color-mix(in srgb,var(--uc) 28%,var(--line)); padding:1rem 1.3rem;}
+  .udeep .uhead .un{border-color:var(--uc); color:var(--uc);}
+  .udeep .uhead h3{font-size:1.35rem; margin-top:.25rem;}
+  .udeep .uhead .ud2{font-size:.86rem; color:var(--ink-soft); margin-top:.3rem;}
+  .udeep .ubody{padding:1.1rem 1.3rem 1.3rem; background:var(--surface-2);}
+  .udeep .ublock{margin-bottom:1.3rem;}
+  .udeep .ublock:last-child{margin-bottom:0;}
+  .udeep .ublock h4{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:.6rem;}
+
+  .stditem{display:flex; gap:.7rem; padding:.4rem 0; border-bottom:1px solid var(--line-soft); font-size:.84rem;}
+  .stditem:last-child{border-bottom:none;}
+  .stditem .sc{flex:none; width:6.2rem; font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--uc); font-weight:500;}
+  .stditem .sd{color:var(--ink-soft); line-height:1.5;}
+
+  .eqlist{margin:0; padding-left:1.2rem; font-size:.9rem; color:var(--ink-soft); line-height:1.7;}
+  .eqlist li{margin-bottom:.2rem;}
+  .eqcut{color:var(--ink-faint); font-style:italic;}
+
+  .tlist{display:flex; flex-direction:column;}
+  .titem{display:flex; gap:.85rem; padding:.85rem 0; border-bottom:1px solid var(--line-soft);}
+  .titem:last-child{border-bottom:none;}
+  .titem .tk{flex:none; width:1.9rem; height:1.9rem; margin-top:.1rem; border-radius:7px; display:grid; place-items:center; font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:500; color:var(--uc); background:color-mix(in srgb,var(--uc) 13%,var(--surface)); border:1px solid color-mix(in srgb,var(--uc) 26%,transparent);}
+  .titem .tx{flex:1; min-width:0; display:flex; flex-direction:column; gap:.35rem;}
+  .titem .tt{font-size:.95rem; color:var(--ink); font-weight:500;}
+  .titem .tstd{font-family:"IBM Plex Mono",monospace; font-size:10.5px; color:var(--ink-faint);}
+  .titem .tobj{font-size:.82rem; color:var(--ink-soft); line-height:1.5;}
+  .titem .tres{display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.15rem;}
+  .res{font-family:"IBM Plex Mono",monospace; font-size:10.5px; padding:.22rem .55rem; border-radius:6px; background:var(--surface); border:1px dashed var(--line); color:var(--ink-faint);}
+
+  .vocgrid{display:grid; grid-template-columns:1fr; gap:.55rem;}
+  .vocrow{font-size:.83rem; line-height:1.6;}
+  .vocrow b{color:var(--ink); font-weight:500;}
+  .vocrow span{color:var(--ink-soft);}
+
+  .aplan{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.7rem;}
+  .acard{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:.7rem .85rem;}
+  .acard h5{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--uc); margin:0 0 .35rem;}
+  .acard p{font-size:.8rem; color:var(--ink-soft); margin:0; line-height:1.5;}
+
+  .u3empty{background:color-mix(in srgb,var(--u3) 8%,var(--surface-2)); border:1px dashed color-mix(in srgb,var(--u3) 40%,var(--line)); border-radius:10px; padding:.9rem 1.1rem; font-size:.86rem; color:var(--ink-soft); line-height:1.6;}
+  .u3empty b{color:var(--u3);}
+
+  .folder{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.3rem; margin-top:2.2rem; box-shadow:var(--shadow);}
+  .folder h3{font-size:1.05rem; margin-bottom:.6rem;}
+  .fl{display:flex; flex-direction:column;}
+  .fl a{display:flex; align-items:baseline; gap:.5rem; padding:.55rem .2rem; border-bottom:1px solid var(--line-soft); font-size:.9rem;}
+  .fl a:last-child{border-bottom:none;}
+  .fl a .arw{color:var(--ink-faint); font-family:"IBM Plex Mono",monospace; font-size:11px;}
+
+  .foot{border-top:1px solid var(--line); margin-top:1.6rem; padding-top:1.3rem; font-size:.82rem; color:var(--ink-faint); line-height:1.6; max-width:78ch;}
+  .foot b{color:var(--ink-soft); font-weight:500;}
+
+  @media (max-width:760px){
+    .ugrid{grid-template-columns:1fr;}
+    .stditem{flex-direction:column; gap:.15rem;}
+    .titem{flex-direction:column;}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .mast{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;}
+    @keyframes rise{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  }
+  </style>
+<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<script>
+(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
+    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
+    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{color:var(--ink,#23221e);}
+  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{font-size:14px; line-height:1;}
+  @media print{.hq-theme{display:none;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
+  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  var cur=saved(), b=document.createElement('button');
+  b.type='button'; b.className='hq-theme';
+  function show(){
+    var nx=MODES[(MODES.indexOf(cur)+1)%3];
+    b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[cur]+'</span>'+NAME[cur];
+    b.setAttribute('aria-label', 'Color theme: '+NAME[cur]+(cur==='auto'?' (follows your computer)':'')+'. Click for '+NAME[nx]+'.');
+    b.title=b.getAttribute('aria-label');
+  }
+  b.addEventListener('click', function(){
+    cur=MODES[(MODES.indexOf(cur)+1)%3];
+    try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
+    apply(cur); show();
+  });
+  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
+  show(); document.body.appendChild(b);
+});
+</script>
+<!-- hq-theme-switch:end -->
+</head>
+<body>
+<div class="wrap">
+  <h2 class="sr-only">Grade 4 Social Studies year at a glance, read from the district's current Grade 4 Social Studies planning folder and its Unit Planning Organizers for Units 1 and 2.</h2>
+
+  <header class="mast">
+    <div class="kicker"><span class="dot"></span> Bridgeport Public Schools · Social Studies</div>
+    <h1>Social Studies</h1>
+    <p class="sub">The Grade 4 year, unit by unit &mdash; standards, essential questions, topic-by-topic objectives and real teaching resources, pulled from the district's own Unit Planning Organizers.</p>
+    <div class="meta">
+      <span><b>Units</b> 3 across the year</span>
+      <span><b>Source</b> Grade 4 Social Studies folder (Pacing Calendar + Unit Planning Organizers), SY 2026&ndash;27</span>
+    </div>
+  </header>
+
+  <div class="draftbar">
+    <span class="lbl">Read carefully</span>
+    <div>
+      This page is built from the district's newest per-grade planning folder (Curriculum Warehouse &rarr; Social Studies &rarr; SY&#8209;2026&#8209;27 &rarr; Grade 4 Social Studies), which is deeper and more current than the older K&ndash;12 "Social Studies Curriculum Maps.xlsx" this page used to cite &mdash; that older file is still the only source with month-level pacing, so it's kept for the calendar below, but it's stamped <b style="color:var(--draft);">DRAFT</b>. A few honest gaps in the newer folder itself, carried through rather than papered over:
+      <ul>
+        <li><b>Unit 3 has no Unit Planning Organizer yet</b> &mdash; only a 3-standard row in the Pacing Calendar, whose activity list is a copy of Unit 1's, unedited.</li>
+        <li>The "Standardized Assessment Correlations (Unit Assessment, IAB)" field is blank in both Unit 1's and Unit 2's organizer.</li>
+        <li>Unit 2's fourth essential question ends mid-sentence in the source document itself.</li>
+        <li>The Pacing Calendar puts Unit 2 in "Quarter 2&ndash;3" and Unit 3 in "Quarter 3" &mdash; an overlap in the district's own document, not resolved here.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ UNITS OVERVIEW ============ -->
+  <section id="units">
+    <div class="shead">
+      <div><h2>The three units</h2><span class="cap">Quarters per the current Pacing Calendar; month breakdown below per the older K&ndash;12 map (topic counts agree between the two for Units 1&ndash;2).</span></div>
+      <span class="count">Sep &ndash; Jun</span>
+    </div>
+    <div class="ugrid">
+      <div class="ucard" style="--uc:var(--u1);">
+        <div class="top">
+          <div class="un">Unit 1 &middot; Quarter 1</div>
+          <div class="ut">Understanding Regions</div>
+          <div class="ud">4 topics</div>
+        </div>
+        <div class="body">
+          <ol>
+            <li>Topics 1&ndash;2 &mdash; September</li>
+            <li>Topics 3&ndash;4 &mdash; October</li>
+          </ol>
+          <div class="stdct">8 priority standards &middot; full Planning Organizer</div>
+        </div>
+      </div>
+      <div class="ucard" style="--uc:var(--u2);">
+        <div class="top">
+          <div class="un">Unit 2 &middot; Quarter 2&ndash;3</div>
+          <div class="ut">Location, Place, and Movement</div>
+          <div class="ud">6 topics</div>
+        </div>
+        <div class="body">
+          <ol>
+            <li>Topic 1 &mdash; November</li>
+            <li>Topic 2 &mdash; December</li>
+            <li>Topics 3&ndash;4 &mdash; January</li>
+            <li>Topics 5&ndash;6 &mdash; February</li>
+          </ol>
+          <div class="stdct">7 priority standards &middot; full Planning Organizer</div>
+        </div>
+      </div>
+      <div class="ucard" style="--uc:var(--u3);">
+        <div class="top">
+          <div class="un">Unit 3 &middot; Quarter 3</div>
+          <div class="ut">Regional Interdependence</div>
+          <div class="ud">Topics not yet planned</div>
+        </div>
+        <div class="body">
+          <ol>
+            <li>Topics 1&ndash;2 &mdash; March <span style="color:var(--ink-faint);">(month source: older map)</span></li>
+            <li>Topic 3 &mdash; April</li>
+            <li>Topic 4 &mdash; May</li>
+            <li>Topic 5 &mdash; June</li>
+          </ol>
+          <div class="stdct">3 priority standards &middot; no Planning Organizer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UNIT 1 DEEP DIVE ============ -->
+  <section id="unit1">
+    <div class="shead">
+      <div><h2>Unit 1, in full</h2><span class="cap">Everything in the district's Unit Planning Organizer for Unit 1 &mdash; standards, essential questions, all four topics, vocabulary, and how it's assessed.</span></div>
+    </div>
+    <div class="udeep" style="--uc:var(--u1);">
+      <div class="uhead">
+        <span class="un">Unit 1</span>
+        <h3>Understanding Regions</h3>
+        <div class="ud2">Grade 4 &middot; Quarter 1 &middot; Social Studies</div>
+      </div>
+      <div class="ubody">
+
+        <div class="ublock">
+          <h4>Priority standards</h4>
+          <div class="stditem"><span class="sc">4.Geo.1.a</span><span class="sd">Demonstrate spatial awareness by creating maps to illustrate regions within or extending beyond the political boundaries of the United States, each with different characteristics.</span></div>
+          <div class="stditem"><span class="sc">4.Geo.2.a</span><span class="sd">Explain the relationship between natural resources and human settlement in U.S. regions using maps, photographs, and other representations (e.g., Great Lakes, Connecticut River Valley, Mississippi River Delta, Pacific Northwest).</span></div>
+          <div class="stditem"><span class="sc">4.Geo.2.b</span><span class="sd">Use historical maps and other visual representations to explain how environmental characteristics of a U.S. region change over time (e.g., population centers, built environment, dams, national parks, ports, military bases).</span></div>
+          <div class="stditem"><span class="sc">4.Geo.3.a</span><span class="sd">Use state and regional maps to describe cultural and environmental characteristics of regions (e.g., state capitals, heritage sites, national monuments).</span></div>
+          <div class="stditem"><span class="sc">4.Geo.9.a</span><span class="sd">Analyze how catastrophic environmental and economic events have caused migration within and among regions of the United States (e.g., hurricanes, land erosion, wildfire, unemployment, famine).</span></div>
+          <div class="stditem"><span class="sc">4.Geo.10.a</span><span class="sd">Explain how and why environmental characteristics vary among regions in the United States and North America (e.g., coastal zone, forest, grassland, tundra, desert).</span></div>
+          <div class="stditem"><span class="sc">4.Geo.12.a</span><span class="sd">Explain how individuals and groups prepare for and respond to natural and human-made disasters (e.g., levees, building codes, erosion and settlement control, wildlife crossings).</span></div>
+          <div class="stditem"><span class="sc">4.Geo.12.b</span><span class="sd">Explain how individuals and groups adapt to climate change based on the unique characteristics of their region (e.g., longer growing seasons, water storage, conservation, FEMA).</span></div>
+        </div>
+
+        <div class="ublock">
+          <h4>Supporting standards</h4>
+          <div class="stditem"><span class="sc">4.Inq.1.a</span><span class="sd">Explain why compelling questions about a U.S. region are important to others (e.g., peers, adults).</span></div>
+          <div class="stditem"><span class="sc">4.Inq.1.b</span><span class="sd">Explain how supporting questions help answer compelling questions in an inquiry about a U.S. region.</span></div>
+          <div class="stditem"><span class="sc">4.Inq.2.a</span><span class="sd">Apply disciplinary knowledge and practices to demonstrate an understanding of U.S. geography content.</span></div>
+          <div class="stditem"><span class="sc">4.Inq.3.a</span><span class="sd">Gather relevant information from multiple sources about an event or issue in a U.S. region.</span></div>
+          <div class="stditem"><span class="sc">4.Inq.3.c</span><span class="sd">Use evidence to develop claims in response to a compelling question, related to the geography of a U.S. region.</span></div>
+          <div class="stditem"><span class="sc">4.Inq.4.a</span><span class="sd">Construct arguments using claims and evidence from multiple sources about a U.S. region.</span></div>
+          <div class="stditem"><span class="sc">4.Inq.4.b</span><span class="sd">Construct explanations using reasoning, correct sequence, examples, and details with relevant information and data.</span></div>
+        </div>
+
+        <div class="ublock">
+          <h4>Essential questions (student-friendly language)</h4>
+          <ul class="eqlist">
+            <li>How have geographic features and groups of people created and defined regions across the United States?</li>
+            <li>How have humans and physical geography transformed regions?</li>
+            <li>How do individuals and groups of people prepare for and adapt to various changes within different regions?</li>
+          </ul>
+        </div>
+
+        <div class="ublock">
+          <h4>Topics 1&ndash;4</h4>
+          <div class="tlist">
+            <div class="titem">
+              <div class="tk">1</div>
+              <div class="tx">
+                <div class="tt">Understanding How Different People Settle in Different U.S. Regions</div>
+                <div class="tstd">CCSS 4.Geo.1.a &middot; 4.Geo.2.a</div>
+                <div class="tobj">Students will: name and identify U.S. regions and states; read map keys and locate points using latitude/longitude; read and interpret physical, climate, and population maps; demonstrate spatial awareness by creating maps; explain the relationship between natural resources and human settlement using maps, photographs, and primary resources.</div>
+                <div class="tres"><span class="res">Unit Plan 1: Our State and Its Regions</span><span class="res">50+ Reading a Map worksheets (Wayground)</span><span class="res">Geography Resources (Education.com)</span><span class="res">All Fifty U.S. States (FactMonster)</span><span class="res">Geography Guide</span><span class="res">U.S. states &amp; territories (Nat Geo Kids)</span></div>
+              </div>
+            </div>
+            <div class="titem">
+              <div class="tk">2</div>
+              <div class="tx">
+                <div class="tt">Environmental Characteristics of Regions</div>
+                <div class="tstd">CCSS 4.Geo.2.b &middot; 4.Geo.3.a</div>
+                <div class="tobj">Students will: use historical maps and other visual representations to explain how environmental characteristics of a region change over time; use state and regional maps to describe cultural and environmental characteristics of a region.</div>
+                <div class="tres"><span class="res">Regions of the United States (Smithsonian Learning Lab)</span><span class="res">Energy Kids (U.S. EIA)</span></div>
+              </div>
+            </div>
+            <div class="titem">
+              <div class="tk">3</div>
+              <div class="tx">
+                <div class="tt">How the Environment Affects Where and How People Live in the U.S.</div>
+                <div class="tstd">CCSS 4.Geo.9.a &middot; 4.Geo.10.a &middot; 4.Geo.12.a</div>
+                <div class="tobj">Students will: use graphs and other sources to analyze how catastrophic environmental and economic events cause migration; explain how and why environmental characteristics vary among U.S. regions; identify direct and long-term effects of specific catastrophic events; explain how individuals and groups prepare for and respond to natural and human-made disasters.</div>
+                <div class="tres"><span class="res">Google Earth</span><span class="res">Digital Collections (Library of Congress)</span><span class="res">Ready Kids (Ready.gov)</span><span class="res">Climate Regions and Human Life: Grade 4 (PDF)</span></div>
+              </div>
+            </div>
+            <div class="titem">
+              <div class="tk">4</div>
+              <div class="tx">
+                <div class="tt">Adapting to Climate Change in Different Regions</div>
+                <div class="tstd">CCSS 4.Geo.12.b</div>
+                <div class="tobj">Students will: explain how individuals and groups adapt to climate change based on the unique characteristics of their region, evaluating primary sources.</div>
+                <div class="tres"><span class="res">Climate Central</span><span class="res">17 Meaningful Climate Change Activities for Kids</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ublock">
+          <h4>Vocabulary</h4>
+          <div class="vocgrid">
+            <div class="vocrow"><b>Academic</b> <span>explain, demonstrate, analyze, data, compare, contrast, evidence, primary source, interpret.</span></div>
+            <div class="vocrow"><b>Geography &amp; map skills</b> <span>region, state, map key/legend, compass rose, latitude, longitude, hemisphere, equator, prime meridian, coordinate, political map, physical map, climate map, population map.</span></div>
+            <div class="vocrow"><b>Physical features &amp; environment</b> <span>landform, mountain, plateau, plain, valley, river, climate, environment, natural resource.</span></div>
+            <div class="vocrow"><b>Human settlement &amp; culture</b> <span>settlement, population, population density, community, culture, urban, rural.</span></div>
+            <div class="vocrow"><b>Historical change &amp; migration</b> <span>migration, economic event, catastrophic event, Dust Bowl, historical map.</span></div>
+            <div class="vocrow"><b>Disasters &amp; emergency response</b> <span>natural disaster, human-made disaster, hurricane, tornado, flood, wildfire.</span></div>
+            <div class="vocrow"><b>Climate change &amp; adaptation</b> <span>climate change, adaptation, resilience, conservation, sustainability, sea level rise, renewable resource.</span></div>
+          </div>
+        </div>
+
+        <div class="ublock">
+          <h4>How it's assessed</h4>
+          <div class="aplan">
+            <div class="acard"><h5>Pre-assessment</h5><p>U.S. map labeling activity, geography vocabulary check, class discussion.</p></div>
+            <div class="acard"><h5>Progress monitoring</h5><p>Exit tickets, coordinate-location activities, map worksheets, region quizzes, Think-Pair-Share, digital mapping.</p></div>
+            <div class="acard"><h5>Do Now warm-ups</h5><p>Mystery State, Coordinates Challenge, Map Key Quick Check, Four Corners Regions.</p></div>
+            <div class="acard"><h5>Exit tickets</h5><p>Regions, map features, natural resources, human settlement, regional change, migration/disasters, climate change &mdash; plus a 3-2-1 strategy.</p></div>
+            <div class="acard"><h5>Timed writings</h5><p>Postcard from a Region, Latitude &amp; Longitude Treasure Story, Why Did People Settle Here?, Then and Now Comparison.</p></div>
+            <div class="acard"><h5>Summative options</h5><p>U.S. Regions Geography Project (presentation/poster/digital map) or My Region Research Report (multi-paragraph).</p></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UNIT 2 DEEP DIVE ============ -->
+  <section id="unit2">
+    <div class="shead">
+      <div><h2>Unit 2, in full</h2><span class="cap">Standards, essential questions, and all six topics from the district's Unit Planning Organizer. Its vocabulary and assessment-plan sections weren't reached in this read &mdash; not shown rather than guessed.</span></div>
+    </div>
+    <div class="udeep" style="--uc:var(--u2);">
+      <div class="uhead">
+        <span class="un">Unit 2</span>
+        <h3>Location, Place, and Movement</h3>
+        <div class="ud2">Grade 4 &middot; Quarter 2&ndash;3 &middot; Social Studies</div>
+      </div>
+      <div class="ubody">
+
+        <div class="ublock">
+          <h4>Priority standards</h4>
+          <div class="stditem"><span class="sc">4.Geo.5.a</span><span class="sd">Explain how cultural and environmental characteristics of places change over time in the U.S. (e.g., population diversity, deforestation, urban sprawl, industrialization, land use).</span></div>
+          <div class="stditem"><span class="sc">4.Geo.7.a</span><span class="sd">Explain the environmental and cultural characteristics that shape the movement of people, goods, and ideas in U.S. regions (e.g., waterways, trade routes, highways, digital infrastructure).</span></div>
+          <div class="stditem"><span class="sc">4.Geo.8.a</span><span class="sd">Explain how human settlement and movement relates to the availability of natural resources in a region (e.g., fisheries, mining, arable land, access to water for transportation).</span></div>
+          <div class="stditem"><span class="sc">4.Geo.6.a</span><span class="sd">Describe how economic, social, and political factors influence migration and population distribution throughout the U.S. (e.g., Salvadoran, Guatemalan, Honduran, Haitian, Nigerian, Filipino, Indian emigration).</span></div>
+          <div class="stditem"><span class="sc">4.His.5.a</span><span class="sd">Explain how push and pull factors influence the development of cultural enclaves in the U.S. (e.g., Little Mogadishu in Minneapolis, Little Saigon in San Jose, Little Albania in the Bronx, Koreatown in LA, Little Haiti in Miami, Park Street in Hartford, Borough Park in Brooklyn).</span></div>
+          <div class="stditem"><span class="sc">4.His.9.a</span><span class="sd">Summarize how different kinds of sources can be used to understand the settlement and resettlement of individuals and groups (e.g., census records, diary entries, oral histories, monuments, secondary sources).</span></div>
+          <div class="stditem"><span class="sc">4.Geo.5.b</span><span class="sd">Explain how the cultural characteristics of communities in a particular place are sustained and evolve over time (e.g., The Castro, Taos Pueblo, South Side Neighborhood in Chicago).</span></div>
+        </div>
+
+        <div class="ublock">
+          <h4>Supporting standards</h4>
+          <div class="stditem"><span class="sc">4.Inq.1.c</span><span class="sd">Determine the kinds of sources that will be helpful in answering compelling and supporting questions, considering the different opinions people have about how to answer the question.</span></div>
+          <div class="stditem"><span class="sc">4.Inq.3.a</span><span class="sd">Gather relevant information from multiple sources about an event or issue in a U.S. region.</span></div>
+          <div class="stditem"><span class="sc">4.Inq.3.b</span><span class="sd">Identify evidence in response to a compelling question, distinguishing fact from opinion to determine the credibility of multiple sources.</span></div>
+          <div class="stditem"><span class="sc">4.Inq.4.c</span><span class="sd">Critique arguments and explanations.</span></div>
+        </div>
+
+        <div class="ublock">
+          <h4>Essential questions (student-friendly language)</h4>
+          <ul class="eqlist">
+            <li>How does where we live affect how we live?</li>
+            <li>Why do people move?</li>
+            <li>How have regions across the United States changed, expanded, and contracted as a result of human-environment interactions?</li>
+            <li>How does the movement of people, resources, technology, and cultures have an impact on the regions of the <span class="eqcut">&mdash; the source document's sentence ends here, mid-thought</span></li>
+          </ul>
+        </div>
+
+        <div class="ublock">
+          <h4>Topics 1&ndash;6</h4>
+          <div class="tlist">
+            <div class="titem">
+              <div class="tk">1</div>
+              <div class="tx">
+                <div class="tt">How Places and Movements Change Over Time in the U.S.</div>
+                <div class="tstd">CCSS 4.Geo.5.a &middot; 4.Geo.7.a</div>
+                <div class="tres"><span class="res">Unit 2 Overview: Location, Place, and Movement (GoOpen CT)</span><span class="res">Britannica &mdash; Human Geography</span><span class="res">From Then to Now (Two Sharp Pencils)</span><span class="res">Researching Change Over Time (NPS)</span></div>
+              </div>
+            </div>
+            <div class="titem">
+              <div class="tk">2</div>
+              <div class="tx">
+                <div class="tt">How Natural Resources Shape Where People Live and Move</div>
+                <div class="tstd">CCSS 4.Geo.8.a</div>
+                <div class="tres"><span class="res">FHQ Virtual School &mdash; Impact of Geography on Human Settlement</span></div>
+              </div>
+            </div>
+            <div class="titem">
+              <div class="tk">3</div>
+              <div class="tx">
+                <div class="tt">Why People Move: Economic, Social, and Political Reasons</div>
+                <div class="tstd">CCSS 4.Geo.6.a</div>
+                <div class="tres"><span class="res">EconEdLink &mdash; Why Do People Move? (PDF)</span><span class="res">Carl Sandburg Home NHS (NPS)</span><span class="res">Faces of America (PBS)</span></div>
+              </div>
+            </div>
+            <div class="titem">
+              <div class="tk">4</div>
+              <div class="tx">
+                <div class="tt">Why Cultural Neighborhoods Form in U.S. Cities</div>
+                <div class="tstd">CCSS 4.His.5.a</div>
+                <div class="tres"><span class="res">Faces of America (PBS)</span><span class="res">Immigrant Stories Project (PDF)</span><span class="res">Push and Pull Factors (Tenement Museum)</span></div>
+              </div>
+            </div>
+            <div class="titem">
+              <div class="tk">5</div>
+              <div class="tx">
+                <div class="tt">Learning About the Past Through Different Sources</div>
+                <div class="tstd">CCSS 4.His.9.a</div>
+                <div class="tres"><span class="res">Immigration Unit: 4th Grade, Lesson 2</span><span class="res">Immigrant Learning Center &mdash; Teaching Immigration</span></div>
+              </div>
+            </div>
+            <div class="titem">
+              <div class="tk">6</div>
+              <div class="tx">
+                <div class="tt">How Cultures Grow and Change in the U.S.</div>
+                <div class="tstd">CCSS 4.Geo.5.b</div>
+                <div class="tres"><span class="res">Language Lizard &mdash; Names and Identity (PDF)</span><span class="res">Classroom Activities to Promote Cultural Competency</span><span class="res">Teaching Channel</span><span class="res">TPT &mdash; Free 4th Grade Geography DBQs</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UNIT 3 ============ -->
+  <section id="unit3">
+    <div class="shead">
+      <div><h2>Unit 3</h2><span class="cap">Regional Interdependence.</span></div>
+    </div>
+    <div class="udeep" style="--uc:var(--u3);">
+      <div class="uhead">
+        <span class="un">Unit 3</span>
+        <h3>Regional Interdependence</h3>
+        <div class="ud2">Grade 4 &middot; Quarter 3 &middot; Social Studies</div>
+      </div>
+      <div class="ubody">
+        <div class="ublock">
+          <h4>Priority standards (from the Pacing Calendar &mdash; the only source that mentions Unit 3)</h4>
+          <div class="stditem"><span class="sc">4.Geo.11.a</span><span class="sd">No description available &mdash; no Unit Planning Organizer exists for Unit 3 yet, so no expanded standard text has been written.</span></div>
+          <div class="stditem"><span class="sc">4.Civ.14.a</span><span class="sd">No description available.</span></div>
+          <div class="stditem"><span class="sc">4.Eco.1.a</span><span class="sd">No description available.</span></div>
+        </div>
+        <div class="u3empty">
+          <b>Nothing else is built yet.</b> Unlike Units 1 and 2, the Grade 4 Social Studies folder has no "Unit Planning Organizer &ndash; Unit 3" file &mdash; only this 3-standard row in the Pacing Calendar. That row's Progress Measurement list (exit tickets, 4 Corners, etc.) is an unedited copy of Unit 1's, so it isn't reproduced here as if it were Unit-3-specific. No essential questions, topics, objectives, vocabulary, or assessments have been written for this unit in the district's own materials as of this read.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MONTH BY MONTH ============ -->
+  <section id="month">
+    <div class="shead">
+      <div><h2>Month by month</h2><span class="cap">Calendar detail comes from the older K&ndash;12 map (the only source with month-level pacing); Teacher Data Team / IAB &amp; FIAB checkpoint dates are from the same source.</span></div>
+      <span class="count">11 months</span>
+    </div>
+    <table>
+      <thead><tr><th>Month</th><th>Unit</th><th>Content</th><th>Checkpoint</th></tr></thead>
+      <tbody>
+        <tr><td class="mo">August</td><td></td><td>Create routines and introduce unit</td><td></td></tr>
+        <tr><td class="mo">September</td><td><span class="un" style="--uc:var(--u1);">Unit 1</span></td><td>Understanding Regions &mdash; Topics 1&ndash;2</td><td></td></tr>
+        <tr><td class="mo">October</td><td><span class="un" style="--uc:var(--u1);">Unit 1</span></td><td>Understanding Regions &mdash; Topics 3&ndash;4</td><td class="chk">Oct 15 &middot; Teacher Data Team formative assessment or IAB/FIAB</td></tr>
+        <tr><td class="mo">November</td><td><span class="un" style="--uc:var(--u2);">Unit 2</span></td><td>Location, Place, and Movement &mdash; Topic 1</td><td></td></tr>
+        <tr><td class="mo">December</td><td><span class="un" style="--uc:var(--u2);">Unit 2</span></td><td>Location, Place, and Movement &mdash; Topic 2</td><td class="chk">Dec 10 &middot; Teacher Data Team formative assessment or IAB/FIAB</td></tr>
+        <tr><td class="mo">January</td><td><span class="un" style="--uc:var(--u2);">Unit 2</span></td><td>Location, Place, and Movement &mdash; Topics 3&ndash;4</td><td></td></tr>
+        <tr><td class="mo">February</td><td><span class="un" style="--uc:var(--u2);">Unit 2</span></td><td>Location, Place, and Movement &mdash; Topics 5&ndash;6</td><td class="chk">Feb 18 &middot; Teacher Data Team formative assessment or IAB/FIAB</td></tr>
+        <tr><td class="mo">March</td><td><span class="un" style="--uc:var(--u3);">Unit 3</span></td><td>Regional Interdependence &mdash; Topics 1&ndash;2*</td><td></td></tr>
+        <tr><td class="mo">April</td><td><span class="un" style="--uc:var(--u3);">Unit 3</span></td><td>Regional Interdependence &mdash; Topic 3*</td><td class="chk">Apr 15 &middot; Teacher Data Team formative assessment or IAB/FIAB</td></tr>
+        <tr><td class="mo">May</td><td><span class="un" style="--uc:var(--u3);">Unit 3</span></td><td>Regional Interdependence &mdash; Topic 4*</td><td></td></tr>
+        <tr><td class="mo">June</td><td><span class="un" style="--uc:var(--u3);">Unit 3</span></td><td>Regional Interdependence &mdash; Topic 5*</td><td class="chk">Jun 3 &middot; Teacher Data Team EOY Benchmark</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.78rem; color:var(--ink-faint); margin-top:.5rem;">* Unit 3's topic numbers/titles are unverified &mdash; carried over from the older map only, since no Unit Planning Organizer exists to check them against.</p>
+  </section>
+
+  <div class="folder">
+    <h3>Where the material is</h3>
+    <div class="fl">
+      <a href="https://bridgeportedunet.sharepoint.com/sites/CurriculumWarehouse/Curriculum/Social%20Studies/SY-2026-27/Grade%204%20Social%20Studies" target="_blank" rel="noopener"><span class="arw">&rarr;</span> Grade 4 Social Studies folder, SY 2026&ndash;27 (Pacing Calendar + Unit Planning Organizers &mdash; the source for everything above)</a>
+      <a href="https://bridgeportedunet.sharepoint.com/:x:/r/sites/CurriculumWarehouse/_layouts/15/Doc.aspx?sourcedoc=%7B24BB4B7E-B49F-4CCE-9C34-A5F5BE50524A%7D&amp;file=2025-26%20Social%20Studies%20Curriculum%20Maps.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener"><span class="arw">&rarr;</span> 2025-26 Social Studies Curriculum Maps.xlsx (older K&ndash;12 map, view-only, DRAFT &mdash; source for the month calendar)</a>
+      <a href="https://bridgeportedunet.sharepoint.com/sites/CurriculumWarehouse" target="_blank" rel="noopener"><span class="arw">&rarr;</span> District Curriculum Warehouse &mdash; home</a>
+    </div>
+  </div>
+
+  <p class="foot"><b>What this is.</b> Units 1 &amp; 2's standards, essential questions, topic sequence, and (Unit 1 only) vocabulary and assessment plan are read directly from the district's own Unit Planning Organizer for each unit, in the Grade 4 Social Studies folder under SY 2026&ndash;27. Unit 3 has no such organizer &mdash; its only presence in the district's materials is a 3-standard row in the shared Pacing Calendar. Month-level pacing and Unit 3's topic count still come from the older K&ndash;12 "2025-26 Social Studies Curriculum Maps.xlsx" (Grade 4 = row 9), which is explicitly stamped DRAFT. Read Sep 17, 2026.</p>
+  <p class="foot" style="margin-top:.5rem;"><b>What's not here yet.</b> No CT Social Studies Frameworks standards text for Unit 3 (the codes exist; the descriptions don't). No vocabulary or formal assessment-plan sections for Unit 2 &mdash; the organizer likely has them, but this read didn't reach that far. No resource links are hot &mdash; titles are listed as the source document names them, not yet verified to a working URL, so treat them as citations to look up rather than click-throughs.</p>
+</div>
+</body>
+</html>

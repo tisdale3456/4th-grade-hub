@@ -1,0 +1,201 @@
+/* ============================================================
+   Grade 4 Social Studies — EXPLORER worksheet series
+   Kid-magazine layout, built to print on US Letter.
+   Original artwork (inline SVG) — no third-party images.
+   ============================================================ */
+
+@page { size: letter portrait; margin: 0.4in; }
+
+:root{
+  --gold:#C8912B;
+  --gold-soft:#F6EAD0;
+  --blue:#2F5FA8;
+  --blue-soft:#E2EBF7;
+  --terra:#BC5A38;
+  --terra-soft:#F8E3DA;
+  --green:#4C7A3F;
+  --green-soft:#E4EFDF;
+  --ink:#1D1F24;
+  --ink-soft:#4A4E57;
+  --ink-faint:#7C818B;
+  --rule:#D8D3C6;
+  --paper:#FFFFFF;
+  --tint:#FBF9F3;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  background:#E8E5DC;
+  color:var(--ink);
+  font-family:"Public Sans", "Segoe UI", system-ui, sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- screen-only toolbar ---------- */
+.bar{
+  max-width:8.1in; margin:0 auto; padding:1rem .3in .4rem;
+  display:flex; align-items:baseline; gap:.9rem; flex-wrap:wrap;
+}
+.bar h1{
+  font-family:"Fraunces", Georgia, serif; font-weight:600;
+  font-size:1.25rem; margin:0; color:var(--ink);
+}
+.bar .crumb{ font-family:"IBM Plex Mono", monospace; font-size:11px; color:#6C6F77; }
+.bar .spacer{ flex:1; }
+.bar button, .bar a.btn{
+  font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.06em;
+  text-transform:uppercase; padding:.45rem .85rem; border-radius:7px;
+  border:1px solid #B9B4A6; background:#fff; color:#3A3D44; cursor:pointer;
+  text-decoration:none;
+}
+.bar button:hover, .bar a.btn:hover{ background:#F4F1E8; }
+.bar .tip{
+  max-width:8.1in; margin:0 auto; font-size:.8rem; color:#6C6F77;
+}
+
+/* ---------- the printable sheet ---------- */
+.sheet{
+  width:7.7in;
+  min-height:10.1in;
+  margin:.5rem auto 1.1rem;
+  padding:.34in .38in .3in;
+  background:var(--paper);
+  box-shadow:0 2px 6px rgba(0,0,0,.09), 0 12px 34px rgba(0,0,0,.10);
+  position:relative;
+  display:flex; flex-direction:column;
+}
+
+/* ---------- masthead ---------- */
+.mh{ display:flex; align-items:stretch; gap:0; margin-bottom:.16in; }
+.mh .flag{
+  background:var(--accent, var(--gold));
+  color:#fff; font-family:"IBM Plex Mono", monospace; font-weight:500;
+  font-size:10px; letter-spacing:.2em; text-transform:uppercase;
+  padding:.13in .16in; display:flex; align-items:center;
+}
+.mh .slug{
+  flex:1; border-bottom:2.5px solid var(--accent, var(--gold));
+  display:flex; align-items:flex-end; justify-content:space-between;
+  padding:0 0 .05in .13in; gap:.6rem;
+}
+.mh .slug .unit{
+  font-family:"IBM Plex Mono", monospace; font-size:9.5px; letter-spacing:.11em;
+  text-transform:uppercase; color:var(--ink-faint);
+}
+.mh .slug .std{
+  font-family:"IBM Plex Mono", monospace; font-size:9.5px; color:var(--accent, var(--gold));
+  white-space:nowrap;
+}
+
+/* ---------- headline ---------- */
+.hl{
+  font-family:"Fraunces", Georgia, serif;
+  font-weight:600; font-size:35px; line-height:1.02;
+  letter-spacing:-.012em; margin:.02in 0 .04in; text-wrap:balance;
+}
+.dek{
+  font-size:14px; color:var(--ink-soft); font-style:italic;
+  margin:0 0 .13in; max-width:82ch;
+}
+
+/* ---------- article body ---------- */
+/* top band: artwork beside the opening text */
+.top{ display:grid; grid-template-columns:1.06fr 1fr; gap:0 .22in; align-items:start; }
+/* continued text below, true two-column magazine flow */
+.art2{ column-count:2; column-gap:.22in; margin-top:.02in; }
+
+.art p, .top p, .art2 p{ margin:0 0 .5em; font-size:14.4px; line-height:1.56; }
+.art2 p:last-child{ margin-bottom:0; }
+.lead::first-letter{
+  float:left; font-family:"Fraunces", Georgia, serif; font-weight:600;
+  font-size:47px; line-height:.82; padding:.04em .07em 0 0; color:var(--accent, var(--gold));
+}
+h3.sub{
+  font-family:"Fraunces", Georgia, serif; font-size:15.5px; font-weight:600;
+  margin:.02in 0 .04in; color:var(--ink); break-after:avoid;
+}
+
+/* ---------- figure: art + caption form one magazine card ---------- */
+figure{ margin:.06in 0 .12in; break-inside:avoid; }
+figure svg{
+  display:block; width:100%; height:auto;
+  border-radius:10px 10px 0 0;
+}
+figcaption{
+  font-size:11.2px; color:var(--ink-soft); line-height:1.42;
+  padding:.075in .1in .085in;
+  background:var(--accent-soft, var(--gold-soft));
+  border-radius:0 0 10px 10px;
+}
+figcaption b{ color:var(--accent, var(--gold)); font-weight:600; }
+
+/* ---------- fast fact ---------- */
+.fact{
+  background:var(--accent-soft, var(--gold-soft));
+  border-radius:9px; padding:.13in .15in; margin:.06in 0 .12in;
+}
+.fact .lbl{
+  font-family:"IBM Plex Mono", monospace; font-size:9.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--accent, var(--gold)); font-weight:500;
+  display:block; margin-bottom:.03in;
+}
+.fact p{ margin:0; font-size:13.2px; line-height:1.48; }
+
+/* ---------- word bank ---------- */
+.bank{
+  border-top:1.5px solid var(--rule); border-bottom:1.5px solid var(--rule);
+  padding:.1in 0; margin:.13in 0;
+}
+.bank .lbl{
+  font-family:"IBM Plex Mono", monospace; font-size:9.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-faint); margin-bottom:.05in;
+}
+.bank .words{ display:flex; flex-wrap:wrap; gap:.05in .34in; }
+.bank .w{ font-size:12.6px; }
+.bank .w b{ font-weight:600; }
+.bank .w span{ color:var(--ink-soft); }
+
+/* ---------- activity ---------- */
+.turn{ margin-top:auto; padding-top:.1in; }
+.turn > .lbl{
+  font-family:"IBM Plex Mono", monospace; font-size:10px; letter-spacing:.16em;
+  text-transform:uppercase; color:#fff; background:var(--accent, var(--gold));
+  display:inline-block; padding:.05in .12in; border-radius:5px; margin-bottom:.1in;
+}
+.q{ margin-bottom:.115in; font-size:13.4px; line-height:1.45; }
+.q .n{ font-weight:600; color:var(--accent, var(--gold)); margin-right:.3em; }
+.line{ border-bottom:1px solid #B9BCC3; display:block; height:.19in; margin-top:.035in; }
+.line.short{ width:52%; }
+.twocol{ display:grid; grid-template-columns:1fr 1fr; gap:0 .25in; }
+
+/* boxes students write in */
+.wbox{
+  border:1.3px solid #B9BCC3; border-radius:7px; height:.78in; margin-top:.05in;
+}
+.wbox.tall{ height:1.15in; }
+
+/* ---------- footer ---------- */
+.foot{
+  margin-top:.13in; padding-top:.07in; border-top:1px solid var(--rule);
+  display:flex; justify-content:space-between; align-items:baseline; gap:.4rem;
+  font-family:"IBM Plex Mono", monospace; font-size:9.5px; color:var(--ink-faint);
+}
+.foot .nm{ flex:1; display:flex; align-items:baseline; gap:.2rem; }
+.foot .nm i{ font-style:normal; }
+.foot .nm .rule{ flex:1; border-bottom:1px solid #B9BCC3; height:.14in; max-width:2.5in; }
+
+/* ---------- print ---------- */
+@media print{
+  html, body{ background:#fff !important; }
+  .noprint{ display:none !important; }
+  .sheet{
+    width:auto; min-height:0; margin:0; padding:0;
+    box-shadow:none; page-break-after:always; break-after:page;
+  }
+  .sheet:last-of-type{ page-break-after:auto; break-after:auto; }
+  *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
