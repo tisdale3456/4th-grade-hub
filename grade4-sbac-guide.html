@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 4 SBAC Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+  :root{
+    --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+    --ink:#23252C; --ink-soft:#565A64; --ink-faint:#8B8E97;
+    --line:#E4DFD3; --line-soft:#EEEAE0;
+    --brand:#2C524C; --on-brand:#FFFFFF;
+    --screen:#46579E; --interim:#57843A; --summ:#BC5A38; --warn:#A9761F; --sci:#2E7D6B;
+    --q1:#46579E; --q2:#A9761F; --q3:#BC5A38; --q4:#57843A;
+    --shadow:0 1px 2px rgba(35,37,44,.04), 0 6px 20px rgba(35,37,44,.05);
+    --maxw:1000px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+      --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+      --line:#3A392F; --line-soft:#312F27;
+      --brand:#7FB3AA; --on-brand:#12211E;
+      --screen:#8C9AD8; --interim:#8FBE6E; --summ:#E38A65; --warn:#D6A94F; --sci:#6FC0AC;
+      --q1:#8C9AD8; --q2:#D6A94F; --q3:#E38A65; --q4:#8FBE6E;
+      --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#7FB3AA; --on-brand:#12211E;
+    --screen:#8C9AD8; --interim:#8FBE6E; --summ:#E38A65; --warn:#D6A94F; --sci:#6FC0AC;
+    --q1:#8C9AD8; --q2:#D6A94F; --q3:#E38A65; --q4:#8FBE6E;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.4rem,4vw,3.2rem) clamp(1.1rem,4vw,2rem) 4rem;}
+  h1,h2,h3{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance; margin:0;}
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline; text-underline-offset:3px;}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:4px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+  
+  .mast{border-bottom:1px solid var(--line); padding-bottom:1.4rem; margin-bottom:1.6rem;}
+  .mast .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;}
+  .mast .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--brand);}
+  .mast h1{font-size:clamp(2.2rem,6vw,3.5rem); line-height:1.02; margin:.45rem 0 .25rem; letter-spacing:-.01em;}
+  .mast .sub{font-size:1.02rem; color:var(--ink-soft); max-width:62ch;}
+  
+  .legend{display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:2rem;}
+  .lg{font-family:"IBM Plex Mono",monospace; font-size:11.5px; padding:.25rem .65rem; border-radius:20px; border:1px solid var(--lc); color:var(--lc); background:color-mix(in srgb,var(--lc) 10%,var(--surface));}
+  .lg.s{--lc:var(--screen)} .lg.i{--lc:var(--interim)} .lg.m{--lc:var(--summ)} .lg.q{--lc:var(--sci)}
+  
+  .next{background:var(--surface); border:1px solid var(--line); border-left:5px solid var(--brand); border-radius:0 14px 14px 0; padding:1.1rem 1.3rem; margin-bottom:2.2rem; box-shadow:var(--shadow);}
+  .next .nh{display:flex; align-items:center; gap:.5rem; font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--brand); font-weight:500; margin-bottom:.5rem;}
+  .next .nh .live{width:7px;height:7px;border-radius:50%;background:var(--brand);}
+  .next .nt{font-family:"Fraunces",serif; font-size:1.5rem; color:var(--ink); margin-bottom:.15rem;}
+  .next .nd{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink-faint);}
+  .next .nn{margin-top:.7rem; font-size:.9rem; color:var(--ink-soft);}
+  
+  .qsec{margin-bottom:2.2rem;}
+  .qhead{display:flex; align-items:baseline; gap:.8rem; flex-wrap:wrap; padding:.55rem .9rem; border-radius:10px 10px 0 0; background:color-mix(in srgb,var(--qc) 12%,var(--surface)); border:1px solid color-mix(in srgb,var(--qc) 28%,transparent); border-bottom:none;}
+  .qhead .qn{font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--qc); font-weight:500;}
+  .qhead .qd{font-size:12.5px; color:var(--ink-soft);}
+  .q1{--qc:var(--q1)} .q2{--qc:var(--q2)} .q3{--qc:var(--q3)} .q4{--qc:var(--q4)}
+  
+  table{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:0 0 12px 12px; overflow:hidden;}
+  thead th{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); text-align:left; font-weight:500; padding:.6rem .85rem; border-bottom:1px solid var(--line);}
+  td{padding:.7rem .85rem; border-bottom:1px solid var(--line-soft); vertical-align:top; font-size:.92rem;}
+  tr:last-child td{border-bottom:none;}
+  .dt{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums; width:8.6rem;}
+  .nm{color:var(--ink);}
+  .nm small{display:block; color:var(--ink-faint); font-size:11.5px; margin-top:.1rem;}
+  .tag{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.04em; text-transform:uppercase; padding:.12rem .45rem; border-radius:6px; border:1px solid var(--tc); color:var(--tc); white-space:nowrap;}
+  .tag.s{--tc:var(--screen)} .tag.i{--tc:var(--interim)} .tag.m{--tc:var(--summ)} .tag.q{--tc:var(--sci)}
+  .past td{opacity:.45;}
+  .nowrow{background:color-mix(in srgb,var(--brand) 9%,var(--surface)); box-shadow:inset 3px 0 0 var(--brand);}
+  .nowrow td{opacity:1;}
+  
+  .gloss{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.3rem; margin-top:2.2rem; box-shadow:var(--shadow);}
+  .gloss h3{font-size:1.12rem; margin-bottom:.7rem;}
+  .gloss dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:.5rem 1rem;}
+  .gloss dt{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--brand); font-weight:500; padding-top:.15rem;}
+  .gloss dd{margin:0; font-size:.9rem; color:var(--ink-soft); line-height:1.5;}
+  
+  .claims{margin-top:1.4rem;}
+  .claims h3{font-size:1.12rem; margin-bottom:.2rem;}
+  .claims p{font-size:.88rem; color:var(--ink-soft); margin:.2rem 0 .8rem;}
+  
+  .foot{border-top:1px solid var(--line); margin-top:2.4rem; padding-top:1.4rem; font-size:.82rem; color:var(--ink-faint); line-height:1.6; max-width:78ch;}
+  .foot b{color:var(--ink-soft); font-weight:500;}
+  
+  @media (max-width:700px){ .gloss dl{grid-template-columns:1fr;} .dt{width:auto;} }
+  </style>
+<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<script>
+(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
+    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
+    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{color:var(--ink,#23221e);}
+  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{font-size:14px; line-height:1;}
+  @media print{.hq-theme{display:none;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
+  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  var cur=saved(), b=document.createElement('button');
+  b.type='button'; b.className='hq-theme';
+  function show(){
+    var nx=MODES[(MODES.indexOf(cur)+1)%3];
+    b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[cur]+'</span>'+NAME[cur];
+    b.setAttribute('aria-label', 'Color theme: '+NAME[cur]+(cur==='auto'?' (follows your computer)':'')+'. Click for '+NAME[nx]+'.');
+    b.title=b.getAttribute('aria-label');
+  }
+  b.addEventListener('click', function(){
+    cur=MODES[(MODES.indexOf(cur)+1)%3];
+    try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
+    apply(cur); show();
+  });
+  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
+  show(); document.body.appendChild(b);
+});
+</script>
+<!-- hq-theme-switch:end -->
+<style id="al-style">a.al{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:3px}a.al:hover,a.al:focus-visible{text-decoration-style:solid}</style>
+<style>.kind{font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 .35rem;color:var(--ink-soft);white-space:nowrap}.guide h2{font-size:1.7rem;margin:2.4rem 0 .5rem}.guide p{max-width:66ch}.guide table{border-radius:12px;margin:.7rem 0 1.2rem}.guide .tw{overflow-x:auto}.guide td a{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;color:inherit}.guide ul{padding-left:1.2rem}.guide li{margin:.3rem 0}.which{border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:0 12px 12px 0;background:var(--surface);padding:.7rem 1rem;margin:0 0 1rem}.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem;margin:1rem 0}.three div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}.three b{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:1.25rem;margin-bottom:.2rem}</style></head>
+<body>
+<div class="wrap guide">
+  <header class="mast">
+    <div class="kicker"><span class="dot"></span><a href="index.html" style="color:inherit;">4th Grade Hub</a> · SBAC</div>
+    <h1>SBAC Guide</h1>
+    <p class="sub">What each Grade 4 test checks, when it is, and what to teach first. In plain words.</p>
+  </header>
+  <h2>The three kinds of practice tests</h2>
+  <div class="three"><div><b>FIAB</b>Short. Checks one or two skills.</div><div><b>IAB</b>A little wider. Checks one big area, like all of fractions.</div><div><b>ICA</b>A full-length practice of the state test.</div></div>
+  <h2>This year’s tests, in order</h2>
+  <p>Tap a date to see that week, or a test to see it on the Assessments page. “Teach first” opens the lessons or books.</p>
+  <div class="tw"><table><thead><tr><th>When</th><th>Test</th><th>What it checks</th><th>Teach first</th></tr></thead><tbody>
+  <tr><td class="dt"><a href="grade4-week.html#w-2026-09-14">Sep 14 – 18</a></td><td><a href="grade4-assessment.html#t-2026-09-14-fiab-place-value-multidi">Place Value and Multidigit Whole Numbers</a><br><span class="kind">FIAB</span> <span class="kind">13 questions</span></td><td>Compare and round big whole numbers. Explain what a digit is worth. Find a mistake in someone's thinking.</td><td><a href="grade4-lessons.html#mod1">Module 1</a></td></tr>
+  <tr><td class="dt"><a href="grade4-week.html#w-2026-09-28">Sep 28 – Oct 2</a></td><td><a href="grade4-assessment.html#t-2026-09-28-fiab-make-support-infere">Make and Support Inferences (Literary)</a><br><span class="kind">FIAB</span> <span class="kind">10 questions</span></td><td>Read stories. Make an inference, find the theme or main idea, and pick the details that prove it.</td><td>Unit <a href="grade4-literacy.html#texts-u1">1</a> texts</td></tr>
+  <tr><td class="dt"><a href="grade4-week.html#w-2026-10-19">Oct 19 – 23</a></td><td><a href="grade4-assessment.html#t-2026-10-19-iab-read-literary-text">Read Literary Texts</a><br><span class="kind">IAB</span> <span class="kind">15 questions</span></td><td>Read stories and answer all kinds of questions: details, theme, word meaning, inferences, structure and language.</td><td>Units <a href="grade4-literacy.html#texts-u1">1</a>, <a href="grade4-literacy.html#texts-u2">2</a> texts</td></tr>
+  <tr><td class="dt"><a href="grade4-week.html#w-2026-11-23">Nov 24 – Dec 4</a></td><td><a href="grade4-assessment.html#t-2026-11-24-iab-number-operations-in">Number and Operations in Base Ten</a><br><span class="kind">IAB</span> <span class="kind">15 questions</span></td><td>Place value, plus adding, subtracting, multiplying and dividing big numbers. <b>Division is in this area, but Modules 6 and 7 come after the window opens.</b></td><td>Modules <a href="grade4-lessons.html#mod1">1</a>, <a href="grade4-lessons.html#mod2">2</a>, <a href="grade4-lessons.html#mod4">4</a>, <a href="grade4-lessons.html#mod5">5</a>, <a href="grade4-lessons.html#mod8">8</a></td></tr>
+  <tr><td class="dt"><a href="grade4-week.html#w-2026-12-07">Dec 7 – 11</a></td><td><a href="grade4-assessment.html#t-2026-12-07-fiab-make-support-infere">Make and Support Inferences (Informational)</a><br><span class="kind">FIAB</span> <span class="kind">10 questions</span></td><td>Read nonfiction. Make an inference, find the main idea, and pick the evidence that proves it.</td><td>Units <a href="grade4-literacy.html#texts-u1">1</a>, <a href="grade4-literacy.html#texts-u2">2</a>, <a href="grade4-literacy.html#texts-u3">3</a> texts</td></tr>
+  <tr><td class="dt"><a href="grade4-week.html#w-2027-01-11">Jan 11 – 15</a></td><td><a href="grade4-assessment.html#t-2027-01-11-iab-read-information-tex">Read Informational Texts</a><br><span class="kind">IAB</span> <span class="kind">14 questions</span></td><td>Read nonfiction and answer all kinds of questions: details, main idea, word meaning, inferences, structure and language.</td><td>Units <a href="grade4-literacy.html#texts-u1">1</a>, <a href="grade4-literacy.html#texts-u2">2</a>, <a href="grade4-literacy.html#texts-u3">3</a> texts</td></tr>
+  <tr><td class="dt"><a href="grade4-week.html#w-2027-01-25">Jan 26 – Feb 1</a></td><td><a href="grade4-assessment.html#t-2027-01-26-iab-operations-algebraic">Operations and Algebraic Thinking</a><br><span class="kind">IAB</span> <span class="kind">16 questions</span></td><td>Word problems, “times as many” comparisons, factors and multiples, and one pattern question. <b>Patterns (Module 18) come after this test.</b></td><td>Modules <a href="grade4-lessons.html#mod3">3</a>, <a href="grade4-lessons.html#mod7">7</a>, <a href="grade4-lessons.html#mod10">10</a></td></tr>
+  <tr><td class="dt"><a href="grade4-week.html#w-2027-02-22">Feb 26 – Mar 4</a></td><td><a href="grade4-assessment.html#t-2027-02-26-fiab-fractions-decimal-n">Fractions and Decimal Notation</a><br><span class="kind">FIAB</span> <span class="kind">13 questions</span></td><td>Tenths and hundredths: write them as decimals, place them on a number line, compare and add them.</td><td>Modules <a href="grade4-lessons.html#mod11">11</a>, <a href="grade4-lessons.html#mod12">12</a></td></tr>
+  <tr><td class="dt"><a href="grade4-week.html#w-2027-03-01">Mar 1 – 5</a></td><td><a href="grade4-assessment.html#t-2027-03-01-fiab-research-use-eviden">Research: Use Evidence</a><br><span class="kind">FIAB</span> <span class="kind">10 questions</span></td><td>Look at information from sources and choose which parts back up an idea or opinion.</td><td>Units <a href="grade4-literacy.html#texts-u3">3</a>, <a href="grade4-literacy.html#texts-u4">4</a> texts</td></tr>
+  <tr><td class="dt"><a href="grade4-week.html#w-2027-03-15">Mar 15 – 19</a></td><td><a href="grade4-assessment.html#t-2027-03-15-iab-research">Research</a><br><span class="kind">IAB</span> <span class="kind">15 questions</span></td><td>Use sources: find the right information, decide what is relevant, and choose evidence.</td><td>Units <a href="grade4-literacy.html#texts-u3">3</a>, <a href="grade4-literacy.html#texts-u4">4</a>, <a href="grade4-literacy.html#texts-u5">5</a> texts</td></tr>
+  <tr><td class="dt"><a href="grade4-week.html#w-2027-04-05">Apr 9 – 22</a></td><td><a href="grade4-assessment.html#t-2027-04-09-iab-number-operations-fr">Number and Operations – Fractions</a><br><span class="kind">IAB</span> <span class="kind">15 questions</span></td><td>Equal fractions, comparing, adding and subtracting, multiplying by a whole number, and decimals.</td><td>Modules <a href="grade4-lessons.html#mod11">11</a>, <a href="grade4-lessons.html#mod12">12</a>, <a href="grade4-lessons.html#mod14">14</a>, <a href="grade4-lessons.html#mod15">15</a>, <a href="grade4-lessons.html#mod16">16</a></td></tr>
+  </tbody></table></div>
+  <p>On April 19 there is also a math performance task practice (from the pacing calendar).</p>
+  <h2>Other Grade 4 blocks</h2>
+  <p>From the July 2025 blueprints. They don’t have a district window this year. Use them if your students need the practice.</p>
+  <h3>Reading</h3>
+  <div class="tw"><table><thead><tr><th>Test</th><th>Kind</th><th>Questions</th><th>What it checks</th></tr></thead><tbody>
+  <tr><td>Text Analysis (Literary)</td><td><span class="kind">FIAB</span></td><td>11</td><td>How characters, setting and events fit together; point of view; how a story is built</td></tr>
+  <tr><td>Text Analysis (Informational)</td><td><span class="kind">FIAB</span></td><td>8</td><td>How information is presented; the author's point of view; how a text is built</td></tr>
+  </tbody></table></div>
+  <h3>Research</h3>
+  <div class="tw"><table><thead><tr><th>Test</th><th>Kind</th><th>Questions</th><th>What it checks</th></tr></thead><tbody>
+  <tr><td>Research: Interpret and Integrate</td><td><span class="kind">FIAB</span></td><td>12</td><td>Find and explain information from a text or a picture that fits a purpose</td></tr>
+  <tr><td>Research: Analyze Information</td><td><span class="kind">FIAB</span></td><td>10</td><td>Find the relevant information in sources, charts and pictures</td></tr>
+  </tbody></table></div>
+  <h3>Writing</h3>
+  <div class="tw"><table><thead><tr><th>Test</th><th>Kind</th><th>Questions</th><th>What it checks</th></tr></thead><tbody>
+  <tr><td>Brief Writes</td><td><span class="kind">IAB</span></td><td>6</td><td>Write short pieces: story, informational and opinion. Scored by hand or with AI</td></tr>
+  <tr><td>Revision</td><td><span class="kind">IAB</span></td><td>15</td><td>Make a student's draft better: story, informational and opinion</td></tr>
+  <tr><td>Write and Revise Narratives</td><td><span class="kind">FIAB</span></td><td>10</td><td>Improve a story and write parts of one, like an opening or ending</td></tr>
+  <tr><td>Write and Revise Informational Texts</td><td><span class="kind">FIAB</span></td><td>10</td><td>Improve an informational piece and write parts of one</td></tr>
+  <tr><td>Write and Revise Opinion Texts</td><td><span class="kind">FIAB</span></td><td>11</td><td>Improve an opinion piece and write parts of one</td></tr>
+  <tr><td>Language and Vocabulary Use</td><td><span class="kind">FIAB</span></td><td>13</td><td>Choose the more exact word or phrase</td></tr>
+  <tr><td>Editing</td><td><span class="kind">FIAB</span></td><td>15</td><td>Fix grammar, capital letters, punctuation and spelling</td></tr>
+  <tr><td>Opinion Performance Task</td><td><span class="kind">IAB</span></td><td>4</td><td>Read sources on one topic, answer research questions, and write a full opinion piece</td></tr>
+  </tbody></table></div>
+  <h3>Listening</h3>
+  <div class="tw"><table><thead><tr><th>Test</th><th>Kind</th><th>Questions</th><th>What it checks</th></tr></thead><tbody>
+  <tr><td>Listen/Interpret</td><td><span class="kind">FIAB</span></td><td>14</td><td>Listen, then find the purpose, key points and supporting evidence</td></tr>
+  </tbody></table></div>
+  <h3>Math</h3>
+  <div class="tw"><table><thead><tr><th>Test</th><th>Kind</th><th>Questions</th><th>What it checks</th></tr></thead><tbody>
+  <tr><td>Four Operations: Interpret, Represent, and Solve</td><td><span class="kind">FIAB</span></td><td>14</td><td>“Times as many” comparisons and word problems</td></tr>
+  <tr><td>Multidigit Arithmetic: Place Value and Operations</td><td><span class="kind">FIAB</span></td><td>12</td><td>Add, subtract, multiply (4 digits by 1, 2 by 2) and divide by one digit</td></tr>
+  <tr><td>Factors and Multiples</td><td><span class="kind">FIAB</span></td><td>11</td><td>Factor pairs, multiples, prime and composite numbers to 100</td></tr>
+  <tr><td>Generate and Analyze Patterns</td><td><span class="kind">FIAB</span></td><td>8</td><td>Make number and shape patterns and explain the rule</td></tr>
+  <tr><td>Fraction Equivalence and Ordering</td><td><span class="kind">FIAB</span></td><td>13</td><td>Equal fractions, and comparing fractions</td></tr>
+  <tr><td>Build Fractions from Unit Fractions</td><td><span class="kind">FIAB</span></td><td>14</td><td>Add and subtract like fractions; multiply a fraction by a whole number</td></tr>
+  <tr><td>Problem Solve with Measurements</td><td><span class="kind">FIAB</span></td><td>14</td><td>Convert units, area and perimeter, line plots</td></tr>
+  <tr><td>Angle Measurement and Data</td><td><span class="kind">FIAB</span></td><td>13</td><td>Measure and add angles; line plots with fractions</td></tr>
+  <tr><td>Geometry</td><td><span class="kind">FIAB</span></td><td>11</td><td>Lines, angles, sorting shapes, lines of symmetry</td></tr>
+  <tr><td>Measurement and Data</td><td><span class="kind">IAB</span></td><td>15</td><td>Convert units, line plots, and angles</td></tr>
+  <tr><td>Math Performance Task</td><td><span class="kind">IAB</span></td><td>6</td><td>Real-world problem solving with several parts</td></tr>
+  </tbody></table></div>
+  <h2>The kinds of questions students will see</h2>
+  <ul><li><b>Multiple choice:</b> Pick one answer.</li><li><b>Multi select:</b> Pick more than one answer.</li><li><b>Evidence-based selected response:</b> Pick an answer, then pick the evidence that proves it.</li><li><b>Hot text:</b> Click words or sentences in a passage.</li><li><b>Match interaction:</b> Check boxes in a chart.</li><li><b>Table interaction:</b> Type answers into a table.</li><li><b>Equation:</b> Build a number or equation with on-screen keys.</li><li><b>Grid items:</b> Drag and drop, click a spot, or draw a graph.</li><li><b>Short answer:</b> Write a few sentences.</li><li><b>Extended writing:</b> Write a full piece.</li></ul>
+  <p><a href="https://sampleitems.smarterbalanced.org/AboutItems" target="_blank" rel="noopener">Smarter Balanced’s question types page</a> lets you try each kind.</p>
+  <h2>Try real public sample questions</h2>
+  <ul><li><a href="https://sampleitems.smarterbalanced.org/BrowseItems?Grade=2&amp;Subject=ELA" target="_blank" rel="noopener">Grade 4 reading and writing samples</a></li><li><a href="https://sampleitems.smarterbalanced.org/BrowseItems?Grade=2&amp;Subject=MATH" target="_blank" rel="noopener">Grade 4 math samples</a></li><li><a href="https://portal.ct.gov/sde/student-assessment/smarter-balanced/smarter-balanced-interim-assessments" target="_blank" rel="noopener">Connecticut’s interim assessment page</a></li></ul>
+  <h2>Official blueprints</h2>
+  <p>The full details, from Smarter Balanced (July 2025).</p>
+  <ul><li><a href="https://drive.google.com/file/d/1dVRmSe6MbuSlNGGQoMwnMe3LM4EL7vk6/view" target="_blank" rel="noopener">Reading and writing blocks (IAB)</a></li><li><a href="https://drive.google.com/file/d/1oPCGTsDeMuj2XaqqUjrq9XC4Oil7KC2r/view" target="_blank" rel="noopener">Reading and writing focused blocks (FIAB)</a></li><li><a href="https://drive.google.com/file/d/1eh7FrNLxQU_-8TxIuFb-i2vXIbTD7AWv/view" target="_blank" rel="noopener">Reading and writing full test (ICA)</a></li><li><a href="https://drive.google.com/file/d/1W2xEeg5b0tGR8j3zqRHOAaYYwOXrGh-L/view" target="_blank" rel="noopener">Math blocks (IAB)</a></li><li><a href="https://drive.google.com/file/d/1akeTHloL0sFVpVKAefcEaQvd_jz4vErh/view" target="_blank" rel="noopener">Math focused blocks (FIAB)</a></li><li><a href="https://drive.google.com/file/d/1ucRrZOcmKLQOGraFeTkZqw7DQkf05nAs/view" target="_blank" rel="noopener">Math full test (ICA)</a></li></ul>
+  <p class="foot" style="border-top:1px solid var(--line);margin-top:2.4rem;padding-top:1rem;font-size:.82rem;color:var(--ink-faint)">A teacher’s plain-language summary of Smarter Balanced’s public July 2025 blueprints. Not an official document, and it has no real test questions.</p>
+</div>
+</body>
+</html>
