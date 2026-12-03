@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locked PDF Test</title>
+<style>
+  :root{--ground:#F3F1EA;--surface:#FBFAF5;--ink:#23252C;--soft:#565A64;--line:#D9D5C8;--brand:#2C524C}
+  @media (prefers-color-scheme:dark){:root{--ground:#1A1B18;--surface:#222320;--ink:#EDEAE0;--soft:#B0AEA3;--line:#3A392F;--brand:#7FB3AA}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",sans-serif}
+  main{max-width:960px;margin:0 auto;padding:28px 16px 40px}
+  h1{font:600 2rem/1.1 Georgia,serif;margin:.4rem 0 .3rem}
+  a{color:var(--brand)} p{margin:.4rem 0;color:var(--soft)}
+  form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1.1rem 0}
+  input[type=password]{font:inherit;padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-width:16rem;flex:1 1 16rem}
+  button{font:inherit;font-weight:600;padding:.6rem 1.2rem;border:0;border-radius:10px;background:var(--brand);color:var(--ground);cursor:pointer}
+  label.r{display:flex;gap:.4rem;align-items:center;color:var(--soft);font-size:.95rem;flex-basis:100%}
+  #msg{min-height:1.5em;color:var(--ink)} #view{display:none}
+  iframe{width:100%;height:80vh;border:1px solid var(--line);border-radius:10px;background:#fff}
+</style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">← 4th Grade Hub</a></p>
+  <h1>Locked PDF Test</h1>
+  <p>Type the hub password once. The PDF opens right here.</p>
+  <form id="f">
+    <input id="p" type="password" autocomplete="off" aria-label="Hub password" placeholder="Hub password">
+    <button type="submit">Open</button>
+    <label class="r"><input id="keep" type="checkbox"> Remember on this computer</label>
+  </form>
+  <p id="msg" role="status"></p>
+  <div id="view"><p><a id="tab" target="_blank" rel="noopener">Open the PDF in its own tab</a> · <a id="forget" href="#">Forget on this computer</a></p><iframe id="pdf" title="The PDF"></iframe></div>
+</main>
+<script>
+(function(){
+  var FILE='locked/test.hql', $=function(i){return document.getElementById(i);}, bytes=null, url=null;
+  function say(t){ $('msg').textContent=t; }
+  function db(fn){ return new Promise(function(ok,no){ var r=indexedDB.open('hub-lock',1); r.onupgradeneeded=function(){ r.result.createObjectStore('k'); }; r.onerror=function(){ no(r.error); };
+    r.onsuccess=function(){ var t=r.result.transaction('k','readwrite'), q=fn(t.objectStore('k')); t.oncomplete=function(){ ok(q&&q.result); r.result.close(); }; t.onerror=function(){ no(t.error); }; }; }); }
+  function load(){ return bytes ? Promise.resolve(bytes) : fetch(FILE,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('file'); return r.arrayBuffer(); }).then(function(b){ bytes=new Uint8Array(b); if(String.fromCharCode.apply(null,bytes.subarray(0,4))!=='HQL1') throw new Error('file'); return bytes; }); }
+  function makeKey(pass,salt){ return crypto.subtle.importKey('raw',new TextEncoder().encode(pass.normalize('NFC')),'PBKDF2',false,['deriveKey']).then(function(m){
+    return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:600000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt']); }); }
+  function show(key){ return load().then(function(b){ return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(20,32)},key,b.subarray(32)); }).then(function(d){
+    if(url) URL.revokeObjectURL(url); url=URL.createObjectURL(new Blob([d],{type:'application/pdf'})); $('pdf').setAttribute('src',url+'#view=FitH'); $('tab').setAttribute('href',url); $('view').style.display='block'; $('f').style.display='none'; say(''); }); }
+  $('f').addEventListener('submit',function(e){ e.preventDefault(); var p=$('p').value; if(!p){ say('Type the password first.'); return; } say('Opening…');
+    load().then(function(b){ return makeKey(p,b.subarray(4,20)); }).then(function(k){ return show(k).then(function(){ $('p').value=''; if($('keep').checked) return db(function(s){ return s.put(k,'key'); }).catch(function(){}); }); })
+      .catch(function(x){ say(x&&x.message==='file' ? 'The PDF could not be loaded. Check the internet and try again.' : 'That password did not work. Try again.'); }); });
+  $('forget').addEventListener('click',function(e){ e.preventDefault(); db(function(s){ return s.delete('key'); }).catch(function(){}).then(function(){ location.reload(); }); });
+  db(function(s){ return s.get('key'); }).then(function(k){ if(k) show(k).catch(function(){ say(''); }); }).catch(function(){});
+})();
+</script>
+</body>
+</html>
