@@ -145,10 +145,11 @@ document.addEventListener('DOMContentLoaded', function(){
   .mats h2{font-family:"Fraunces",serif; font-weight:500; font-size:1.35rem; margin:0 0 .2rem; color:var(--ink);}
   .mats .msub{font-size:.88rem; color:var(--ink-soft); margin:0 0 .8rem;}
   .mats .mgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.8rem 1.2rem;}
+  .mats .mg{min-width:0;}
   .mats .mg b{display:block; font-size:.92rem; color:var(--ink); margin-bottom:.3rem;}
-  .mats .mg div{font-family:"IBM Plex Mono",monospace; font-size:11.5px; line-height:1.9;}
-  .mats .mg a{white-space:nowrap;}
-  .mats .mg .pair{display:block;}
+  .mats .mg div{font-family:"IBM Plex Mono",monospace; font-size:11.5px; line-height:1.6;}
+  .mats .mg a{overflow-wrap:anywhere;}
+  .mats .mg .pair{display:block; margin:.15rem 0 .35rem;}
   .mats .mg .pair a + a{color:var(--ink-faint); margin-left:.35rem;}
 </style>
 </head>
