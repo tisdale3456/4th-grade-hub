@@ -134,6 +134,23 @@ document.addEventListener('DOMContentLoaded', function(){
 </script>
 <!-- hq-theme-switch:end -->
 <style id="al-style">a.al{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:3px}a.al:hover,a.al:focus-visible{text-decoration-style:solid}</style>
+<style id="asm-extras">
+  button.lg{font-family:"IBM Plex Mono",monospace; cursor:pointer; line-height:inherit;}
+  button.lg:hover{background:color-mix(in srgb,var(--lc) 22%,var(--surface));}
+  button.lg[aria-pressed="true"]{background:var(--lc); color:var(--surface);}
+  .lghint{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink-faint); margin:-1.4rem 0 2rem;}
+  tr.ev.off, tr.tbd.off, .qsec.off{display:none;}
+  .next .nt a, .next .nd a{color:inherit;}
+  .mats{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.3rem; margin-bottom:2.2rem;}
+  .mats h2{font-family:"Fraunces",serif; font-weight:500; font-size:1.35rem; margin:0 0 .2rem; color:var(--ink);}
+  .mats .msub{font-size:.88rem; color:var(--ink-soft); margin:0 0 .8rem;}
+  .mats .mgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.8rem 1.2rem;}
+  .mats .mg b{display:block; font-size:.92rem; color:var(--ink); margin-bottom:.3rem;}
+  .mats .mg div{font-family:"IBM Plex Mono",monospace; font-size:11.5px; line-height:1.9;}
+  .mats .mg a{white-space:nowrap;}
+  .mats .mg .pair{display:block;}
+  .mats .mg .pair a + a{color:var(--ink-faint); margin-left:.35rem;}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -146,11 +163,12 @@ document.addEventListener('DOMContentLoaded', function(){
   </header>
 
   <div class="legend">
-    <span class="lg s">Screener · all students</span>
-    <span class="lg i">Interim · tied to a unit</span>
-    <span class="lg m">Summative · state</span>
-    <span class="lg q">Science quarterly · district</span>
+    <button type="button" class="lg s" data-k="s" aria-pressed="false">Screener · all students</button>
+    <button type="button" class="lg i" data-k="i" aria-pressed="false">Interim · tied to a unit</button>
+    <button type="button" class="lg m" data-k="m" aria-pressed="false">Summative · state</button>
+    <button type="button" class="lg q" data-k="q" aria-pressed="false">Science quarterly · district</button>
   </div>
+  <p class="lghint" id="lghint">Tap a label to show only that kind of test.</p>
 
   <div class="next" id="nextcard">
     <div class="nh"><span class="live"></span><span id="ntag">Next up</span></div>
@@ -158,6 +176,12 @@ document.addEventListener('DOMContentLoaded', function(){
     <div class="nd" id="ndate">reading today's date…</div>
     <div class="nn" id="nnote"></div>
   </div>
+
+  <section class="mats" id="materials">
+    <h2>Testing materials</h2>
+    <p class="msub">Everything you need to give and score DIBELS, progress monitoring, fluency and QPS. Scoring guides sit right after the forms they go with.</p>
+    <div class="mgrid"><div class="mg"><b>DIBELS · benchmark (BOY · MOY · EOY)</b><div><span class="pair"><a href="open.html#f=3/a662a849b856f37b7cb8086f5ba825d8&amp;t=DIBELS%20ORF%20Benchmark%20StudentMaterials" target="_blank" rel="noopener">ORF passages</a></span><span class="pair"><a href="open.html#f=3/d2b975fb7c54f00209aa559615b24525&amp;t=DIBELS%20Maze%20Benchmark%20StudentMaterials" target="_blank" rel="noopener">Maze passages</a><a href="open.html#f=3/07a19ada2c8be581d25d8024e13e4b63&amp;t=DIBELS%20Maze%20Benchmark%20AdminScoringGuide" target="_blank" rel="noopener">Maze admin &amp; scoring guide</a></span></div></div><div class="mg"><b>Progress monitoring · Oct 26, Nov 9, Nov 30</b><div><span class="pair"><a href="open.html#f=2/7f89d3a84de7b8694e069f1cf0e6176e&amp;t=DIBELS%20QPS%20ProgressMonitoring%20Schedule%202026-27" target="_blank" rel="noopener">District schedule (DIBELS, QPS, progress monitoring)</a></span><span class="pair"><a href="open.html#f=3/171e9f5f259c0f029e3f5ea02efb2ca9&amp;t=DIBELS%20ORF%20ProgressMonitoring%20StudentMaterials" target="_blank" rel="noopener">ORF forms 1–20</a></span><span class="pair"><a href="open.html#f=3/ed62de5603736365172bf16191f59931&amp;t=DIBELS%20Maze%20ProgressMonitoring%20StudentMaterials" target="_blank" rel="noopener">Maze booklet</a><a href="open.html#f=3/b46dbd059f6d39d6a131ed69d4665903&amp;t=DIBELS%20Maze%20ProgressMonitoring%20AdminScoringGuide" target="_blank" rel="noopener">Maze admin &amp; scoring guide</a></span></div></div><div class="mg"><b>Fluency · DIBELS ORF</b><div><span class="pair"><a href="open.html#f=3/a662a849b856f37b7cb8086f5ba825d8&amp;t=DIBELS%20ORF%20Benchmark%20StudentMaterials" target="_blank" rel="noopener">Benchmark passages</a></span><span class="pair"><a href="open.html#f=3/171e9f5f259c0f029e3f5ea02efb2ca9&amp;t=DIBELS%20ORF%20ProgressMonitoring%20StudentMaterials" target="_blank" rel="noopener">Progress monitoring forms 1–20</a></span></div></div><div class="mg"><b>QPS · Sep, Jan, May–Jun</b><div><span class="pair"><a href="open.html#f=3/97bd7aa444910e24322faa821185bafa&amp;t=QPS%20Grades2-6%20AdminScoringGuide" target="_blank" rel="noopener">Admin &amp; scoring guide + student probe</a></span></div></div><div class="mg"><b>How to give and score DIBELS</b><div><span class="pair"><a href="open.html#f=3/c5efb4f7f4ca0bb9178aabb99a741df7&amp;t=DIBELS8%20AdminScoringGuide%20National" target="_blank" rel="noopener">Administration &amp; scoring guide</a></span><span class="pair"><a href="open.html#f=3/dae245633ea428aa943124ecff9be294&amp;t=DIBELS8%20AdminScoringGuide%20National%20p142-147" target="_blank" rel="noopener">Grade 4 scoring worksheet · p.142</a></span></div></div></div>
+  </section>
 
   <!-- Q1 -->
   <div class="qsec">
@@ -282,13 +306,14 @@ document.addEventListener('DOMContentLoaded', function(){
     });
     var t=cur||next;
     function txt(id,v){var el=document.getElementById(id); if(el) el.textContent=v;}
+    function lnk(id,v,h){var el=document.getElementById(id); if(!el) return; el.textContent=''; if(!h){el.textContent=v; return;} var a=document.createElement('a'); a.className='al'; a.setAttribute('hr'+'ef', h); a.textContent=v; el.appendChild(a);}
     if(t){
       t.classList.add('nowrow');
       var name=t.querySelector('.nm').childNodes[0].textContent.trim();
       var sub=t.querySelector('.nm small');
       txt('ntag', cur?'Open now':'Next up');
-      txt('ntitle', name);
-      txt('ndate', t.querySelector('.dt').textContent + (cur?'  ·  window is open':''));
+      lnk('ntitle', name, t.id ? '#'+t.id : null);
+      var wk=t.querySelector('.dt a'); lnk('ndate', t.querySelector('.dt').textContent + (cur?'  ·  window is open':''), wk ? wk.getAttribute('href') : null);
       txt('nnote', sub?sub.textContent:'');
     } else {
       txt('ntag','All windows passed'); txt('ntitle','Year complete'); txt('ndate','');
@@ -298,5 +323,26 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 })();
 </script>
+<script id="asm-extras-js">
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('button.lg')), hint=document.getElementById('lghint');
+  if(!btns.length) return;
+  var names={"s": "screener", "i": "interim", "m": "state summative", "q": "science quarterly"};
+  function show(k){
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k===k ? 'true' : 'false'); });
+    [].slice.call(document.querySelectorAll('tr.ev, tr.tbd')).forEach(function(r){
+      var tag=r.querySelector('.tag');
+      r.classList.toggle('off', !!k && !(tag && tag.classList.contains(k)));
+    });
+    [].slice.call(document.querySelectorAll('.qsec')).forEach(function(s){
+      var rows=s.querySelectorAll('tr.ev, tr.tbd'), on=s.querySelectorAll('tr.ev:not(.off), tr.tbd:not(.off)');
+      s.classList.toggle('off', !!k && rows.length>0 && on.length===0);
+    });
+    if(hint) hint.textContent = k ? 'Showing only ' + names[k] + ' tests. Tap the label again to show every test.' : 'Tap a label to show only that kind of test.';
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('aria-pressed')==='true' ? null : b.dataset.k); }); });
+})();
+</script>
+<details class="hq-whole-books" style="max-width:860px;margin:1.5rem auto 4.5rem;padding:0 1rem;font:13px/1.7 system-ui,sans-serif;color:var(--ink-soft,#565A64)"><summary style="cursor:pointer">Whole books (PDF)</summary><p style="margin:.4rem 0">The links above open only the pages they name. These open the whole book: <a href="open.html#f=3/c5efb4f7f4ca0bb9178aabb99a741df7&amp;t=DIBELS8%20AdminScoringGuide%20National" target="_blank" rel="noopener" style="color:inherit">DIBELS8 AdminScoringGuide National</a></p></details>
 </body>
 </html>
