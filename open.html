@@ -39,7 +39,7 @@
 <iframe id="pdf" title="PDF"></iframe>
 <script>
 (function(){
-  var SALT='1c16e5551086bb2f2953db7f090ca6c6', CHECK='c7f98076d8879b8a96cb287c2fd6b714', SITES=["https://tisdale3456.github.io/4th-grade-files-1/", "https://tisdale3456.github.io/4th-grade-files-2/", "https://tisdale3456.github.io/4th-grade-files-3/"];
+  var SALT='1c16e5551086bb2f2953db7f090ca6c6', CHECK='c7f98076d8879b8a96cb287c2fd6b714', SITES=["https://tisdale3456.github.io/4th-grade-files-1/", "https://tisdale3456.github.io/4th-grade-files-2/", "https://tisdale3456.github.io/4th-grade-files-3/"], ADMIN={"salt": "e1522c594111f15113f5ed0b0a3abfc9", "wrap": "40e8cfc66cce74c00dc820f71a743e8c0369cc7ae8de395f4d01a35142b7b9ee77c7d3421bb81aadda4cab7923949954a26a3915a8643a38c7bcce03"};   // ADMIN: null, or this hub's key sealed with the administrator password (set-admin-password.js)
   var $=function(i){ return document.getElementById(i); }, q=new URLSearchParams(location.hash.slice(1)), f=(q.get('f')||'').match(/^(\d+)\/([0-9a-f]{32})(?:\.(\d+))?$/), NAME='key-'+SALT.slice(0,12);
   if(q.get('t')){ document.title=q.get('t'); $('name').textContent=q.get('t'); }
   function hex(s){ var a=new Uint8Array(s.length/2); for(var i=0;i<a.length;i++) a[i]=parseInt(s.substr(i*2,2),16); return a; }
@@ -49,11 +49,17 @@
     r.onsuccess=function(){ var t=r.result.transaction('k','readwrite'), g=fn(t.objectStore('k')); t.oncomplete=function(){ ok(g&&g.result); r.result.close(); }; t.onerror=function(){ no(t.error); }; }; }); }
   // capitals, extra spaces, curly quotes and long dashes do not matter (the same rule is in set-hub-password.js)
   function canon(p){ return p.normalize('NFC').toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\s+/g,' ').trim(); }
-  function derive(pass){ return crypto.subtle.importKey('raw',new TextEncoder().encode(canon(pass)),'PBKDF2',false,['deriveBits']).then(function(m){
-    return crypto.subtle.deriveBits({name:'PBKDF2',salt:hex(SALT),iterations:600000,hash:'SHA-256'},m,256); }).then(function(bits){
-    return crypto.subtle.importKey('raw',bits,{name:'HMAC',hash:'SHA-256'},false,['sign']).then(function(h){ return crypto.subtle.sign('HMAC',h,new TextEncoder().encode('check')); }).then(function(s){
-      var got=[].map.call(new Uint8Array(s),function(x){ return ('0'+x.toString(16)).slice(-2); }).join('').slice(0,32); if(got!==CHECK) throw new Error('password');
-      return crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']); }); }); }
+  function bitsFrom(pass,salt){ return crypto.subtle.importKey('raw',new TextEncoder().encode(canon(pass)),'PBKDF2',false,['deriveBits']).then(function(m){
+    return crypto.subtle.deriveBits({name:'PBKDF2',salt:hex(salt),iterations:600000,hash:'SHA-256'},m,256); }); }
+  function checkOf(bits){ return crypto.subtle.importKey('raw',bits,{name:'HMAC',hash:'SHA-256'},false,['sign']).then(function(h){ return crypto.subtle.sign('HMAC',h,new TextEncoder().encode('check')); }).then(function(s){
+    return [].map.call(new Uint8Array(s),function(x){ return ('0'+x.toString(16)).slice(-2); }).join('').slice(0,32); }); }
+  // the hub password makes this hub's key; the administrator password opens a sealed copy of the same key
+  function viaAdmin(pass){ if(!ADMIN) return Promise.reject(new Error('password'));
+    return bitsFrom(pass,ADMIN.salt).then(function(a){ return crypto.subtle.importKey('raw',a,'AES-GCM',false,['decrypt']); }).then(function(ak){
+      var w=hex(ADMIN.wrap); return crypto.subtle.decrypt({name:'AES-GCM',iv:w.subarray(0,12)},ak,w.subarray(12)); }).then(function(bits){
+      return checkOf(bits).then(function(c){ if(c!==CHECK) throw new Error('password'); return bits; }); },function(){ throw new Error('password'); }); }
+  function derive(pass){ return bitsFrom(pass,SALT).then(function(bits){ return checkOf(bits).then(function(c){ return c===CHECK ? bits : viaAdmin(pass); }); }).then(function(bits){
+    return crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']); }); }
   function part(i){ return fetch(SITES[f[1]-1]+f[2].slice(0,2)+'/'+f[2]+'.hql'+(i?'.'+i:'')).then(function(r){ if(!r.ok) throw new Error('file'); return r.arrayBuffer(); },function(){ throw new Error('file'); }); }
   function load(){ var n=Number(f[3]||1), i=0, got=[]; function next(){ if(i>=n) return got; if(n>1) say('Opening a big book… part '+(i+1)+' of '+n); return part(i++).then(function(b){ got.push(new Uint8Array(b)); return next(); }); }
     return Promise.resolve(next()).then(function(a){ var len=0, at=0; a.forEach(function(x){ len+=x.length; }); var all=a.length===1?a[0]:new Uint8Array(len); if(a.length>1) a.forEach(function(x){ all.set(x,at); at+=x.length; });
