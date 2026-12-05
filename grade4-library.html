@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAYFBMVEWXp6EkUEstU0zZ3NUsUk1ScGpVVVUsUUtzi4USPTcA/wC+x8BognwaQz0sUkz39e4AAADv7uckS0UeRkB9k4y7xL3BycIAf38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIJ+VwAAAAGHRSTlP/KMj/oP8DVf//Af////7/AP///////wIBb67TAAABfklEQVR42u2XwbKDMAhFMdGqVUlCqv3/P30hmo4LO6awfXdVR++RMhgAfNbb+6Y1WCnTNtnCgsPeV7sPRn8gGPBIb8eflaJ47IDkR5EyAVIgQj8T3gwQ+xMhARrfygGtb8D3qFDv4Wk0APOEBlVqoNUBWjA6gIGKhyjry01Ape4BtAYbgnUvkgEiuF2vKALEwQW2ByGAurC/XwggtHsAYgA4FYATCGtGiACxc86iHMAJDN0yySOwzg2RxBFwAiGiGMAJ3AjFAOIEGjmAK8h1hHLAlhMgBuQKIhQD0ieYKgjFgL2CSAzICZyjPIJkKQk4A6D2SMsJHGPRWADDSHGhewDN6XE4yR5n4soXM90Dyhl0KYj3gC0BwknFm38DVQHCFcDVAqxzqr+AsE3bSWsB2nWbbEUERyv9aPkU0njZYuG+NRaAsDeS4lj/BxTApBswUn/hCUcx4uiHrFKa3wDqQVM96qqHbfW4r1449CuPdunSr33qxVO/+uqXb9X6/weXLeEfTIs4pAAAAABJRU5ErkJggg==">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEUuUUrZ3NWQopx1jIYSPDYXQTtHaGK9xsA+YFq2wLksUkz6+PEiSkTt7OYAAABZdnCptrAAf38sUkwsUUwsUk1hfHZ9k40eRkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADEju/1AAAAGHRSTlMW/////////////v///wD//wLaRIn///8hSVbgAAAAuklEQVR42oWT2w7DIAxDA213IQZ6gfL/fzqoNqkrJZjHHCWWsMktjsJqbrQGKsPFbaapzS0kzQtBZEQRBRkIVPsDzk6rC7jeuM4fSvGMNmAUswTgzdYKwKStZgFIkf0gAHixHqUNUArY20CabYbaQNrZQwDgeRiB8TA54WaDUj7mV0w+fayAVFaf5HEFNLMI4BF9VvtETsEhweSX26W/+JmVAAzcCUwV67XO7H9ou7HvFqdbvX55O/X/AFxVKoTa8EbpAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAYFBMVEVXdG7N0swgV1IkS0UsUkwsUkw/Pz9eXl6aqqR2jYe5wrxqg30A//9/AAAAAH8qVT8aQz2/yMEUPjksUkzz8eoAAAAjS0Xv7ucAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC6tu/eAAAAGHRSTlP//xvwo2EEAv////8BAgIM/////v8A//+WN7vyAAADdklEQVR42u3d2Y7bMAwFUEaU7SyztZLl///TysnIq7ykmSa8BfnQhxYDHBCkLWlckeqlKNs/jCmsZffEYGsLYzpANij/16b9iQh+qncoL1p3ae5Am+oqdi+Nq7sye9Exy+bF4m+3yRfJHG2kkBPbbKPLWBhOUMQiKbfQpi7YiQouZrmmaWkUTlwU0xIZoStB1Typ7GoJHcvZCY1xYROEeaImDPNYTYN6dk62upqixZuH6i7T4s2teoyuaisfbVOq6bsJAcytuuzRlcT3YP7dWHVoYxgDzbc9DSElOqU6oqs342DCvFU3NEYXDp4gVL/XQIluH9bvEV0iJfr22KMaK9HX9yKVOI+O9AApyXxYLLT9MIRWHW19EFp1tPVBtUVD25o+HVx8ksFDGyrw0AVZPLTFRDMemskBhqKzEeYhHR0czUM8+pefBwXRaD76ZmZuZKP55D1apgN5OHRwh0xxSEef82bJ6GwTCkfzxS+FWHSgBg+91ISS0eHo4TLNa2ahaCa/FiLRa00oN9MH36Ch+ybEebmkJmz8EWbtkZZ2jT/ALJgCJ2lc68NkuoMSzNJ0UNDsQDId91fJHGEY6GETOhB0X8S3DTcGukNeGCXToyYEQadDjsafgwNBD5sQBT1tQgx0d8hxYgeCnjUhADodcvRNKB+d9leDJgTI9HBpB4Lu91cndiDobBMKR3P/VgkOBL3QhMIznW9C0ejQFfSJHQh6sQkFoyf7Kwh0OuSIZg4o6JUmFIteLWih6PEhBwZ6vQllonP7K/novgkZJdNbTSgR3R9yHIMDQW83oTz0jiYUiD6PTxoR0HuaUBo6f8ghG72yvxKc6fWl3Y5fNz8f3R9y0O+wHryE/nrs01P6+y85zrQZh/zvxk8Pfnp670+Ei//pOPxrdPtWGXw0usFpdvxD8wQ0ecBMK1rRila0ohX9WrS+xh9ZmtI9IWRp6sIdIWYT8BNf98r+H0WKVrSiFa1oRSta0YpWtKIVrWhF/4foRjoa71KSpeMo2RftLJw86eVRMGjIC9H0vrxnoSGvU4S8uBLyilDIy1gxr71FvGAY8ipnyEuzIa8nx7wIHvLKfcjhBphjJCAHdmCORsEcQgM57gdzsBLmCCvQYWGIY9kwB+BhjhrEHOqIOT4Tc1Ap5khY0OG7mGOOMQdKg47uxhySLn0c/R+ac04IBAqpBwAAAABJRU5ErkJggg==">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 4 District Library</title>
+  <style>
+  :root{
+    --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+    --ink:#23252C; --ink-soft:#565A64; --ink-faint:#8B8E97;
+    --line:#E4DFD3; --line-soft:#EEEAE0;
+    --brand:#8A4A2F; --on-brand:#FFFFFF;
+    --q1:#46579E; --q2:#A9761F; --q3:#BC5A38; --q4:#57843A;
+    --shadow:0 1px 2px rgba(35,37,44,.04), 0 6px 20px rgba(35,37,44,.05);
+    --maxw:1000px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+      --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+      --line:#3A392F; --line-soft:#312F27;
+      --brand:#E0A183; --on-brand:#2A1509;
+      --q1:#8C9AD8; --q2:#D6A94F; --q3:#E38A65; --q4:#8FBE6E;
+      --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#E0A183; --on-brand:#2A1509;
+    --q1:#8C9AD8; --q2:#D6A94F; --q3:#E38A65; --q4:#8FBE6E;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.4rem,4vw,3.2rem) clamp(1.1rem,4vw,2rem) 4rem;}
+  h1,h2,h3{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance; margin:0;}
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline; text-underline-offset:3px;}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:4px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+  .mast{border-bottom:1px solid var(--line); padding-bottom:1.4rem; margin-bottom:1.8rem;}
+  .mast .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;}
+  .mast .kicker .dot{width:6px; height:6px; border-radius:50%; background:var(--brand);}
+  .mast h1{font-size:clamp(2.2rem,6vw,3.5rem); line-height:1.02; margin:.45rem 0 .25rem; letter-spacing:-.01em;}
+  .mast .sub{font-size:1.02rem; color:var(--ink-soft); max-width:64ch;}
+  .mast .meta{display:flex; flex-wrap:wrap; gap:.5rem .9rem; margin-top:1rem; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-faint);}
+  .mast .meta b{color:var(--ink-soft); font-weight:500;}
+
+  .qsec{margin-bottom:2rem;}
+  .qhead{display:flex; align-items:baseline; gap:.8rem; flex-wrap:wrap; padding:.55rem .9rem; border-radius:10px 10px 0 0; background:color-mix(in srgb,var(--qc) 12%,var(--surface)); border:1px solid color-mix(in srgb,var(--qc) 28%,transparent); border-bottom:none;}
+  .qhead .qn{font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--qc); font-weight:500;}
+  .qhead .qd{font-size:12.5px; color:var(--ink-soft);}
+  .q1{--qc:var(--q1)} .q2{--qc:var(--q2)} .q3{--qc:var(--q3)} .q4{--qc:var(--q4)}
+
+  .mlist{background:var(--surface); border:1px solid var(--line); border-radius:0 0 12px 12px; padding:.2rem 1rem;}
+  .mitem{display:flex; gap:.85rem; padding:.9rem 0; border-bottom:1px solid var(--line-soft);}
+  .mitem:last-child{border-bottom:none;}
+  .mitem .mk{flex:none; width:2rem; height:2rem; margin-top:.1rem; border-radius:8px; display:grid; place-items:center; font-family:"IBM Plex Mono",monospace; font-size:12.5px; font-weight:500; color:var(--qc); background:color-mix(in srgb,var(--qc) 13%,var(--surface)); border:1px solid color-mix(in srgb,var(--qc) 26%,transparent);}
+  .mitem .mx{flex:1; min-width:0; display:flex; flex-direction:column; gap:.3rem;}
+  .mitem .mt{font-size:1rem; color:var(--ink); font-weight:500;}
+  .mitem .md{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--ink-faint); font-variant-numeric:tabular-nums;}
+  .mitem .mr{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.2rem;}
+  .res{font-family:"IBM Plex Mono",monospace; font-size:11px; padding:.24rem .6rem; border-radius:7px; background:var(--surface-2); border:1px solid var(--line); color:var(--brand);}
+  .res:hover{text-decoration:underline;}
+  .res.missing{color:var(--ink-faint); background:none; border-style:dashed;}
+
+  .folder{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.3rem; margin-top:2.2rem; box-shadow:var(--shadow);}
+  .folder h3{font-size:1.05rem; margin-bottom:.7rem;}
+  .fl{display:flex; flex-direction:column;}
+  .fl a{display:flex; align-items:baseline; gap:.5rem; padding:.55rem .2rem; border-bottom:1px solid var(--line-soft); font-size:.9rem;}
+  .fl a:last-child{border-bottom:none;}
+  .fl a .arw{color:var(--ink-faint); font-family:"IBM Plex Mono",monospace; font-size:11px;}
+
+  .foot{border-top:1px solid var(--line); margin-top:1.8rem; padding-top:1.3rem; font-size:.82rem; color:var(--ink-faint); line-height:1.6; max-width:78ch;}
+  .foot b{color:var(--ink-soft); font-weight:500;}
+
+  @media (max-width:700px){
+    .mitem{flex-direction:column;}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .mast{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;}
+    @keyframes rise{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  }
+  </style>
+<style id="al-style">a.al{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:3px}a.al:hover,a.al:focus-visible{text-decoration-style:solid}</style>
+<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<script>
+(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
+    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
+    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{color:var(--ink,#23221e);}
+  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{font-size:14px; line-height:1;}
+  @media print{.hq-theme{display:none;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
+  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  var cur=saved(), b=document.createElement('button');
+  b.type='button'; b.className='hq-theme';
+  function show(){
+    var nx=MODES[(MODES.indexOf(cur)+1)%3];
+    b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[cur]+'</span>'+NAME[cur];
+    b.setAttribute('aria-label', 'Color theme: '+NAME[cur]+(cur==='auto'?' (follows your computer)':'')+'. Click for '+NAME[nx]+'.');
+    b.title=b.getAttribute('aria-label');
+  }
+  b.addEventListener('click', function(){
+    cur=MODES[(MODES.indexOf(cur)+1)%3];
+    try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
+    apply(cur); show();
+  });
+  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
+  show(); document.body.appendChild(b);
+});
+</script>
+<!-- hq-theme-switch:end -->
+</head>
+<body>
+<div class="wrap">
+  <h2 class="sr-only">Every Grade 4 file in the district Curriculum Warehouse that is not on another page of this hub, by subject.</h2>
+  <header class="mast">
+    <div class="kicker"><span class="dot"></span> <a href="index.html" style="color:inherit;">4th Grade Hub</a> · District Library</div>
+    <h1>Grade 4 District Library</h1>
+    <p class="sub">Every Grade 4 file in the district&rsquo;s Curriculum Warehouse that this hub didn&rsquo;t have yet, plus the grades 3&ndash;6 files a Grade 4 teacher uses: newest year first in each subject. Each one opens as a PDF copy; hover a file for its original type, size and date.</p>
+    <div class="meta"><span><b>Files</b> 184 copied (198 MB) · 2 on SharePoint only</span><span><b>Source</b> Curriculum Warehouse, read Dec 5, 2026</span></div>
+  </header>
+  <p class="foot" style="margin-top:0;"><b>Jump to:</b> <a class="res" href="#ela">Reading and writing (55)</a> <a class="res" href="#math">Math (63)</a> <a class="res" href="#science">Science (7)</a> <a class="res" href="#social-studies">Social studies (7)</a> <a class="res" href="#sel">Social-emotional learning (SEL) (9)</a> <a class="res" href="#academic-technology">Technology (Common Sense digital citizenship lessons) (25)</a> <a class="res" href="#multilingual">Multilingual learners (15)</a> <a class="res" href="#visual-and-performing-arts">Art, music, theatre and dance (5)</a></p>
+
+  <div class="qsec" id="ela">
+    <div class="qhead q1"><span class="qn">Reading and writing</span><span class="qd">55 files</span></div>
+    <div class="mlist">
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2026-2027</div>
+          <div class="md">2026–27 · 1 file</div>
+          <div class="mr"><a class="res" href="open.html#f=3/bc5bc2b9c0815e18d3b55f949944a248&amp;t=Instructional%20Routines%20Hanbook" target="_blank" rel="noopener" title="PDF · 15.9 MB · changed 2026-08-11">Instructional Routines Hanbook</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2026-2027 › Differentiation Documents</div>
+          <div class="md">2026–27 · 4 files</div>
+          <div class="mr"><a class="res" href="open.html#f=2/056ca92f2512b175cc3aa921e59cd864&amp;t=English%20Learner%20Guide-TeacherEdition" target="_blank" rel="noopener" title="PDF · 39.7 MB · changed 2026-08-09">English_Learner_Guide-TeacherEdition</a> <a class="res" href="open.html#f=1/b147c2b3ab92eb7713832aa19817bc68&amp;t=FeelingFaces%20cards%20EN-SP" target="_blank" rel="noopener" title="PDF · 3.5 MB · changed 2026-08-11">FeelingFaces_cards_EN-SP</a> <a class="res" href="open.html#f=1/c8a974f60a4248f7e69c0940990e40ba&amp;t=Station%20Rotation%20Lesson%20Template" target="_blank" rel="noopener" title="PDF · 39 KB · changed 2026-08-28">Station Rotation Lesson Template</a> <a class="res" href="open.html#f=1/fc4bc3a131d4b56aa78962e8803fc774&amp;t=Tools-for-Small-Group-Intervention.pdf%20%282%29" target="_blank" rel="noopener" title="PDF · 895 KB · changed 2026-08-09">Tools-for-Small-Group-Intervention.pdf (2)</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2026-2027 › Elementary</div>
+          <div class="md">2026–27 · 2 files</div>
+          <div class="mr"><a class="res" href="open.html#f=1/0381b2ddeb13febd84756780361b154b&amp;t=Decodable%20books%20for%20older%20readers%20Scope%20and%20Sequence%20Oct%2026" target="_blank" rel="noopener" title="PDF · 2.0 MB · changed 2026-10-14">Decodable_books_for_older_readers_Scope_and_Sequence_Oct_26</a> <a class="res" href="open.html#f=3/7a8ef46736efbe38e58e70aa5cd1dd7b&amp;t=Grade%20%20Unit%202026-2027%20Template%203-6" target="_blank" rel="noopener" title="Word → PDF · 247 KB · changed 2026-06-15">Grade _Unit_2026-2027­­_Template_3-6</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2026-2027 › Elementary › Grade 4</div>
+          <div class="md">2026–27 · 6 files</div>
+          <div class="mr"><a class="res" href="open.html#f=2/8cfb3c531d295ad07303485f2f36f7be&amp;t=4%20grade%20Q1%20Week%20at%20a%20Glance%202026-2027%20FINAL" target="_blank" rel="noopener" title="Word → PDF · 353 KB · changed 2026-08-20">4 grade Q1 Week at a Glance 2026-2027 FINAL</a> <a class="res" href="open.html#f=2/d064d852e83233d098dbd0a5d64fde47&amp;t=4%20grade%20Q1%20Week%20at%20a%20Glance%202026-2027%20FINAL1" target="_blank" rel="noopener" title="Word → PDF · 409 KB · changed 2026-11-23">4 grade Q1 Week at a Glance 2026-2027 FINAL1</a> <a class="res" href="open.html#f=3/29d6134d0eef9bd710bee748164169ad&amp;t=4%20grade%20Q2%20Week%20at%20a%20Glance%202026-2027" target="_blank" rel="noopener" title="Word → PDF · 347 KB · changed 2026-12-02">4 grade Q2 Week at a  Glance 2026-2027</a> <a class="res" href="open.html#f=1/4d03905ccad9a107dde726aca98fb9a7&amp;t=Grade%204%20Unit%202%202026-2027" target="_blank" rel="noopener" title="Word → PDF · 816 KB · changed 2026-10-22">Grade 4 Unit 2_2026-2027</a> <a class="res" href="open.html#f=3/a69abd4b7e00dfe15c0445d4eea0c6ca&amp;t=Grade%204%202026-2027%20Pacing%20Guide" target="_blank" rel="noopener" title="Word → PDF · 573 KB · changed 2026-08-16">Grade 4_2026-2027_Pacing Guide</a> <a class="res" href="open.html#f=2/202d90e8709e3204386ea4ae6cad007f&amp;t=Grade%204%20Unit%201%202026-2027%20FINAL" target="_blank" rel="noopener" title="Word → PDF · 694 KB · changed 2026-10-22">Grade 4_Unit 1_2026-2027 FINAL</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2026-2027 › Elementary › Graphic Organizers</div>
+          <div class="md">2026–27 · 9 files</div>
+          <div class="mr"><a class="res" href="open.html#f=3/c48d2b02b27650524bca731d5759bafe&amp;t=Alike%20and%20Different%20Graphic%20Organizer" target="_blank" rel="noopener" title="image → PDF · 31 KB · changed 2026-08-13">Alike and Different Graphic Organizer</a> <a class="res" href="open.html#f=3/9e77dea41f7424ab7757ded7879da005&amp;t=Character%20Analysis" target="_blank" rel="noopener" title="image → PDF · 35 KB · changed 2026-08-13">Character Analysis</a> <a class="res" href="open.html#f=3/ff6fd4b6c8abbbbcbabef25ae07ce1df&amp;t=Character%20Inference%20Graphic%20Organizer" target="_blank" rel="noopener" title="image → PDF · 47 KB · changed 2026-08-13">Character Inference Graphic Organizer</a> <a class="res" href="open.html#f=3/9563ddad371196e75297f928fb155e4a&amp;t=Character%20Problem%20Solution%20Chart" target="_blank" rel="noopener" title="image → PDF · 38 KB · changed 2026-08-13">Character Problem Solution Chart</a> <a class="res" href="open.html#f=3/0162a87a43474c760f844ce50ee0375e&amp;t=Fact%20vs.%20Opinion%20Graphic%20Organizer" target="_blank" rel="noopener" title="image → PDF · 26 KB · changed 2026-08-13">Fact vs. Opinion Graphic Organizer</a> <a class="res" href="open.html#f=3/e69633b4275e694ccae10707f89efaba&amp;t=Inference%20Graphic%20Organizer%20CLUES" target="_blank" rel="noopener" title="image → PDF · 34 KB · changed 2026-08-13">Inference Graphic Organizer CLUES</a> <a class="res" href="open.html#f=3/83e6cfafe604dc179e4a536af86cf6f8&amp;t=Problem%20Solution%20Graphic%20Organizer" target="_blank" rel="noopener" title="image → PDF · 34 KB · changed 2026-08-13">Problem_Solution Graphic Organizer</a> <a class="res" href="open.html#f=3/4be874e67662d780d9945a8d392f840e&amp;t=Story%20Element%20Chart" target="_blank" rel="noopener" title="image → PDF · 8 KB · changed 2026-08-13">Story Element Chart</a> <a class="res" href="open.html#f=3/dfd2c4f1882c80eea5a531dd67139c56&amp;t=Venn%20Diagram" target="_blank" rel="noopener" title="image → PDF · 45 KB · changed 2026-08-13">Venn Diagram</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2026-2027 › Empowering Writers</div>
+          <div class="md">2026–27 · 1 file</div>
+          <div class="mr"><a class="res" href="open.html#f=3/3837d83055522f1f8e18f8302832357f&amp;t=Narrative%20Writing%20Diamond%20%28G2-8%29" target="_blank" rel="noopener" title="PDF · 142 KB · changed 2026-09-23">Narrative Writing Diamond (G2-8)</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2025-2026 › K-6 ELA  SY25-26 › Curriculum 2025-2026 › Grade 4</div>
+          <div class="md">2025–26 · 8 files</div>
+          <div class="mr"><a class="res" href="open.html#f=3/f54afd5b2a05cd6b150e1054f00e8868&amp;t=4th%20grade%20scope%20and%20sequence" target="_blank" rel="noopener" title="Word → PDF · 354 KB · changed 2026-01-16">4th grade scope and sequence</a> <a class="res" href="open.html#f=2/eb26d21eb12f927c78fe06b09d88eafa&amp;t=Grade%204%20Start%20Smart" target="_blank" rel="noopener" title="Word → PDF · 152 KB · changed 2025-08-19">Grade 4 Start Smart</a> <a class="res" href="open.html#f=1/14e737b58e49a1f47749af6f228efafa&amp;t=Grade%204-Unit%201-%2025.26" target="_blank" rel="noopener" title="Word → PDF · 146 KB · changed 2025-08-19">Grade 4-Unit 1- 25.26</a> <a class="res" href="open.html#f=2/db8839f81ce7dc3072b62d29796a4dc1&amp;t=Grade%204-Unit%202-%2025.26" target="_blank" rel="noopener" title="Word → PDF · 172 KB · changed 2025-08-19">Grade 4-Unit 2- 25.26</a> <a class="res" href="open.html#f=1/b417c8a28fde0779afbbfef18b4529be&amp;t=Grade%204-Unit%203-%2025.26" target="_blank" rel="noopener" title="Word → PDF · 182 KB · changed 2025-08-19">Grade 4-Unit 3- 25.26</a> <a class="res" href="open.html#f=3/8843a431ac95b19303f4056f323686aa&amp;t=Grade%204-Unit%204-%2025.26" target="_blank" rel="noopener" title="Word → PDF · 194 KB · changed 2025-08-19">Grade 4-Unit 4- 25.26</a> <a class="res" href="open.html#f=2/af5b8367cde64aaef945af43a4f54479&amp;t=Grade%204-Unit%205-%2025.26" target="_blank" rel="noopener" title="Word → PDF · 184 KB · changed 2025-08-19">Grade 4-Unit 5- 25.26</a> <a class="res" href="open.html#f=1/d49be1006f5ef11ce37668ab8e4f6ab0&amp;t=Grade%204-Unit%206-%2025.26" target="_blank" rel="noopener" title="Word → PDF · 144 KB · changed 2025-08-19">Grade 4-Unit 6- 25.26</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 1 › K-6</div>
+          <div class="md">2024–25 · 5 files</div>
+          <div class="mr"><a class="res" href="open.html#f=3/00ef0e855fcad436ecaeb8ee26df34f2&amp;t=2024-2025%20Pacing%20Calendar%20Grade%204%20revised" target="_blank" rel="noopener" title="Word → PDF · 465 KB · changed 2025-01-27">2024-2025 Pacing Calendar Grade 4 revised</a> <a class="res" href="open.html#f=1/c48f232361880e998e90dfaf7741d58c&amp;t=2024-2025%20Scope%20%26%20Sequence%20for%20ELA%20Q%201%20Grade%204%20revised" target="_blank" rel="noopener" title="Word → PDF · 352 KB · changed 2025-01-27">2024-2025 Scope &amp; Sequence for ELA Q 1 Grade 4 revised</a> <a class="res" href="open.html#f=3/4b780bbd94c8665ab2bf074a4375d119&amp;t=2024-2025%20UNIT%20PLAN%20ELA%20Q1%20Grade%204" target="_blank" rel="noopener" title="Word → PDF · 343 KB · changed 2025-01-27">2024-2025 UNIT PLAN ELA Q1 Grade 4</a> <a class="res" href="open.html#f=1/c4b520e2b5750f02d4818078d332b284&amp;t=Fourth%20Grade%20Unit%201%20-%20Lesson%201%20Intellectual%20Prep%20-%20ELA" target="_blank" rel="noopener" title="Word → PDF · 1.2 MB · changed 2025-01-27">Fourth  Grade Unit 1 - Lesson 1 Intellectual Prep - ELA</a> <a class="res" href="open.html#f=3/29e476ee834d98f00ea911fb73575ab1&amp;t=Fourth%20Grade%20Unit%201%20Lesson%201-Shared%20Reading" target="_blank" rel="noopener" title="PowerPoint → PDF · 3.4 MB · changed 2025-01-27">Fourth Grade Unit 1 Lesson 1-Shared Reading</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 1 › K-6 › Wonders Unit 1 Assessments (Modified)</div>
+          <div class="md">2024–25 · 1 file</div>
+          <div class="mr"><a class="res" href="open.html#f=2/d280e2c5f67b1b57716ae87cdb8ca42b&amp;t=Grade%204%20Unit%201%20Fall%202024" target="_blank" rel="noopener" title="PDF · 425 KB · changed 2025-01-27">Grade 4 Unit 1 Fall 2024</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 1 › K-6 › Wonders Unit 2 Assessments (Modified)</div>
+          <div class="md">2024–25 · 1 file</div>
+          <div class="mr"><a class="res" href="open.html#f=2/6efa4fc173ec1c21fad60685172954a9&amp;t=Grade%204%20Unit%202%20Assessment%20Winter%2024-25" target="_blank" rel="noopener" title="PDF · 462 KB · changed 2025-01-27">Grade 4 Unit 2 Assessment Winter 24-25</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 2 › K-6 › Fourth Grade › Scope &amp; Sequence - Pacing Calendars</div>
+          <div class="md">2024–25 · 4 files</div>
+          <div class="mr"><a class="res" href="open.html#f=1/ef5998f5282e5fb39850268d4de4f7e4&amp;t=2024-2025%20Pacing%20Calendar%20Grade%204%20Final%20-%2010.6.24" target="_blank" rel="noopener" title="PDF · 541 KB · changed 2025-01-27">2024-2025 Pacing Calendar Grade 4 Final - 10.6.24</a> <a class="res" href="open.html#f=1/3becfb7cd7daa48efb950f92af868ffe&amp;t=2024-2025%20Pacing%20Calendar%20Q2%20Grade%204" target="_blank" rel="noopener" title="PDF · 572 KB · changed 2025-01-27">2024-2025 Pacing Calendar Q2 Grade 4</a> <a class="res" href="open.html#f=1/a895db6ad35e3ec6a80c9187208a23dd&amp;t=2024-2025%20Scope%20Sequence%20for%20ELA%20Q%202%20Grade%204%2010.6.24" target="_blank" rel="noopener" title="Word → PDF · 361 KB · changed 2025-01-27">2024-2025 Scope Sequence for ELA Q 2 Grade 4 10.6.24</a> <a class="res" href="open.html#f=1/7445ba0cd63d3efce8d548f5e4aedf73&amp;t=2024-2025%20Scope%20Sequence%20for%20ELA%20Q%202%20Grade%204%2010.9.24" target="_blank" rel="noopener" title="PDF · 335 KB · changed 2025-01-27">2024-2025 Scope Sequence for ELA Q 2 Grade 4 10.9.24</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 2 › K-6 › Fourth Grade › Unit Plans</div>
+          <div class="md">2024–25 · 1 file</div>
+          <div class="mr"><a class="res" href="open.html#f=1/72b81af57a919ae12bdc89e1f540a336&amp;t=2024-2025%20UNIT%20PLAN%20ELA%20Q%202%20Grade%204" target="_blank" rel="noopener" title="PDF · 432 KB · changed 2025-01-27">2024-2025 UNIT PLAN ELA Q 2 Grade 4</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 3 › K-6 › Fourth Grade</div>
+          <div class="md">2024–25 · 3 files</div>
+          <div class="mr"><a class="res" href="open.html#f=1/05bba158f2e0bb0baa3780a638c60a62&amp;t=2024-2025%20Pacing%20Calendar%20Q3%20Grade%204" target="_blank" rel="noopener" title="PDF · 714 KB · changed 2025-02-25">2024-2025 Pacing Calendar Q3 Grade 4</a> <a class="res" href="open.html#f=3/efe3dec5ac610bff0e19eb4aaa6d2f03&amp;t=2024-2025%20Scope%20Sequence%20for%20ELA%20Q%203%20Grade%204" target="_blank" rel="noopener" title="PDF · 170 KB · changed 2025-02-25">2024-2025 Scope Sequence for ELA Q 3 Grade 4</a> <a class="res" href="open.html#f=3/365566f44424240b2aa5e408c0913a7c&amp;t=2024-2025%20UNIT%20PLAN%20ELA%20Q%203%20Grade%204" target="_blank" rel="noopener" title="PDF · 641 KB · changed 2025-02-25">2024-2025 UNIT PLAN ELA Q 3 Grade 4</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 3 › K-6 › Fourth Grade › Unit Assessments</div>
+          <div class="md">2024–25 · 2 files</div>
+          <div class="mr"><a class="res" href="open.html#f=2/5d3a7d7f28170498cc988737358d050d&amp;t=4th%20Grade%20Unit%203%20Assessment%20SY%2024-25" target="_blank" rel="noopener" title="PDF · 757 KB · changed 2025-02-25">4th Grade Unit 3 Assessment SY 24-25</a> <a class="res" href="open.html#f=3/13e6a429b9364151908661927dd0a471&amp;t=4thGrade%20Unit%204%20Assessment%20SY%2024-25" target="_blank" rel="noopener" title="PDF · 934 KB · changed 2025-02-25">4thGrade Unit 4 Assessment SY 24-25</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 4 › K-6 › Fourth Grade</div>
+          <div class="md">2024–25 · 4 files</div>
+          <div class="mr"><a class="res" href="open.html#f=1/4bc1bef43934bd487d763498d71dce1d&amp;t=2024-2025%20Pacing%20Calendar%20Q4%20Grade%204" target="_blank" rel="noopener" title="PDF · 693 KB · changed 2025-02-25">2024-2025 Pacing Calendar Q4 Grade 4</a> <a class="res" href="open.html#f=3/e9458695e6a4b3d3aae7e9c5fd8c63d7&amp;t=2024-2025%20Scope%20Sequence%20for%20ELA%20Q%204%20Grade%204" target="_blank" rel="noopener" title="PDF · 924 KB · changed 2025-02-25">2024-2025 Scope Sequence for ELA Q 4 Grade 4</a> <a class="res" href="open.html#f=2/733875346749c85fc790cb2708488d3c&amp;t=4th%20Grade%20Unit%205%20Assessment%20SY%2024-25" target="_blank" rel="noopener" title="PDF · 789 KB · changed 2025-02-25">4th Grade Unit 5 Assessment SY 24-25</a> <a class="res" href="open.html#f=1/ac3fe91cd252e7a1b4b7c9aa8d6805eb&amp;t=UNIT%20PLAN%20ELA%20%E2%80%93Fourth%20Grade%E2%80%93%20UNIT%206%20Genre%20Study%201" target="_blank" rel="noopener" title="Word → PDF · 189 KB · changed 2025-02-11">UNIT PLAN ELA –Fourth Grade– UNIT 6 Genre Study 1</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">CSDE Model Curricular Units - Wonders › Fourth Grade</div>
+          <div class="md">2 files</div>
+          <div class="mr"><a class="res" href="open.html#f=3/09e0eebe5224a3fe40ae78a83395c8d1&amp;t=Priority%20Standards%20Grade%20Four%20-%20Wonders%20Reading%2025-26" target="_blank" rel="noopener" title="Word → PDF · 141 KB · changed 2025-06-17">Priority Standards Grade Four - Wonders Reading 25-26</a> <a class="res" href="open.html#f=2/3b229e0234bb88410c7c4260e664dcf4&amp;t=Wonders%20c2020%20G4%20ELA%20Model%20Curricula%20Alignment%20Project" target="_blank" rel="noopener" title="PDF · 1.3 MB · changed 2025-02-20">Wonders_c2020_G4_ELA_Model_Curricula_Alignment_Project</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">Summer School › Summer Curriculum 2025 › Summer Reading Packets</div>
+          <div class="md">1 file</div>
+          <div class="mr"><a class="res" href="open.html#f=1/09181c7762f144f18a7a51d48304b996&amp;t=Grade%204%20to%205%20Summer%20Reading%20Packet" target="_blank" rel="noopener" title="PDF · 1.9 MB · changed 2026-07-22">Grade 4 to 5 Summer Reading Packet</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qsec" id="math">
+    <div class="qhead q2"><span class="qn">Math</span><span class="qd">63 files</span></div>
+    <div class="mlist">
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">CURRICULUM 26-27</div>
+          <div class="md">2026–27 · 3 files</div>
+          <div class="mr"><a class="res" href="open.html#f=2/3e550bdd112d91abffecf07af90466a2&amp;t=Math%20IAB%20Schedule%2026.27" target="_blank" rel="noopener" title="Word → PDF · 293 KB · changed 2026-11-18">Math IAB Schedule 26.27</a> <a class="res" href="open.html#f=3/3bcf4630f26c67caaa38e564088b254c&amp;t=MATHEMATICS%20LESSON%20FRAMEWORK%20NEW%20K-6" target="_blank" rel="noopener" title="Word → PDF · 105 KB · changed 2026-09-02">MATHEMATICS LESSON FRAMEWORK NEW K-6</a> <a class="res" href="open.html#f=3/e22771bfab6eccda4eabe525b864fa96&amp;t=Screener%20Standards%20alignement%20-%20new" target="_blank" rel="noopener" title="PDF · 1.1 MB · changed 2026-11-18">Screener Standards alignement - new</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">CURRICULUM 26-27 › GRADE 4</div>
+          <div class="md">2026–27 · 19 files</div>
+          <div class="mr"><a class="res" href="open.html#f=2/e2b001902d79526ab84a8a2f27cc7aa4&amp;t=Gr%204%20Module%201%20Unit%20Plan" target="_blank" rel="noopener" title="Word → PDF · 217 KB · changed 2026-08-26">Gr 4 Module 1 Unit Plan</a> <a class="res" href="open.html#f=2/5b08917669f1880e6f71bbf21dec789e&amp;t=Gr%204%20Module%2010%20Unit%20Plan" target="_blank" rel="noopener" title="Word → PDF · 224 KB · changed 2026-06-11">Gr 4 Module 10 Unit Plan</a> <a class="res" href="open.html#f=3/535fe53c46c632b2809faf23769ae03d&amp;t=Gr%204%20Module%2011%20Unit%20Plan" target="_blank" rel="noopener" title="Word → PDF · 218 KB · changed 2026-06-11">Gr 4 Module 11 Unit Plan</a> <a class="res" href="open.html#f=2/3be4eab7defe7da3deb21fdac341c351&amp;t=Gr%204%20Module%2012%20Unit%20Plan" target="_blank" rel="noopener" title="Word → PDF · 229 KB · changed 2026-06-11">Gr 4 Module 12 Unit Plan</a> <a class="res" href="open.html#f=3/59bbfc98e8bf3cc94e8fd68691cd032e&amp;t=Gr%204%20Module%2013%20Unit%20Plan" target="_blank" rel="noopener" title="Word → PDF · 228 KB · changed 2026-06-11">Gr 4 Module 13 Unit Plan</a> <a class="res" href="open.html#f=2/738df0ca261ee5dbe8048df31a1b7043&amp;t=Gr%204%20Module%2014%20Unit%20Plan" target="_blank" rel="noopener" title="Word → PDF · 224 KB · changed 2026-06-11">Gr 4 Module 14 Unit Plan</a> <a class="res" href="open.html#f=3/d280d638bf4e3371f04b5d2ab853ea5d&amp;t=Gr%204%20Module%2015%20Unit%20Plan" target="_blank" rel="noopener" title="Word → PDF · 238 KB · changed 2026-06-11">Gr 4 Module 15 Unit Plan</a> <a class="res" href="open.html#f=2/9767ac110ea373bed2a4447168dcfab3&amp;t=Gr%204%20Module%2016%20Unit%20Plan" target="_blank" rel="noopener" title="Word → PDF · 181 KB · changed 2026-06-11">Gr 4 Module 16 Unit Plan</a> <a class="res" href="open.html#f=3/8ec95772d84f50f97a4fe19bd4a3225f&amp;t=Gr%204%20Module%2018%20Unit%20Plan" target="_blank" rel="noopener" title="Word → PDF · 192 KB · changed 2026-06-11">Gr 4 Module 18 Unit Plan</a> <a class="res" href="open.html#f=2/c46c79c33412d7cb871ac9bdaef59421&amp;t=Gr%204%20Module%202%20Unit%20Plan" target="_blank" rel="noopener" title="Word → PDF · 149 KB · changed 2026-08-26">Gr 4 Module 2 Unit Plan</a> <a class="res" href="open.html#f=2/87fc808cb1e266f7dce949bc30b1342d&amp;t=Gr%204%20Module%203%20Unit%20Plan" target="_blank" rel="noopener" title="Word → PDF · 191 KB · changed 2026-08-26">Gr 4 Module 3 Unit Plan</a> <a class="res" href="open.html#f=2/07cbcc105207c7566ef2e9dfa88a2258&amp;t=Gr%204%20Module%204%20Unit%20Plan" target="_blank" rel="noopener" title="Word → PDF · 203 KB · changed 2026-08-26">Gr 4 Module 4 Unit Plan</a> <a class="res" href="open.html#f=2/49118593fc914e3e893f9755a051f83c&amp;t=Gr%204%20Module%205%20Unit%20Plan" target="_blank" rel="noopener" title="Word → PDF · 207 KB · changed 2026-08-26">Gr 4 Module 5 Unit Plan</a> <a class="res" href="open.html#f=3/1b7152e7795099cc19c60949476708f2&amp;t=Gr%204%20Module%206%20unit%20plan" target="_blank" rel="noopener" title="Word → PDF · 199 KB · changed 2026-06-11">Gr 4 Module 6 unit plan</a> <a class="res" href="open.html#f=3/039e8c39d48e87479d3d0e21cf28836e&amp;t=Gr%204%20Module%207%20Unit%20plan" target="_blank" rel="noopener" title="Word → PDF · 196 KB · changed 2026-06-11">Gr 4 Module 7 Unit plan</a> <a class="res" href="open.html#f=2/6ee7d9f4b8c855eaecc9c3c33499a0ea&amp;t=Gr%204%20Module%208%20Unit%20Plan" target="_blank" rel="noopener" title="Word → PDF · 236 KB · changed 2026-06-11">Gr 4 Module 8 Unit Plan</a> <a class="res" href="open.html#f=3/c39a15735ce499c2bc8913cbddb88062&amp;t=Gr%204%20Module%209%20Unit%20Plan" target="_blank" rel="noopener" title="Word → PDF · 159 KB · changed 2026-06-11">Gr 4 Module 9 Unit Plan</a> <a class="res missing" href="https://bridgeportedunet.sharepoint.com/sites/CurriculumWarehouse/Curriculum/Math/CURRICULUM%2026-27/GRADE%204/Grade%204%20Module%201%20Place%20Value%20%26%20Whole%20Number%20Operations%20Overview.mp4?web=1" target="_blank" rel="noopener">Grade 4 Module 1 Place Value &amp; Whole Number Operations Overview (video, 164.9 MB, SharePoint)</a> <a class="res" href="open.html#f=3/8fddb2b90aaa6fdc56e149ab36fc7f36&amp;t=Mathematics%20Pacing%20Guide%202026-2027%20New" target="_blank" rel="noopener" title="Word → PDF · 467 KB · changed 2026-08-03">Mathematics Pacing Guide 2026-2027 New</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">PRESENTATIONS 2026</div>
+          <div class="md">2026–27 · 1 file</div>
+          <div class="mr"><a class="res" href="open.html#f=3/54dc85b2fa532f4477cd39996dd0b9db&amp;t=Teaching%20Rounding%20Grade4%20NCTM%20Expanded%20Number%20Lines%20%281%29" target="_blank" rel="noopener" title="PowerPoint → PDF · 358 KB · changed 2026-10-05">Teaching_Rounding_Grade4_NCTM_Expanded_Number_Lines (1)</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 1 › Grade 4</div>
+          <div class="md">2024–25 · 2 files</div>
+          <div class="mr"><a class="res" href="open.html#f=1/9ebe8f156a8e52e2560561b20d4b2e32&amp;t=4.3.1%20MATHEMATICS%20INTELLECTUAL%20PREP%20DOCUMENT" target="_blank" rel="noopener" title="PDF · 490 KB · changed 2025-01-27">4.3.1 MATHEMATICS INTELLECTUAL PREP DOCUMENT</a> <a class="res" href="open.html#f=3/a0f4a92dc5662d1283a112b9897ac7bc&amp;t=MATHEMATICS%20INTELLECTUAL%20PREP%20DOCUMENT" target="_blank" rel="noopener" title="PDF · 239 KB · changed 2025-01-27">MATHEMATICS INTELLECTUAL PREP DOCUMENT</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 1 › Grade 4 › 1. SS &amp; PC</div>
+          <div class="md">2024–25 · 1 file</div>
+          <div class="mr"><a class="res" href="open.html#f=2/eeb69e76fe357983ad47b87f341236c3&amp;t=2024-2025%20Pacing%20Calendar%20-GRADE%204%20-%20MARKING%20PERIOD%201" target="_blank" rel="noopener" title="Word → PDF · 440 KB · changed 2025-01-27">2024-2025 Pacing Calendar -GRADE 4 - MARKING PERIOD 1</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 1 › Grade 4 › 5. Exit Tickets › Module 1</div>
+          <div class="md">2024–25 · 5 files</div>
+          <div class="mr"><a class="res" href="open.html#f=3/27f08047be89bb063ddd5d60cf828a6a&amp;t=Exit%20Ticket%201.1" target="_blank" rel="noopener" title="PDF · 1.6 MB · changed 2025-01-27">Exit Ticket 1.1</a> <a class="res" href="open.html#f=2/cd9ad3e5848df8e52b7489f43f8d88cd&amp;t=Exit%20Ticket%201.2" target="_blank" rel="noopener" title="PDF · 1.5 MB · changed 2025-01-27">Exit Ticket 1.2</a> <a class="res" href="open.html#f=3/fcb1270f9b75104de77f857acde6574b&amp;t=Exit%20Ticket%201.3" target="_blank" rel="noopener" title="PDF · 1.8 MB · changed 2025-01-27">Exit Ticket 1.3</a> <a class="res" href="open.html#f=2/ec6a7fc8330c7ac4a25752a53ac15ed6&amp;t=Exit%20Ticket%201.4" target="_blank" rel="noopener" title="PDF · 1.4 MB · changed 2025-01-27">Exit Ticket 1.4</a> <a class="res" href="open.html#f=2/02de2533db661f9f3797da3dbcfbfed7&amp;t=Exit%20Ticket%201.5" target="_blank" rel="noopener" title="PDF · 1.6 MB · changed 2025-01-27">Exit Ticket 1.5</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 1 › Grade 4 › 5. Exit Tickets › Module 2</div>
+          <div class="md">2024–25 · 4 files</div>
+          <div class="mr"><a class="res" href="open.html#f=3/f77cf9fac5d7c05425972a91c45c3077&amp;t=Exit%20Ticket%202.1" target="_blank" rel="noopener" title="PDF · 1.8 MB · changed 2025-01-27">Exit Ticket 2.1</a> <a class="res" href="open.html#f=2/4ad8c8d0b5e2ec485142060dbcae08c9&amp;t=Exit%20Ticket%202.2" target="_blank" rel="noopener" title="PDF · 1.7 MB · changed 2025-01-27">Exit Ticket 2.2</a> <a class="res" href="open.html#f=3/85ecdfb9445393bd6f8c3425a24e3939&amp;t=Exit%20Ticket%202.3" target="_blank" rel="noopener" title="PDF · 2.0 MB · changed 2025-01-27">Exit Ticket 2.3</a> <a class="res" href="open.html#f=1/47d9d6a938b262c7504f7cbdb3d9a289&amp;t=Exit%20Ticket%202.4" target="_blank" rel="noopener" title="PDF · 1.9 MB · changed 2025-01-27">Exit Ticket 2.4</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 1 › Grade 4 › 5. Exit Tickets › Module 3</div>
+          <div class="md">2024–25 · 5 files</div>
+          <div class="mr"><a class="res" href="open.html#f=2/a5d281df596423ab56f122304cdd8e76&amp;t=Exit%20Ticket%203.1" target="_blank" rel="noopener" title="PDF · 1.5 MB · changed 2025-01-27">Exit Ticket 3.1</a> <a class="res" href="open.html#f=3/5dc55bce2b3a4aa1c1ac1bfc0a4c89e7&amp;t=Exit%20Ticket%203.2" target="_blank" rel="noopener" title="PDF · 1.5 MB · changed 2025-01-27">Exit Ticket 3.2</a> <a class="res" href="open.html#f=1/04b4a9519aaa278e606f03c174d5af1d&amp;t=Exit%20Ticket%203.3" target="_blank" rel="noopener" title="PDF · 1.6 MB · changed 2025-01-27">Exit Ticket 3.3</a> <a class="res" href="open.html#f=2/4137efab6dbc96818faad3d22da0739d&amp;t=Exit%20Ticket%203.4" target="_blank" rel="noopener" title="PDF · 1.6 MB · changed 2025-01-27">Exit Ticket 3.4</a> <a class="res" href="open.html#f=3/1a471347da924dd679024d7c130f6083&amp;t=Exit%20Ticket%203.5" target="_blank" rel="noopener" title="PDF · 1.5 MB · changed 2025-01-27">Exit Ticket 3.5</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 1 › Grade 4 › 5. Exit Tickets › Module 4</div>
+          <div class="md">2024–25 · 5 files</div>
+          <div class="mr"><a class="res" href="open.html#f=1/70cc2f71e4db17524e4ad499d557e7c2&amp;t=Exit%20Ticket%204.1" target="_blank" rel="noopener" title="PDF · 1.6 MB · changed 2025-01-27">Exit Ticket 4.1</a> <a class="res" href="open.html#f=2/844bbd9de79d5508c6469398be581c77&amp;t=Exit%20Ticket%204.2" target="_blank" rel="noopener" title="PDF · 1.7 MB · changed 2025-01-27">Exit Ticket 4.2</a> <a class="res" href="open.html#f=3/3c1088345aab3b1db9204d6a9206b95c&amp;t=Exit%20Ticket%204.3" target="_blank" rel="noopener" title="PDF · 1.5 MB · changed 2025-01-27">Exit Ticket 4.3</a> <a class="res" href="open.html#f=1/5b54e852053abd9e638cd3fa3b1a231d&amp;t=Exit%20Ticket%204.4" target="_blank" rel="noopener" title="PDF · 1.5 MB · changed 2025-01-27">Exit Ticket 4.4</a> <a class="res" href="open.html#f=2/06516c8e6f916a09df2325cf782cc529&amp;t=Exit%20Ticket%204.5" target="_blank" rel="noopener" title="PDF · 1.5 MB · changed 2025-01-27">Exit Ticket 4.5</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 2 › Grade 4 › 1. SS &amp; PC</div>
+          <div class="md">2024–25 · 2 files</div>
+          <div class="mr"><a class="res" href="open.html#f=3/a8bde6ebab3a6f4c4c025acb35de1050&amp;t=2024-2025%204th%20grade%20Scope%20%26%20Sequence" target="_blank" rel="noopener" title="Word → PDF · 309 KB · changed 2025-08-21">2024-2025 4th grade Scope &amp; Sequence</a> <a class="res" href="open.html#f=1/be0fe51bf915d0346fd76ff9621e1a71&amp;t=2024-2025%20Grade%204%20Pacing%20Calendar%20Quarter%202" target="_blank" rel="noopener" title="Word → PDF · 449 KB · changed 2025-01-27">2024-2025 Grade 4 Pacing Calendar Quarter 2</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 2 › Grade 4 › 4. Intellectual Prep</div>
+          <div class="md">2024–25 · 6 files</div>
+          <div class="mr"><a class="res" href="open.html#f=3/9eedb5cc1ff623d0680169c402cbc633&amp;t=Grade%204%20Lesson%2010.2%20Intellectual%20Prep" target="_blank" rel="noopener" title="Word → PDF · 496 KB · changed 2025-01-27">Grade 4 Lesson 10.2  Intellectual Prep</a> <a class="res" href="open.html#f=1/42f3bc265ee15f2c3c1fd4e97ff684c4&amp;t=Grade%204%20Lesson%205.2%20Intellectual%20Prep" target="_blank" rel="noopener" title="Word → PDF · 529 KB · changed 2025-01-27">Grade 4 Lesson 5.2  Intellectual Prep</a> <a class="res" href="open.html#f=3/9e159e3bc0e8d6743a101866d2830806&amp;t=Grade%204%20Lesson%206.4%20Intellectual%20Prep" target="_blank" rel="noopener" title="Word → PDF · 514 KB · changed 2025-01-27">Grade 4 Lesson 6.4  Intellectual Prep</a> <a class="res" href="open.html#f=1/463c389e1d22327bc88cfaa390c83189&amp;t=Grade%204%20Lesson%207.2%20Intellectual%20Prep" target="_blank" rel="noopener" title="Word → PDF · 592 KB · changed 2025-01-27">Grade 4 Lesson 7.2  Intellectual Prep</a> <a class="res" href="open.html#f=3/fcd1dc856b255f0a6b57c00a57d34fdf&amp;t=Grade%204%20Lesson%208.2%20Intellectual%20Prep" target="_blank" rel="noopener" title="Word → PDF · 528 KB · changed 2025-01-27">Grade 4 Lesson 8.2  Intellectual Prep</a> <a class="res" href="open.html#f=2/d10ca22329e581c68f1bf22c4526bab2&amp;t=Grade%204%20Lesson%209.1%20Intellectual%20Prep" target="_blank" rel="noopener" title="Word → PDF · 523 KB · changed 2025-01-27">Grade 4 Lesson 9.1  Intellectual Prep</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 3 › GRADE 4 › 1. SS &amp; PC</div>
+          <div class="md">2024–25 · 2 files</div>
+          <div class="mr"><a class="res" href="open.html#f=2/598316fd7beb23b2877bd770024bbccb&amp;t=2024-2025%204th%20grade%20Scope%20%26%20Sequence%20Q3%20-%20%281%29" target="_blank" rel="noopener" title="Word → PDF · 319 KB · changed 2025-03-27">2024-2025 4th grade Scope &amp; Sequence Q3 - (1)</a> <a class="res" href="open.html#f=3/383f8ff7215fbcd57fdb9b477f77f3f7&amp;t=2024-2025%20Pacing%20Calendar%204th%20grade%20Q3%20%282%29" target="_blank" rel="noopener" title="Word → PDF · 340 KB · changed 2025-03-27">2024-2025 Pacing Calendar 4th grade Q3 (2)</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 3 › GRADE 4 › 2. Unit Plans</div>
+          <div class="md">2024–25 · 1 file</div>
+          <div class="mr"><a class="res" href="open.html#f=2/15e4ed085a559ce1c8961369aca42b45&amp;t=4th%20grade%20Module%2010%20Unit%20Plan%20" target="_blank" rel="noopener" title="Word → PDF · 291 KB · changed 2025-03-27">4th grade Module 10 Unit Plan</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 4 › Grade 4 › 1. SS &amp; PC</div>
+          <div class="md">2024–25 · 2 files</div>
+          <div class="mr"><a class="res" href="open.html#f=2/335edb179cf3fb9cd1a3d457d1e08f24&amp;t=2024-2025%204th%20grade%20Scope%20%26%20Sequence%20Q4%20-" target="_blank" rel="noopener" title="Word → PDF · 284 KB · changed 2026-06-13">2024-2025 4th grade Scope &amp; Sequence Q4 -</a> <a class="res" href="open.html#f=1/94c0a128e6e2af959a31130234915c31&amp;t=2024-2025%20GRADE%204%20Q4%20pacing%20calendar%20" target="_blank" rel="noopener" title="Word → PDF · 367 KB · changed 2025-04-04">2024-2025 GRADE 4  Q4 pacing calendar</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">(top folder)</div>
+          <div class="md">1 file</div>
+          <div class="mr"><a class="res" href="open.html#f=1/69356dd0120ccbdf11afea3ef16479d8&amp;t=4thgrade-GAMES" target="_blank" rel="noopener" title="PDF · 16.2 MB · changed 2025-11-12">4thgrade-GAMES</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">TANGY TUESDAYS › GRADE 4</div>
+          <div class="md">4 files</div>
+          <div class="mr"><a class="res" href="open.html#f=2/8692e3358d9c71a912b83c3b5292306a&amp;t=GRADE%204%20-%202%20-%20WEEK%2012%20" target="_blank" rel="noopener" title="PDF · 491 KB · changed 2026-10-20">GRADE 4 - 2 - WEEK 12</a> <a class="res" href="open.html#f=1/c82e2d98e3b01dca701c12fb85972665&amp;t=GRADE%204%20-%202%20-%20WEEK%2012%20ANSWER%20KEY" target="_blank" rel="noopener" title="PDF · 504 KB · changed 2026-10-20">GRADE 4 - 2 - WEEK 12 ANSWER KEY</a> <a class="res" href="open.html#f=3/3fd4241694ab1599ed1f20fcb6be57c1&amp;t=GRADE%204%20-%20WEEK%2012%20" target="_blank" rel="noopener" title="PDF · 848 KB · changed 2026-10-20">GRADE 4 - WEEK 12</a> <a class="res" href="open.html#f=2/0554330114aa479f86970c72fd6fa7d5&amp;t=GRADE%204%20WEEK%2012%20ANSWER%20KEY" target="_blank" rel="noopener" title="PDF · 933 KB · changed 2026-10-20">GRADE 4 WEEK 12 ANSWER KEY</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qsec" id="science">
+    <div class="qhead q4"><span class="qn">Science</span><span class="qd">7 files</span></div>
+    <div class="mlist">
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2025-2026 › K-6 Scope and Sequence › K-6 Science Qtr 1 › 4th Gr - 1st Qtr Science</div>
+          <div class="md">2025–26 · 3 files</div>
+          <div class="mr"><a class="res" href="open.html#f=2/dc87b076da5e521901a7a83e9ed37561&amp;t=Sci%20Gr4%20Qtr1%20INTELPREPDoc%20Week%20-%20Copy" target="_blank" rel="noopener" title="Word → PDF · 519 KB · changed 2025-07-02">Sci_Gr4_Qtr1_INTELPREPDoc Week  - Copy</a> <a class="res" href="open.html#f=2/bbe84a160e502ce3b27ee9ecb05d4a4d&amp;t=Sci%20Gr4%20Qtr1%20UnitPlan24-2025" target="_blank" rel="noopener" title="Word → PDF · 600 KB · changed 2025-07-02">Sci_Gr4_Qtr1_UnitPlan24-2025</a> <a class="res" href="open.html#f=2/62fb6623511d8a172ff0ed5376177a6b&amp;t=SciGr4%20Quarter1%2024-2025%20Scope%20%26%20Sequence%20%282%29%201" target="_blank" rel="noopener" title="Word → PDF · 360 KB · changed 2025-07-02">SciGr4_Quarter1_24-2025 Scope &amp; Sequence (2) 1</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 1 › Grade 4 Science Qtr 1</div>
+          <div class="md">2024–25 · 4 files</div>
+          <div class="mr"><a class="res" href="open.html#f=3/64262efdaf863da03adf5160df039b26&amp;t=Sci%20Gr.4SlideDeckQtr1" target="_blank" rel="noopener" title="PowerPoint → PDF · 791 KB · changed 2026-06-09">Sci_Gr.4SlideDeckQtr1</a> <a class="res" href="open.html#f=3/576bf0eb7d540a2cede1fcaf82dc4170&amp;t=Sci%20Gr4%20Qtr1%20UnitPlan" target="_blank" rel="noopener" title="Word → PDF · 582 KB · changed 2026-06-16">Sci_Gr4_Qtr1_UnitPlan</a> <a class="res" href="open.html#f=3/9539b98581dbfbbb044284f2ac39cfbb&amp;t=SciGr.4%20Qtr1%2024-2025%20PacingGuideCal" target="_blank" rel="noopener" title="Word → PDF · 493 KB · changed 2025-01-27">SciGr.4_Qtr1_24-2025 PacingGuideCal</a> <a class="res" href="open.html#f=3/4a3f3d1836279f717a006e549408a126&amp;t=SciGr4%20Quarter1%20Scope%20%26%20Sequence%20%282%29%201" target="_blank" rel="noopener" title="Word → PDF · 362 KB · changed 2026-08-20">SciGr4_Quarter1_Scope &amp; Sequence (2) 1</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qsec" id="social-studies">
+    <div class="qhead q3"><span class="qn">Social studies</span><span class="qd">7 files</span></div>
+    <div class="mlist">
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY 2025-2026 › Grade 4</div>
+          <div class="md">2025–26 · 7 files</div>
+          <div class="mr"><a class="res" href="open.html#f=3/18bf3d090489f5a460cb335ac39fe6a6&amp;t=Grade%204%20scope%20quarter%201" target="_blank" rel="noopener" title="Word → PDF · 185 KB · changed 2025-08-14">Grade 4 scope quarter 1</a> <a class="res" href="open.html#f=2/2a45a61b4bd04df981ff4930d413700f&amp;t=Grade%204%20scope%20quarter%202" target="_blank" rel="noopener" title="Word → PDF · 182 KB · changed 2025-08-14">Grade 4 scope quarter 2</a> <a class="res" href="open.html#f=3/4077164fb8cf05497fddb654b4a6e7d9&amp;t=Grade%204%20scope%20quarter%203" target="_blank" rel="noopener" title="Word → PDF · 208 KB · changed 2026-06-24">Grade 4 scope quarter 3</a> <a class="res" href="open.html#f=2/1276cf2893616b6ba2987f0d430397f3&amp;t=Grade%204%20scope%20quarter%204" target="_blank" rel="noopener" title="Word → PDF · 204 KB · changed 2025-06-30">Grade 4 scope quarter 4</a> <a class="res" href="open.html#f=2/f20745a7253ed3726c8a267779524b64&amp;t=Grade%204%20Unit%201%20Plan" target="_blank" rel="noopener" title="Word → PDF · 349 KB · changed 2026-06-06">Grade 4 Unit 1 Plan</a> <a class="res" href="open.html#f=3/d79e2b490abb1fe4f3d456f3bcf09ca2&amp;t=Grade%204%20Unit%202%20Plan" target="_blank" rel="noopener" title="Word → PDF · 280 KB · changed 2025-08-14">Grade 4 Unit 2 Plan</a> <a class="res" href="open.html#f=2/ac1e5605ac5ba7354c93495ec9f0e572&amp;t=Grade%204%20Unit%203%20Plan" target="_blank" rel="noopener" title="Word → PDF · 268 KB · changed 2025-08-14">Grade 4 Unit 3 Plan</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qsec" id="sel">
+    <div class="qhead q1"><span class="qn">Social-emotional learning (SEL)</span><span class="qd">9 files</span></div>
+    <div class="mlist">
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY 2025-2026</div>
+          <div class="md">2025–26 · 1 file</div>
+          <div class="mr"><a class="res" href="open.html#f=3/b46a05a699367c2540e77324b19072f4&amp;t=2025-26%20SEL%20Curriculum%20Maps" target="_blank" rel="noopener" title="Excel → PDF · 305 KB · changed 2025-08-22">2025-26 SEL Curriculum Maps</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY 2025-2026 › Grade 4</div>
+          <div class="md">2025–26 · 5 files</div>
+          <div class="mr"><a class="res" href="open.html#f=3/bc8a3226eb7e6c6cd888b175df8d4b70&amp;t=4%20Grade%20Unit%201%20Making%20Good%20Choices%202025" target="_blank" rel="noopener" title="Word → PDF · 311 KB · changed 2025-07-16">4_Grade_Unit 1_Making_Good_Choices_2025</a> <a class="res" href="open.html#f=3/e7614d5bfc4f25eea9dd6c687a846969&amp;t=4%20Grade%20Unit%202%20Knowing%20Yourself%20%202025%20-%20Copy" target="_blank" rel="noopener" title="Word → PDF · 368 KB · changed 2025-07-17">4_Grade_Unit 2_Knowing_Yourself _2025 - Copy</a> <a class="res" href="open.html#f=3/fdaee79373708a510c5948b6c094f811&amp;t=4%20Grade%20Unit%203%20Getting%20Along%202025" target="_blank" rel="noopener" title="Word → PDF · 311 KB · changed 2025-07-17">4_Grade_Unit 3_Getting Along_2025</a> <a class="res" href="open.html#f=3/d43531433159779deb13988275388499&amp;t=4%20Unit%204%20Looking%20Forward%20%20Looking%20Back%20%202025" target="_blank" rel="noopener" title="Word → PDF · 286 KB · changed 2025-08-18">4_Unit 4_Looking Forward_ Looking Back_ 2025</a> <a class="res" href="open.html#f=3/da1496b8d7f791aff63dcae2dc5b65ce&amp;t=4th%20Grade%20SEL%202025-2026%20Scope%20and%20Sequence" target="_blank" rel="noopener" title="Word → PDF · 465 KB · changed 2025-08-07">4th Grade SEL 2025-2026 Scope and Sequence</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 1 › Grade 4 › SS &amp; Pacing Guide</div>
+          <div class="md">2024–25 · 2 files</div>
+          <div class="mr"><a class="res" href="open.html#f=1/953de34ea5c32f6dfd3070b710a42f37&amp;t=2024-2025%204%20Q1%20SEL%20%20Scope%20%26%20Sequence" target="_blank" rel="noopener" title="Word → PDF · 396 KB · changed 2025-01-27">2024-2025_4_Q1_SEL_ Scope &amp; Sequence</a> <a class="res" href="open.html#f=1/fd416cfc5a253456b3eb84db7f79a5ba&amp;t=2024-2025%204th%20Grade%20Pacing%20Calendar" target="_blank" rel="noopener" title="Word → PDF · 444 KB · changed 2025-05-01">2024-2025_4th_Grade_Pacing Calendar</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 1 › Grade 4 › Units</div>
+          <div class="md">2024–25 · 1 file</div>
+          <div class="mr"><a class="res" href="open.html#f=3/2663ee3acb62e1fdbf0f1cc8ba6bb0c3&amp;t=4%20Unit%201%20Making%20Good%20Choices" target="_blank" rel="noopener" title="Word → PDF · 328 KB · changed 2025-01-27">4_Unit 1_Making_Good_Choices</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qsec" id="academic-technology">
+    <div class="qhead q2"><span class="qn">Technology (Common Sense digital citizenship lessons)</span><span class="qd">25 files</span></div>
+    <div class="mlist">
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 1 › 4th Grade</div>
+          <div class="md">2024–25 · 2 files</div>
+          <div class="mr"><a class="res" href="open.html#f=3/1b879dcadec8153dd7454adfce77d8e5&amp;t=Scope%20%26%20Sequence%20Grade4Q1" target="_blank" rel="noopener" title="Word → PDF · 281 KB · changed 2025-01-27">Scope &amp; Sequence Grade4Q1</a> <a class="res" href="open.html#f=1/a1bfb5217cca6a0bd322b33f59bb6e52&amp;t=UNIT%20PLAN%20-%20Grade4Q1" target="_blank" rel="noopener" title="Word → PDF · 317 KB · changed 2025-01-27">UNIT PLAN - Grade4Q1</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 1 › 4th Grade › Handouts</div>
+          <div class="md">2024–25 · 16 files</div>
+          <div class="mr"><a class="res" href="open.html#f=3/06714af2a4f475b9fdda128179061b9a&amp;t=3-5%20-%20SEL%20in%20Digital%20Life%20-%20Family%20Conversation%20Starter%20-%20Self-Management" target="_blank" rel="noopener" title="PDF · 337 KB · changed 2025-01-27">3-5 - SEL in Digital Life - Family Conversation Starter - Self-Management</a> <a class="res" href="open.html#f=1/c335fa9e15f9345e0ef04ea54d7a27de&amp;t=Grade%204%20-%20A%20Creator%27s%20Rights%20and%20Responsibilities%20-%20What%27s%20Copyright%20%20Student%20Handout%20%28TEACHER%20VERSION%29" target="_blank" rel="noopener" title="PDF · 325 KB · changed 2025-01-27">Grade 4 - A Creator&#x27;s Rights and Responsibilities - What&#x27;s Copyright_ Student Handout (TEACHER VERSION)</a> <a class="res" href="open.html#f=3/b23c655de8479c7a5bd4a5af125150d3&amp;t=Grade%204%20-%20A%20Creator%27s%20Rights%20and%20Responsibilities%20-%20What%27s%20Copyright%20%20Student%20Handout" target="_blank" rel="noopener" title="PDF · 299 KB · changed 2025-01-27">Grade 4 - A Creator&#x27;s Rights and Responsibilities - What&#x27;s Copyright_ Student Handout</a> <a class="res" href="open.html#f=1/843407d4535275a4986098fbcd0fc2cc&amp;t=Grade%204%20-%20Be%20A%20Super%20Digital%20Citizen%20-%20Digital%20Citizen%20Superhero%20Student%20Handout" target="_blank" rel="noopener" title="PDF · 282 KB · changed 2025-01-27">Grade 4 - Be A Super Digital Citizen - Digital Citizen Superhero Student Handout</a> <a class="res" href="open.html#f=3/b699388df592262a7d5f67a035f774a8&amp;t=Grade%204%20-%20Be%20A%20Super%20Digital%20Citizen%20-%20What%20Would%20A%20Super%20Digital%20Citizen%20Do%20%20Student%20Handout%20%28TEACHER%20VERSION%29" target="_blank" rel="noopener" title="PDF · 273 KB · changed 2025-01-27">Grade 4 - Be A Super Digital Citizen - What Would A Super Digital Citizen Do_ Student Handout (TEACHER VERSION)</a> <a class="res" href="open.html#f=1/b6f2dd350221fb2702918ab21d400084&amp;t=Grade%204%20-%20Be%20A%20Super%20Digital%20Citizen%20-%20What%20Would%20A%20Super%20Digital%20Citizen%20Do%20%20Student%20Handout" target="_blank" rel="noopener" title="PDF · 254 KB · changed 2025-01-27">Grade 4 - Be A Super Digital Citizen - What Would A Super Digital Citizen Do_ Student Handout</a> <a class="res" href="open.html#f=3/cff4da9cdd83cdac3700a6cac647a9c5&amp;t=Grade%204%20-%20Keeping%20Games%20Fun%20and%20Friendly%20-%20Video%20Game%20Cover%20Project%20Student%20Handout" target="_blank" rel="noopener" title="PDF · 292 KB · changed 2025-01-27">Grade 4 - Keeping Games Fun and Friendly - Video Game Cover Project Student Handout</a> <a class="res" href="open.html#f=1/c585baa6767a947b927b1e269f06eb1c&amp;t=Grade%204%20-%20Keeping%20Games%20Fun%20and%20Friendly%20-%20Video%20Observation%20Form%20Student%20Handout%20%28TEACHER%20VERSION%29" target="_blank" rel="noopener" title="PDF · 725 KB · changed 2025-01-27">Grade 4 - Keeping Games Fun and Friendly - Video Observation Form Student Handout (TEACHER VERSION)</a> <a class="res" href="open.html#f=3/f1734f363d556dcb62062a1ede37f0e6&amp;t=Grade%204%20-%20Keeping%20Games%20Fun%20and%20Friendly%20-%20Video%20Observation%20Form%20Student%20Handout" target="_blank" rel="noopener" title="PDF · 279 KB · changed 2025-01-27">Grade 4 - Keeping Games Fun and Friendly - Video Observation Form Student Handout</a> <a class="res" href="open.html#f=3/d09f7921c63568e04d54eab0d41831c4&amp;t=Grade%204%20-%20My%20Media%20Choices%20-%20My%20Media%20Choices%20Tracker%20Student%20Handout" target="_blank" rel="noopener" title="PDF · 193 KB · changed 2025-01-27">Grade 4 - My Media Choices - My Media Choices Tracker Student Handout</a> <a class="res" href="open.html#f=3/a7c41b1756bccf56adccfc2075f07f73&amp;t=Grade%204%20-%20My%20Media%20Choices%20-%20Reflecting%20on%20My%20Media%20Student%20Handout" target="_blank" rel="noopener" title="PDF · 129 KB · changed 2025-01-27">Grade 4 - My Media Choices - Reflecting on My Media Student Handout</a> <a class="res" href="open.html#f=1/7612afac506aec7f7eee334125576094&amp;t=Grade%204%20-%20Our%20Online%20Tracks%20-%20Feet%27s%20Footprint%20Student%20Handout%20%28TEACHER%20VERSION%29" target="_blank" rel="noopener" title="PDF · 139 KB · changed 2025-01-27">Grade 4 - Our Online Tracks - Feet&#x27;s Footprint Student Handout (TEACHER VERSION)</a> <a class="res" href="open.html#f=3/dbdaf257d1ccdf6a0cfc023232e90984&amp;t=Grade%204%20-%20Our%20Online%20Tracks%20-%20Feet%27s%20Footprint%20Student%20Handout" target="_blank" rel="noopener" title="PDF · 124 KB · changed 2025-01-27">Grade 4 - Our Online Tracks - Feet&#x27;s Footprint Student Handout</a> <a class="res" href="open.html#f=1/c6b35b2262514c0f2730e0467e449809&amp;t=Grade%204%20-%20Private%20and%20Personal%20Information%20-%20Exit%20Ticket%20Student%20Handout" target="_blank" rel="noopener" title="PDF · 254 KB · changed 2025-01-27">Grade 4 - Private and Personal Information - Exit Ticket Student Handout</a> <a class="res" href="open.html#f=3/b2eb0cb9ced371b61876023d3772e140&amp;t=Grades%20K-5%20-%20Device%20Advice%20-%20Class%20Device%20Norms%20-%20Student%20Handout" target="_blank" rel="noopener" title="PDF · 75 KB · changed 2025-01-27">Grades K-5 - Device Advice - Class Device Norms - Student Handout</a> <a class="res" href="open.html#f=3/e0ef9398522a5caf5f879a840a118cb8&amp;t=Grades%20K-5%20-%20Device%20Advice%20-%20Device%20Care%20Tips%20-%20Student%20Handout" target="_blank" rel="noopener" title="PDF · 519 KB · changed 2025-01-27">Grades K-5 - Device Advice - Device Care Tips - Student Handout</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY2024-2025 › Quarter 1 › 4th Grade › Slides</div>
+          <div class="md">2024–25 · 7 files</div>
+          <div class="mr"><a class="res" href="open.html#f=1/bbffaffe2ddc9ce6e25abbb911edf272&amp;t=Grade%204%20-%20A%20Creator%27s%20Rights%20and%20Responsibilities%20-%20Lesson%20Slides" target="_blank" rel="noopener" title="PowerPoint → PDF · 555 KB · changed 2025-01-27">Grade 4 - A Creator&#x27;s Rights and Responsibilities - Lesson Slides</a> <a class="res" href="open.html#f=3/cce7b3e730b2d6fa218381aa1e7e89e3&amp;t=Grade%204%20-%20Be%20A%20Super%20Digital%20Citizen%20-%20Lesson%20Slides" target="_blank" rel="noopener" title="PowerPoint → PDF · 729 KB · changed 2025-01-27">Grade 4 - Be A Super Digital Citizen - Lesson Slides</a> <a class="res" href="open.html#f=1/09b86daa8e1db2a822c81518a37de1ab&amp;t=Grade%204%20-%20Keeping%20Games%20Fun%20and%20Friendly%20-%20Lesson%20Slides" target="_blank" rel="noopener" title="PowerPoint → PDF · 726 KB · changed 2025-01-27">Grade 4 - Keeping Games Fun and Friendly - Lesson Slides</a> <a class="res" href="open.html#f=3/69ebc18ece51575d37dc54c889064926&amp;t=Grade%204%20-%20My%20Media%20Choices%20-%20Lesson%20Slides" target="_blank" rel="noopener" title="PowerPoint → PDF · 943 KB · changed 2025-01-27">Grade 4 - My Media Choices - Lesson Slides</a> <a class="res" href="open.html#f=1/a28bebd27c46f07796888e328aa0f35f&amp;t=Grade%204%20-%20Our%20Online%20Tracks%20-%20Lesson%20Slides" target="_blank" rel="noopener" title="PowerPoint → PDF · 657 KB · changed 2025-01-27">Grade 4 - Our Online Tracks - Lesson Slides</a> <a class="res" href="open.html#f=1/74d34e13394c5612339b3b059943e217&amp;t=Grade%204%20-%20Private%20and%20Personal%20Information%20-%20Lesson%20Slides" target="_blank" rel="noopener" title="PowerPoint → PDF · 916 KB · changed 2025-01-27">Grade 4 - Private and Personal Information - Lesson Slides</a> <a class="res" href="open.html#f=3/8dd335bb80a8d4023bdbe3f885fd4190&amp;t=Grades%20K-5%20-%20Device%20Advice%20-%20Caring%20for%20Our%20Devices%20-%20Lesson%20Slides" target="_blank" rel="noopener" title="PowerPoint → PDF · 924 KB · changed 2025-01-27">Grades K-5 - Device Advice - Caring for Our Devices - Lesson Slides</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qsec" id="multilingual">
+    <div class="qhead q3"><span class="qn">Multilingual learners</span><span class="qd">15 files</span></div>
+    <div class="mlist">
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY &#x27;26-27 › Instructional Frameworks</div>
+          <div class="md">2026–27 · 4 files</div>
+          <div class="mr"><a class="res" href="open.html#f=1/9deca494dae3b6867838c5b6f6f38298&amp;t=ESL%20K-8%20Instrctional%20Framework%20Level%201%20%26%202" target="_blank" rel="noopener" title="Word → PDF · 229 KB · changed 2026-08-12">ESL K-8 Instrctional Framework Level 1 &amp; 2</a> <a class="res" href="open.html#f=3/61a4bde06afd213850243c378f36b564&amp;t=ESL%20K-8%20Instructional%20Framework%20Level%20Starter%20%26%20Foundations" target="_blank" rel="noopener" title="Word → PDF · 228 KB · changed 2026-08-12">ESL K-8 Instructional Framework Level Starter &amp; Foundations</a> <a class="res" href="open.html#f=1/81787e4636b1af2175b934f886ee03ec&amp;t=Instructional%20Framework%20for%203-6%20TBE" target="_blank" rel="noopener" title="Word → PDF · 232 KB · changed 2026-08-12">Instructional Framework for 3-6_TBE</a> <a class="res" href="open.html#f=3/d26b96d654a68905eb64cdf1770c37e9&amp;t=Instructional%20Framework%20for%20Bil%20Gr%204%20%26%205%20%20TBE%20EWP%20Q2" target="_blank" rel="noopener" title="Word → PDF · 180 KB · changed 2026-12-01">Instructional Framework for Bil Gr 4 &amp; 5 _TBE EWP Q2</a></div>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY &#x27;26-27 › Resources</div>
+          <div class="md">2026–27 · 11 files</div>
+          <div class="mr"><a class="res" href="open.html#f=1/ec27102888336d9654ef2939a27bbd66&amp;t=2026-2027%20BPS%20Multilingual%20Learners%20Program%20Options%20%281%29" target="_blank" rel="noopener" title="Word → PDF · 110 KB · changed 2026-08-12">2026-2027 BPS Multilingual Learners Program Options (1)</a> <a class="res" href="open.html#f=1/efc608ff890971ab459c78f4e74acb39&amp;t=Categories-of-Scaffolds%206.6.24%20%281%29%20%282%29%20%282%29" target="_blank" rel="noopener" title="PDF · 132 KB · changed 2026-08-12">Categories-of-Scaffolds_6.6.24 (1) (2) (2)</a> <a class="res" href="open.html#f=3/fb02da8cdbfe519a25361f81731dd0e3&amp;t=DLP%20Grade%204" target="_blank" rel="noopener" title="PDF · 1.8 MB · changed 2026-08-13">DLP Grade 4</a> <a class="res" href="open.html#f=1/a277c63d04aa5bae08dac99cec5bd5ae&amp;t=English%20Learner%20Guide-StudentEdition%20%281%29%20%281%29" target="_blank" rel="noopener" title="PDF · 14.7 MB · changed 2026-08-13">English_Learner_Guide-StudentEdition (1) (1)</a> <a class="res" href="open.html#f=3/e66b8b1c336f0a0e7ddcadb4a3b2a508&amp;t=Language%20Transfers%20Handbook%20%282%29" target="_blank" rel="noopener" title="PDF · 2.1 MB · changed 2026-08-13">Language Transfers Handbook (2)</a> <a class="res" href="open.html#f=3/bf46050647693a473aa75bdc28467d1c&amp;t=Newcomer%20EL%20Support%20%281%29%20%281%29" target="_blank" rel="noopener" title="PDF · 11.1 MB · changed 2026-08-13">Newcomer_EL_Support (1) (1)</a> <a class="res" href="open.html#f=2/66a01194a8377fc46ba455e41716f2f7&amp;t=Suggested-Scaffolds-at-Each-Prof-Level-%20%281%29%20%281%29%20%284%29" target="_blank" rel="noopener" title="PDF · 68 KB · changed 2026-08-12">Suggested-Scaffolds-at-Each-Prof-Level- (1) (1) (4)</a> <a class="res" href="open.html#f=2/4fa90b368c57f263c8a392a83ca08086&amp;t=Translanguaging" target="_blank" rel="noopener" title="Word → PDF · 86 KB · changed 2026-08-12">Translanguaging</a> <a class="res" href="open.html#f=2/a73f5426c32c39d6e56f72d0a055d24d&amp;t=Wonders%20%26%20ML%20Supports%20Explanation" target="_blank" rel="noopener" title="PDF · 66 KB · changed 2026-08-13">Wonders &amp; ML Supports Explanation</a> <a class="res" href="open.html#f=2/157fca9cf41880897f33723be8b207a5&amp;t=Wonders%20EL%20ML%20Support%20%26%20Maravillas" target="_blank" rel="noopener" title="PDF · 188 KB · changed 2026-08-13">Wonders EL_ML Support &amp; Maravillas</a> <a class="res missing" href="https://bridgeportedunet.sharepoint.com/sites/CurriculumWarehouse/Curriculum/Multilingual/SY%20%2726-27/Resources/Wonders-ELD%20%26%20Newcomers.url?web=1" target="_blank" rel="noopener">Wonders-ELD &amp; Newcomers (web link, 1 KB, SharePoint)</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qsec" id="visual-and-performing-arts">
+    <div class="qhead q4"><span class="qn">Art, music, theatre and dance</span><span class="qd">5 files</span></div>
+    <div class="mlist">
+      <div class="mitem">
+        <div class="mx">
+          <div class="mt">SY 2026-2027 › Grade 4</div>
+          <div class="md">2026–27 · 5 files</div>
+          <div class="mr"><a class="res" href="open.html#f=2/d9f1323663bf30e82a183188c1c7b019&amp;t=2024-2025%204th%20Grade%20Dance%20Overview%20%281%29" target="_blank" rel="noopener" title="Word → PDF · 297 KB · changed 2026-06-23">2024-2025 4th Grade Dance Overview (1)</a> <a class="res" href="open.html#f=2/5221c7b30cfcb53c28840d2cd14d14f1&amp;t=FY%20-%202024-2025%20Scope%20%26%20Sequence%20-%204th%20Grade%20Art" target="_blank" rel="noopener" title="Word → PDF · 279 KB · changed 2026-08-12">FY - 2024-2025 Scope &amp; Sequence - 4th Grade Art</a> <a class="res" href="open.html#f=2/b35e86d0d03b648539125d10ebb154b9&amp;t=FY%20-%202024-2025%20Scope%20%26%20Sequence%20Theatre%20-%204th%20Grade%20%281%29" target="_blank" rel="noopener" title="Word → PDF · 318 KB · changed 2026-06-23">FY - 2024-2025 Scope &amp; Sequence Theatre - 4th Grade  (1)</a> <a class="res" href="open.html#f=2/652db11c91da82ac7a5e81a33ac355f5&amp;t=FY%20-%202024-2025%20Scope%20%26%20Sequence%20Theatre%20-%204th%20Grade%20" target="_blank" rel="noopener" title="Word → PDF · 316 KB · changed 2026-06-22">FY - 2024-2025 Scope &amp; Sequence Theatre - 4th Grade</a> <a class="res" href="open.html#f=2/db740d3225125966cf13e87c88d3ff35&amp;t=FY-%202024-2025%20Scope%20%26%20Sequence%204th%20Grade%20Music" target="_blank" rel="noopener" title="Word → PDF · 308 KB · changed 2026-06-22">FY- 2024-2025 Scope &amp; Sequence 4th Grade Music</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot"><b>How this was made.</b> On Dec 5, 2026 the whole Curriculum Warehouse was listed (6,173 files in 1,597 folders). Copied here: every file with Grade 4 in its name or folder that the hub didn&rsquo;t already have, and the grades 3&ndash;6, K&ndash;6 and K&ndash;8 files for classroom teachers. Left out: files already on this hub&rsquo;s other pages, staging copies, files for other grades, the district&rsquo;s science test file (its links are on the Science page) and exact duplicates. Word, PowerPoint and Excel files were turned into PDFs by SharePoint, so slide animations and speaker notes are not in the copies. Videos and files over 60&nbsp;MB stay on SharePoint (dashed buttons; district sign-in). Built Dec 5, 2026 by <code>tools/add_district_library.py</code>.</p>
+</div>
+</body>
+</html>
